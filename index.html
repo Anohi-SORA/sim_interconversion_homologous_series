@@ -6772,9 +6772,12 @@ html[data-theme="dark"] .modal-dialog {
 
   function notify() {
     var snapshot = getState();
-    for (var i = 0; i < listeners.length; i++) {
+    var current = listeners.slice();
+    for (var i = 0; i < current.length; i++) {
+      var fn = current[i];
+      if (listeners.indexOf(fn) === -1) continue;
       try {
-        listeners[i](snapshot);
+        fn(snapshot);
       } catch (e) {
         // Keep other subscribers resilient
       }
@@ -13124,6 +13127,7 @@ html[data-theme="dark"] .modal-dialog {
     function render() {
       if (destroyed) return;
       const storeState = getStoreState();
+      if (storeState.activeTab && storeState.activeTab !== 'lab') return;
       const lang = storeState.lang || 'en';
       const theme = storeState.theme || 'light';
       const activeLabId = LAB_ORDER.indexOf(storeState.activeLabId) !== -1 ? storeState.activeLabId : 'confirmatory';
@@ -13132,10 +13136,15 @@ html[data-theme="dark"] .modal-dialog {
 
       const state = labStates[activeLabId];
       // Consume incoming deep-link sub-tab from Pathway Map / Inspector / Visualizer
+      // Clear asynchronously to avoid re-entrant store notifications during mount/render.
       if (storeState.activeLabSubTab && typeof mod.setSubTab === 'function') {
         mod.setSubTab(state, storeState.activeLabSubTab);
         if (KSSM.store && typeof KSSM.store.setState === 'function') {
-          KSSM.store.setState({ activeLabSubTab: null });
+          setTimeout(function () {
+            if (!destroyed && KSSM.store && KSSM.store.getState().activeLabSubTab) {
+              KSSM.store.setState({ activeLabSubTab: null });
+            }
+          }, 0);
         }
       }
       const hist = labHistories[activeLabId] || [];
@@ -13376,11 +13385,14 @@ html[data-theme="dark"] .modal-dialog {
 
     let unsubscribe = null;
     if (KSSM.store && typeof KSSM.store.subscribe === 'function') {
-      let lastKey = '';
+      const initSt = getStoreState();
+      const initObsIds = (initSt.observations || []).map(function (o) { return o && o.id; }).join(',');
+      let lastKey = [initSt.activeTab, initSt.activeLabId, initSt.lang, initSt.theme, initObsIds].join('|');
       unsubscribe = KSSM.store.subscribe(function (st) {
+        if (destroyed || (st.activeTab && st.activeTab !== 'lab')) return;
         const obsIds = (st.observations || []).map(function (o) { return o && o.id; }).join(',');
-        const key = [st.activeLabId, st.lang, st.theme, obsIds].join('|');
-        if (key !== lastKey) {
+        const key = [st.activeTab, st.activeLabId, st.lang, st.theme, obsIds].join('|');
+        if (key !== lastKey || st.activeLabSubTab) {
           lastKey = key;
           render();
         }
@@ -17720,6 +17732,10 @@ html[data-theme="dark"] .modal-dialog {
     if (KSSM.store && typeof KSSM.store.subscribe === 'function') {
       unsubscribe = KSSM.store.subscribe(function (nextStore) {
         if (state.destroyed) return;
+        if (nextStore.activeTab && nextStore.activeTab !== 'visualizer') {
+          if (shearsCursor) shearsCursor.hide();
+          return;
+        }
         const snap = JSON.stringify({
           lang: nextStore.lang,
           theme: nextStore.theme,
@@ -20005,7 +20021,9 @@ html[data-theme="dark"] .modal-dialog {
     else if (state.activeTab === 'assessment') targetComp = comps.AssessmentHub;
 
     if (targetComp && typeof targetComp.mount === 'function') {
-      activeModuleInstance = targetComp.mount(mainEl);
+      // Reserve slot synchronously so any store notification triggered during mount() cannot re-enter and leak an instance.
+      activeModuleInstance = { destroy: function () {} };
+      activeModuleInstance = targetComp.mount(mainEl) || null;
     } else {
       mainEl.innerHTML =
         '<div style="padding:32px;text-align:center;color:var(--text-secondary);">' +
