@@ -444,6 +444,22 @@ html, body {
   border: 1px solid var(--border-color);
 }
 
+sub,
+sup {
+  font-size: 72%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.22em;
+}
+
+sup {
+  top: -0.42em;
+}
+
 .chem-eq {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
@@ -6378,28 +6394,135 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/"/g, '&quot;');
   }
 
-  function formatFormulaHTML(str) {
+  var SUB_START = '\u0001';
+  var SUB_END = '\u0002';
+  var SUP_START = '\u0003';
+  var SUP_END = '\u0004';
+
+  function subToken(text) {
+    return SUB_START + text + SUB_END;
+  }
+
+  function supToken(text) {
+    return SUP_START + text + SUP_END;
+  }
+
+  function tokenizeFormula(str) {
     if (str === null || str === undefined) return '';
     var safe = escapeHTML(String(str));
 
-    // Format ionic superscripts before subscripting digits (e.g. Cr2O7^2-, Cr^3+, H+)
-    safe = safe.replace(/\^([0-9]*[+-])/g, '<sup>$1</sup>');
-    safe = safe.replace(/\bH\+/g, 'H<sup>+</sup>');
+    // 1. Homologous series general formulas (longest-first, case-sensitive)
+    // Ensures both variable letters (m, n) and algebraic expressions (2n+2, 2n-2, 2n+1, 2m+1) are subscripted.
+    safe = safe.replace(
+      /CmH2m\+1COOCnH2n\+1/g,
+      'C' + subToken('m') + 'H' + subToken('2m+1') + 'COOC' + subToken('n') + 'H' + subToken('2n+1')
+    );
+    safe = safe.replace(
+      /CmH2m\+1COO/g,
+      'C' + subToken('m') + 'H' + subToken('2m+1') + 'COO'
+    );
+    safe = safe.replace(
+      /CnH2n\+1COOH/g,
+      'C' + subToken('n') + 'H' + subToken('2n+1') + 'COOH'
+    );
+    safe = safe.replace(
+      /CnH2n\+1OH/g,
+      'C' + subToken('n') + 'H' + subToken('2n+1') + 'OH'
+    );
+    safe = safe.replace(
+      /CnH2n\+1/g,
+      'C' + subToken('n') + 'H' + subToken('2n+1')
+    );
+    safe = safe.replace(
+      /CnH2n\+2/g,
+      'C' + subToken('n') + 'H' + subToken('2n+2')
+    );
+    safe = safe.replace(
+      /CnH2n([-\u2212])2/g,
+      'C' + subToken('n') + 'H' + subToken('2n$12')
+    );
+    safe = safe.replace(
+      /CnH2n/g,
+      'C' + subToken('n') + 'H' + subToken('2n')
+    );
+
+    // 2. Ionic superscripts BEFORE digit subscripting
+    // Explicit caret notation (e.g. Cr2O7^2-, CO3^2-, Cr^3+, Mg^2+, H^+, OH^-)
+    safe = safe.replace(/\^([0-9]*[+-])/g, function (_, charge) {
+      return supToken(charge);
+    });
+    // Un-careted metal cation charges (e.g. Cr3+, Mg2+, Fe3+, Cu2+)
+    safe = safe.replace(
+      /(Cr|Mg|Fe|Cu|Zn|Ca|Al|Pb|Ag|Ba)(\d+[+-])(?![A-Za-z0-9])/g,
+      function (_, el, charge) {
+        return el + supToken(charge);
+      }
+    );
+    // Standalone monovalent cations (e.g. H+, Na+, K+, Ag+, Li+) — allows leading '/' as in KMnO4/H+
+    safe = safe.replace(
+      /(^|[^A-Za-z0-9])(H|Na|K|Li|Ag)\+(?![A-Za-z0-9])/g,
+      function (_, pre, el) {
+        return pre + el + supToken('+');
+      }
+    );
+    // Standalone monovalent anions (e.g. OH-, Cl-, Br-, I-, MnO4-, NO3-) — never touches functional group prefixes like –OH
+    safe = safe.replace(
+      /(^|[^A-Za-z0-9\u2013\u2014\-])(OH|Cl|Br|I|MnO4|NO3)-(?![A-Za-z0-9])/g,
+      function (_, pre, ion) {
+        return pre + ion + supToken('-');
+      }
+    );
+
+    // 3. Polymer repeating unit 'n' (e.g. —(CH2—CH2)n—, —(CH2—CH(CH3))n—)
+    safe = safe.replace(/\)n(?![A-Za-z])/g, ')' + subToken('n'));
+
+    // 4. Chemical formula digit subscripts attached to element symbols or closing parenthesis.
+    // Skip standalone carbon locants / chain labels like "C1 & C2", "C2–C4", "C1 (CH4)", "C6".
+    safe = safe.replace(/([A-Z][a-z]?|\))(\d+)/g, function (match, sym, digits, offset, full) {
+      if (sym === 'C') {
+        var nextCh = full.charAt(offset + match.length);
+        if (!nextCh || !/[A-Z(]/.test(nextCh)) {
+          return match;
+        }
+      }
+      return sym + subToken(digits);
+    });
+
+    return safe;
+  }
+
+  function formatFormulaHTML(str) {
+    if (str === null || str === undefined) return '';
+    var safe = tokenizeFormula(str);
 
     // Replace reaction arrows cleanly
     safe = safe.replace(/&lt;-&gt;|⇌|&lt;=&gt;/g, '<span class="eq-arrow">⇌</span>');
     safe = safe.replace(/-&gt;|→/g, '<span class="eq-arrow">→</span>');
 
-    // Subscript numbers attached to chemical symbols or closing parenthesis
-    safe = safe.replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');
+    safe = safe
+      .replace(/\u0001([^\u0002]+)\u0002/g, '<sub>$1</sub>')
+      .replace(/\u0003([^\u0004]+)\u0004/g, '<sup>$1</sup>');
 
-    // Subscript repeating unit 'n' in polymer notation like —(CH2—CH2)n—
-    safe = safe.replace(/\)n/g, ')<sub>n</sub>');
+    return safe;
+  }
+
+  function formatFormulaSVG(str) {
+    if (str === null || str === undefined) return '';
+    var safe = tokenizeFormula(str);
+
+    // Replace ASCII arrows with clean Unicode arrows (no HTML spans inside SVG)
+    safe = safe.replace(/&lt;-&gt;|⇌|&lt;=&gt;/g, '⇌');
+    safe = safe.replace(/-&gt;|→/g, '→');
+
+    safe = safe
+      .replace(/\u0001([^\u0002]+)\u0002/g, '<tspan baseline-shift="sub" font-size="72%">$1</tspan>')
+      .replace(/\u0003([^\u0004]+)\u0004/g, '<tspan baseline-shift="super" font-size="72%">$1</tspan>');
 
     return safe;
   }
 
   engine.formatFormulaHTML = formatFormulaHTML;
+  engine.formatFormulaSVG = formatFormulaSVG;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 /* === src/engine/store.js === */
@@ -7269,6 +7392,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/"/g, '&quot;');
   }
 
+  function formatHTML(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaHTML === 'function') {
+      return KSSM.engine.formatFormulaHTML(str);
+    }
+    return escapeHtml(str);
+  }
+
   function getItemIconSVG(iconType) {
     switch (iconType) {
       case 'glass_wool':
@@ -7287,13 +7417,13 @@ html[data-theme="dark"] .modal-dialog {
         return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 4c3 4 4 7 2 10-1.2 1.8-2.8 1.8-4 0-2-3-1-6 2-10z" fill="#38BDF8" stroke="#0284C7" stroke-width="1"/><rect x="15.5" y="15" width="5" height="12" rx="1" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/><path d="M10 30h16l-2-3H12z" fill="#64748B" stroke="#334155" stroke-width="1.2"/></svg>';
       case 'br2_dropper':
       case 'br2_bottle':
-        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#78350F"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(180,83,9,0.25)" stroke="#92400E" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#B45309" fill-opacity="0.72"/><text x="18" y="25.5" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFBEB">Br2</text></svg>';
+        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#78350F"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(180,83,9,0.25)" stroke="#92400E" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#B45309" fill-opacity="0.72"/><text x="18" y="25.5" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFBEB">Br<tspan baseline-shift="sub" font-size="72%">2</tspan></text></svg>';
       case 'kmno4_dropper':
       case 'kmno4':
       case 'kmno4_bottle':
-        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#581C87"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(126,34,206,0.2)" stroke="#6B21A8" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#7E22CE" fill-opacity="0.82"/><text x="18" y="25" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FAF5FF">MnO4</text></svg>';
+        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#581C87"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(126,34,206,0.2)" stroke="#6B21A8" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#7E22CE" fill-opacity="0.82"/><text x="18" y="25" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FAF5FF">MnO<tspan baseline-shift="sub" font-size="72%">4</tspan></text></svg>';
       case 'k2cr2o7':
-        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#9A3412"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(234,88,12,0.2)" stroke="#C2410C" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#EA580C" fill-opacity="0.85"/><text x="18" y="25" text-anchor="middle" font-size="5.6" font-weight="700" fill="#FFF7ED">Cr2O7</text></svg>';
+        return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="14" y="4" width="8" height="5" rx="1" fill="#9A3412"/><path d="M14 9h8l3 5v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V14z" fill="rgba(234,88,12,0.2)" stroke="#C2410C" stroke-width="1.4"/><rect x="12" y="17" width="12" height="12" rx="1" fill="#EA580C" fill-opacity="0.85"/><text x="18" y="25" text-anchor="middle" font-size="5.6" font-weight="700" fill="#FFF7ED">Cr<tspan baseline-shift="sub" font-size="72%">2</tspan>O<tspan baseline-shift="sub" font-size="72%">7</tspan></text></svg>';
       case 'ethanol_flask':
         return '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="15" y="4" width="6" height="8" fill="rgba(226,232,240,0.45)" stroke="#64748B" stroke-width="1.3"/><circle cx="18" cy="22" r="10" fill="rgba(14,165,233,0.16)" stroke="#64748B" stroke-width="1.4"/><path d="M9.5 23a8.5 8.5 0 0 0 17 0z" fill="#38BDF8" fill-opacity="0.45"/></svg>';
       case 'liebig_condenser':
@@ -7362,12 +7492,12 @@ html[data-theme="dark"] .modal-dialog {
           '</span>' +
           '<span class="kssm-tray-meta">' +
           '<span class="kssm-tray-name">' +
-          escapeHtml(nameText) +
+          formatHTML(nameText) +
           '</span>' +
           (hintText
-            ? '<span class="kssm-tray-hint">' + escapeHtml(hintText) + '</span>'
+            ? '<span class="kssm-tray-hint">' + formatHTML(hintText) + '</span>'
             : roleBadge
-            ? '<span class="kssm-tray-hint">' + escapeHtml(roleBadge) + '</span>'
+            ? '<span class="kssm-tray-hint">' + formatHTML(roleBadge) + '</span>'
             : '') +
           '</span>' +
           '<span class="kssm-tray-action">' +
@@ -7507,13 +7637,13 @@ html[data-theme="dark"] .modal-dialog {
           '<td class="kssm-obs-step"><span class="kssm-obs-num">' +
           (idx + 1) +
           '</span><span>' +
-          escapeHtml(stepStr) +
+          formatEquation(stepStr) +
           '</span></td>' +
           '<td class="kssm-obs-val">' +
-          escapeHtml(obsStr) +
+          formatEquation(obsStr) +
           '</td>' +
           '<td class="kssm-obs-inf"><div>' +
-          escapeHtml(infStr) +
+          formatEquation(infStr) +
           '</div>' +
           eqHtml +
           '</td>' +
@@ -7623,6 +7753,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function fmtSVG(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaSVG === 'function') {
+      return KSSM.engine.formatFormulaSVG(str);
+    }
+    return esc(str);
   }
 
   const TRAY_ITEMS = [
@@ -8323,7 +8460,7 @@ html[data-theme="dark"] .modal-dialog {
         ? '<g class="kssm-hit" data-action="tube_closed_end">' +
           '  <ellipse cx="144" cy="145" rx="26" ry="18" class="' + (activeAnim && activeAnim.type === 'add_ethanol' ? 'kssm-wool-soak' : '') + '" fill="' + (state.ethanolAdded ? '#BAE6FD' : '#E2E8F0') + '" fill-opacity="' + (state.ethanolAdded ? '0.68' : '0.88') + '" stroke="#94A3B8" stroke-width="1.2"/>' +
           '  <path d="M124 140c6-6 12 6 18-3s10 7 18 0M126 151c7-4 13 5 20-2s9 4 14 0" fill="none" stroke="' + (state.ethanolAdded ? '#0284C7' : '#64748B') + '" stroke-width="1.3" stroke-linecap="round"/>' +
-          (state.ethanolAdded ? '<text x="144" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284C7">2 cm³ C2H5OH</text>' : '') +
+          (state.ethanolAdded ? '<text x="144" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284C7">' + fmtSVG('2 cm³ C2H5OH') + '</text>' : '') +
           (activeAnim && activeAnim.type === 'add_ethanol'
             ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
               '  <path d="M 144 74 L 148 98 L 140 98 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>' +
@@ -8490,7 +8627,7 @@ html[data-theme="dark"] .modal-dialog {
         '  <path d="M ' + x + ' 322 L ' + x + ' 136 A 28 28 0 0 1 ' + (x + 56) + ' 136 L ' + (x + 56) + ' 322" fill="url(#dehyd-glass)" stroke="' + glassStroke + '" stroke-width="2"/>' +
         '  <rect x="' + (x + 2) + '" y="' + waterLevelY + '" width="52" height="' + waterH + '" fill="url(#dehyd-water)" style="transition: y 1.1s ease-out, height 1.1s ease-out;"/>' +
         (gasCollected
-          ? '<text x="' + cx + '" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">C2H4(g)</text>'
+          ? '<text x="' + cx + '" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">' + fmtSVG('C2H4(g)') + '</text>'
           : '') +
         '</g>'
       );
@@ -8535,10 +8672,10 @@ html[data-theme="dark"] .modal-dialog {
       '  <path class="' + fadeClass + '" d="M ' + (x + 2) + ' 246 L ' + (x + 54) + ' 246 L ' + (x + 54) + ' 292 A 26 26 0 0 1 ' + (x + 2) + ' 292 Z" fill="' + liquidFill + '"/>' +
       (tested ? '<ellipse cx="' + cx + '" cy="246" rx="25" ry="3.2" fill="rgba(255,255,255,0.45)"/>' : '') +
       animDropperHtml +
-      '  <text x="' + cx + '" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">C2H4(g)</text>' +
+      '  <text x="' + cx + '" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">' + fmtSVG('C2H4(g)') + '</text>' +
       '  <g class="' + (isAnimating ? 'kssm-delayed-show' : '') + '">' +
       '    <rect x="' + (cx - 62) + '" y="330" width="124" height="22" rx="11" fill="' + labelBg + '" stroke="' + (tested ? '#10B981' : '#0EA5E9') + '" stroke-width="1.2"/>' +
-      '    <text x="' + cx + '" y="345" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + (tested ? '#059669' : '#0284C7') + '">' + esc(statusText) + '</text>' +
+      '    <text x="' + cx + '" y="345" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + (tested ? '#059669' : '#0284C7') + '">' + fmtSVG(statusText) + '</text>' +
       '  </g>' +
       '</g>'
     );
@@ -8573,6 +8710,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function fmtSVG(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaSVG === 'function') {
+      return KSSM.engine.formatFormulaSVG(str);
+    }
+    return esc(str);
   }
 
   const TRAY_ITEMS = [
@@ -9131,7 +9275,7 @@ html[data-theme="dark"] .modal-dialog {
           // Label pill positioned cleanly to the left of the flask/neck (zero tube overlap)
           '  <line x1="158" y1="104" x2="196" y2="124" stroke="' + glassStroke + '" stroke-width="1.2" stroke-dasharray="3 2"/>' +
           '  <rect x="12" y="92" width="146" height="24" rx="12" fill="' + labelBg + '" stroke="' + glassStroke + '" stroke-width="1.1"/>' +
-          '  <text x="85" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="' + ink + '">' + esc(flaskLabel) + '</text>' +
+          '  <text x="85" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="' + ink + '">' + fmtSVG(flaskLabel) + '</text>' +
           '</g>'
         : '') +
 
@@ -9216,7 +9360,7 @@ html[data-theme="dark"] .modal-dialog {
           '    <path d="M 668 226 Q 676 212 668 198 Q 660 184 668 172" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>' +
           '  </g>' +
           '  <rect x="562" y="136" width="180" height="24" rx="12" fill="' + labelBg + '" stroke="#E11D48" stroke-width="1.2"/>' +
-          '  <text x="652" y="152" text-anchor="middle" font-size="10.2" font-weight="700" fill="#E11D48">' + (lang === 'bm' ? 'Bau cuka (CH3COOH)' : 'Vinegar smell (CH3COOH)') + '</text>' +
+          '  <text x="652" y="152" text-anchor="middle" font-size="10.2" font-weight="700" fill="#E11D48">' + fmtSVG(lang === 'bm' ? 'Bau cuka (CH3COOH)' : 'Vinegar smell (CH3COOH)') + '</text>' +
           '</g>'
         : '') +
       '  <text x="650" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + (lang === 'bm' ? 'Kelalang Penerima' : 'Receiving Flask') + '</text>' +
@@ -9262,6 +9406,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function fmtSVG(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaSVG === 'function') {
+      return KSSM.engine.formatFormulaSVG(str);
+    }
+    return esc(str);
   }
 
   const TRAY_ITEMS = [
@@ -9723,7 +9874,7 @@ html[data-theme="dark"] .modal-dialog {
       '<g font-size="10.2" font-weight="700">' +
       '  <rect x="86" y="42" width="268" height="24" rx="12" fill="' + labelBg + '" stroke="' + glassStroke + '" stroke-width="1"/>' +
       '  <text x="220" y="58" text-anchor="middle" fill="' + ink + '">' +
-      esc(
+      fmtSVG(
         (state.ethanolAdded ? 'C2H5OH ✓  ' : 'C2H5OH ○  ') +
           (state.acidAdded ? 'CH3COOH ✓  ' : 'CH3COOH ○  ') +
           (state.catalystAdded ? 'H2SO4 ✓' : 'H2SO4 ○')
@@ -9766,7 +9917,7 @@ html[data-theme="dark"] .modal-dialog {
       // Cold water body
       '  <rect x="529" y="242" width="170" height="119" rx="3" fill="url(#est-water)"/>' +
       '  <line x1="529" y1="242" x2="699" y2="242" stroke="#38BDF8" stroke-width="1.8"/>' +
-      '  <text x="614" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#0284C7">' + (lang === 'bm' ? 'Air Sejuk (H2O)' : 'Cold Water (H2O)') + '</text>' +
+      '  <text x="614" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#0284C7">' + fmtSVG(lang === 'bm' ? 'Air Sejuk (H2O)' : 'Cold Water (H2O)') + '</text>' +
       '  <text x="614" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + (lang === 'bm' ? 'Bikar Air Sejuk' : 'Cold Water Beaker') + '</text>' +
 
       // Insoluble pale-gold / colourless oily layer floating ON TOP of water + fruity aroma waves!
@@ -9836,6 +9987,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function fmtSVG(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaSVG === 'function') {
+      return KSSM.engine.formatFormulaSVG(str);
+    }
+    return esc(str);
   }
 
   const TRAY_ITEMS = [
@@ -10294,8 +10452,8 @@ html[data-theme="dark"] .modal-dialog {
 
         return (
           '<g class="kssm-hit' + (isShaking ? ' kssm-tube-shake-v' : '') + '" data-action="dispense_tube" data-target="' + tSpec.id + '">' +
-          (isDispensing ? '' : '  <text x="' + cx + '" y="68" text-anchor="middle" font-size="10.2" font-weight="700" fill="' + ink + '">' + esc(tSpec.topLabel) + '</text>') +
-          (isDispensing ? '' : '  <text x="' + cx + '" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + reagentCol + '">' + esc(tSpec.tag) + '</text>') +
+          (isDispensing ? '' : '  <text x="' + cx + '" y="68" text-anchor="middle" font-size="10.2" font-weight="700" fill="' + ink + '">' + fmtSVG(tSpec.topLabel) + '</text>') +
+          (isDispensing ? '' : '  <text x="' + cx + '" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + reagentCol + '">' + fmtSVG(tSpec.tag) + '</text>') +
           // Borosilicate test tube
           '  <path d="M ' + tSpec.x + ' 98 L ' + tSpec.x + ' 268 A 22 22 0 0 0 ' + (tSpec.x + 44) + ' 268 L ' + (tSpec.x + 44) + ' 98 Z" fill="url(#conf-glass)" stroke="' + (tested ? tSpec.resultCol : glassStroke) + '" stroke-width="2.2"/>' +
           // Liquid inside tube
@@ -10306,7 +10464,7 @@ html[data-theme="dark"] .modal-dialog {
           // Bottom result pill
           '  <g class="' + (isDispensing ? (tSpec.id === 'hene_br2' || tSpec.id === 'hene_kmno4' ? 'kssm-delayed-show' : 'kssm-delayed-show-fast') : '') + '">' +
           '    <rect x="' + (cx - 46) + '" y="324" width="92" height="22" rx="11" fill="' + labelBg + '" stroke="' + (tested ? tSpec.resultCol : glassStroke) + '" stroke-width="1.2"/>' +
-          '    <text x="' + cx + '" y="339" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + (tested ? tSpec.resultCol : muted) + '">' + esc(statusLbl) + '</text>' +
+          '    <text x="' + cx + '" y="339" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + (tested ? tSpec.resultCol : muted) + '">' + fmtSVG(statusLbl) + '</text>' +
           '  </g>' +
           '</g>'
         );
@@ -10333,7 +10491,7 @@ html[data-theme="dark"] .modal-dialog {
 
       // Dropper Status Pill (top-left)
       '<rect x="34" y="18" width="268" height="26" rx="13" fill="' + labelBg + '" stroke="' + dropperStatusColor + '" stroke-width="1.3"/>' +
-      '<text x="168" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="' + dropperStatusColor + '">' + esc(dropperStatusText) + '</text>' +
+      '<text x="168" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="' + dropperStatusColor + '">' + fmtSVG(dropperStatusText) + '</text>' +
 
       // Pre-deployed 4-Tube Rack
       '<g>' +
@@ -10358,8 +10516,8 @@ html[data-theme="dark"] .modal-dialog {
           '  <rect x="600" y="76" width="28" height="16" rx="3" fill="#78350F"/>' +
           '  <path d="M 596 92 L 632 92 L 642 114 L 642 182 Q 642 188 636 188 L 592 188 Q 586 188 586 182 L 586 114 Z" fill="rgba(180,83,9,0.22)" stroke="' + (state.dropperLoad === 'br2' ? '#F59E0B' : '#92400E') + '" stroke-width="2.2"/>' +
           '  <rect x="589" y="126" width="50" height="58" rx="3" fill="rgba(180,83,9,0.82)"/>' +
-          '  <text x="614" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFBEB">Br2</text>' +
-          '  <text x="614" y="166" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FEF3C7">CH3CCl3</text>' +
+          '  <text x="614" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFBEB">' + fmtSVG('Br2') + '</text>' +
+          '  <text x="614" y="166" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FEF3C7">' + fmtSVG('CH3CCl3') + '</text>' +
           (activeAnim && activeAnim.type === 'draw_reagent' && activeAnim.target === 'br2'
             ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
               '  <rect x="609" y="34" width="10" height="14" rx="4" fill="#EF4444"/>' +
@@ -10368,7 +10526,7 @@ html[data-theme="dark"] .modal-dialog {
               '</g>'
             : '') +
           '</g>'
-        : '<text x="614" y="140" text-anchor="middle" font-size="10" fill="' + muted + '">(Br2 slot)</text>') +
+        : '<text x="614" y="140" text-anchor="middle" font-size="10" fill="' + muted + '">' + fmtSVG('(Br2 slot)') + '</text>') +
 
       // KMnO4 bottle on shelf when deployed
       (state.kmno4Deployed
@@ -10376,8 +10534,8 @@ html[data-theme="dark"] .modal-dialog {
           '  <rect x="740" y="76" width="28" height="16" rx="3" fill="#581C87"/>' +
           '  <path d="M 736 92 L 772 92 L 782 114 L 782 182 Q 782 188 776 188 L 732 188 Q 726 188 726 182 L 726 114 Z" fill="rgba(126,34,206,0.2)" stroke="' + (state.dropperLoad === 'kmno4' ? '#A855F7' : '#6B21A8') + '" stroke-width="2.2"/>' +
           '  <rect x="729" y="126" width="50" height="58" rx="3" fill="rgba(126,34,206,0.84)"/>' +
-          '  <text x="754" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#FAF5FF">KMnO4</text>' +
-          '  <text x="754" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#E9D5FF">/ H+</text>' +
+          '  <text x="754" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#FAF5FF">' + fmtSVG('KMnO4') + '</text>' +
+          '  <text x="754" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#E9D5FF">' + fmtSVG('/ H+') + '</text>' +
           (activeAnim && activeAnim.type === 'draw_reagent' && activeAnim.target === 'kmno4'
             ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
               '  <rect x="749" y="34" width="10" height="14" rx="4" fill="#EF4444"/>' +
@@ -10386,7 +10544,7 @@ html[data-theme="dark"] .modal-dialog {
               '</g>'
             : '') +
           '</g>'
-        : '<text x="754" y="140" text-anchor="middle" font-size="10" fill="' + muted + '">(KMnO4 slot)</text>') +
+        : '<text x="754" y="140" text-anchor="middle" font-size="10" fill="' + muted + '">' + fmtSVG('(KMnO4 slot)') + '</text>') +
       '</g>' +
 
       // Pre-deployed Distilled Water Rinse Beaker (lower right)
@@ -10397,7 +10555,7 @@ html[data-theme="dark"] .modal-dialog {
       (state.rinsePulse
         ? '<g class="kssm-bubbles"><circle cx="668" cy="316" r="4" fill="#FFF"/><circle cx="712" cy="300" r="3.5" fill="#FFF"/><circle cx="690" cy="292" r="4.5" fill="#FFF"/></g>'
         : '') +
-      '  <text x="691" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">' + (lang === 'bm' ? 'Air Suling' : 'Distilled H2O') + '</text>' +
+      '  <text x="691" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">' + fmtSVG(lang === 'bm' ? 'Air Suling' : 'Distilled H2O') + '</text>' +
       '  <text x="691" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + (lang === 'bm' ? 'Bikar Bilas Penitis (Klik)' : 'Dropper Rinse Beaker (Click)') + '</text>' +
       '</g>' +
       '</svg>';
@@ -10840,9 +10998,9 @@ html[data-theme="dark"] .modal-dialog {
             esc(t(st.title, lang)) +
             '">' +
             (st.completed ? '&#10003;' : idx + 1) +
-            ' ' +
-            esc(t(st.title, lang)) +
-            '</span>'
+            ' <span>' +
+            formatEq(t(st.title, lang)) +
+            '</span></span>'
           );
         })
         .join('');
@@ -10852,7 +11010,7 @@ html[data-theme="dark"] .modal-dialog {
           esc(currentToast.type || 'info') +
           '" role="status">' +
           '<span>' +
-          esc(t(currentToast.text, lang)) +
+          formatEq(t(currentToast.text, lang)) +
           '</span>' +
           '<button type="button" class="kssm-toast-close" data-toast-close="true" aria-label="Dismiss">&times;</button>' +
           '</div>'
@@ -10894,7 +11052,7 @@ html[data-theme="dark"] .modal-dialog {
             (lang === 'bm'
               ? 'Semak Jadual Pemerhatian KSSM di bawah atau buka Nota Ringkas.'
               : 'Review the live KSSM Observation Table below or open Revision Notes.')
-          : esc(t(currentStep.instruction, lang))) +
+          : formatEq(t(currentStep.instruction, lang))) +
         '    </div>' +
         '    <div class="kssm-step-eq">' +
         formatEq(mod.equation) +
@@ -11311,6 +11469,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/"/g, '&quot;');
   }
 
+  function formatHTML(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaHTML === 'function') {
+      return KSSM.engine.formatFormulaHTML(str);
+    }
+    return escapeHTML(str);
+  }
+
   const ELEMENT_BADGE_COLORS = {
     C: '#334155',
     H: '#64748B',
@@ -11387,7 +11552,7 @@ html[data-theme="dark"] .modal-dialog {
               '<span class="kssm-dock-dot" style="background:' + color + '">' +
                 escapeHTML(item.element) +
               '</span>' +
-              '<span>' + escapeHTML(item.label || item.element) + '</span>' +
+              '<span>' + formatHTML(item.label || item.element) + '</span>' +
               (item.docked ? '<span aria-hidden="true">&#10003;</span>' : '') +
             '</button>'
           );
@@ -11444,7 +11609,7 @@ html[data-theme="dark"] .modal-dialog {
         '</div>' +
         dockTrayHTML +
         '<div class="kssm-challenge-banner is-' + escapeHTML(fbType) + '" role="status">' +
-          '<span>' + escapeHTML(fbText) + '</span>' +
+          '<span>' + formatHTML(fbText) + '</span>' +
         '</div>' +
       '</div>';
 
@@ -11663,7 +11828,7 @@ html[data-theme="dark"] .modal-dialog {
             '</span>' +
             labCTA +
           '</div>' +
-          '<h3 class="kssm-mech-stage-title">' + escapeHTML(stageTitle) + '</h3>' +
+          '<h3 class="kssm-mech-stage-title">' + formatHTML(stageTitle) + '</h3>' +
           '<p class="kssm-mech-stage-body">' + formatHTML(stageExp) + '</p>' +
           '<div class="kssm-mech-meta-grid">' +
             '<div class="kssm-mech-meta-item">' +
@@ -15617,7 +15782,7 @@ html[data-theme="dark"] .modal-dialog {
       '  </div>' +
       '  <div>' +
       '    <h3 style="margin:0 0 4px;font-size:17px;">' + esc(t(series.name, lang)) + '</h3>' +
-      '    <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">' + esc(t(series.description, lang)) + '</p>' +
+      '    <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(series.description, lang)) + '</p>' +
       '  </div>' +
       '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
       '    <div class="kssm-card" style="padding:8px 10px;">' +
@@ -15626,7 +15791,7 @@ html[data-theme="dark"] .modal-dialog {
       '    </div>' +
       '    <div class="kssm-card" style="padding:8px 10px;">' +
       '      <div style="font-size:11px;color:var(--text-muted);font-weight:600;">' + esc(t('functionalGroup', lang)) + '</div>' +
-      '      <div style="font-size:12.5px;font-weight:700;margin-top:2px;">' + esc(series.functionalSymbol) + '</div>' +
+      '      <div style="font-size:12.5px;font-weight:700;margin-top:2px;">' + fmt(series.functionalSymbol) + '</div>' +
       '    </div>' +
       '  </div>' +
       (mol ? (
@@ -15700,7 +15865,7 @@ html[data-theme="dark"] .modal-dialog {
           return (
             '<button type="button" class="chain-pill ' + (active ? 'is-active' : '') +
             '" data-action="select-variant" data-variant="' + esc(v.id) + '" style="border:1px solid var(--border-color);">' +
-            esc(t(v.label, lang)) + '</button>'
+            fmt(t(v.label, lang)) + '</button>'
           );
         }).join('') +
         '</div>' +
@@ -15733,7 +15898,7 @@ html[data-theme="dark"] .modal-dialog {
       '      <span class="kssm-badge">' + esc(translateSeriesOrTarget(reaction.fromSeries, lang)) + '</span>' +
       (reaction.secondaryFromSeries ? '<span>+</span><span class="kssm-badge">' + esc(translateSeriesOrTarget(reaction.secondaryFromSeries, lang)) + '</span>' : '') +
       '      <span>→</span>' +
-      '      <span class="kssm-badge">' + esc(translateSeriesOrTarget(reaction.toSeries, lang)) + '</span>' +
+      '      <span class="kssm-badge">' + fmt(translateSeriesOrTarget(reaction.toSeries, lang)) + '</span>' +
       '    </div>' +
       '  </div>' +
       variantsHtml +
@@ -15757,10 +15922,10 @@ html[data-theme="dark"] .modal-dialog {
       (reaction.observation ? (
         '<div class="kssm-card" style="padding:10px 12px;background:var(--bg-subtle);">' +
         '  <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">' + esc(t('observation', lang)) + '</div>' +
-        '  <div style="font-size:12.5px;">' + esc(t(reaction.observation, lang)) + '</div>' +
+        '  <div style="font-size:12.5px;">' + fmt(t(reaction.observation, lang)) + '</div>' +
         (reaction.inference ? (
           '<div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:8px;margin-bottom:2px;">' + esc(t('inference', lang)) + '</div>' +
-          '<div style="font-size:12.5px;color:var(--text-secondary);">' + esc(t(reaction.inference, lang)) + '</div>'
+          '<div style="font-size:12.5px;color:var(--text-secondary);">' + fmt(t(reaction.inference, lang)) + '</div>'
         ) : '') +
         '</div>'
       ) : '') +
@@ -15848,6 +16013,13 @@ html[data-theme="dark"] .modal-dialog {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function fmt(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaHTML === 'function') {
+      return KSSM.engine.formatFormulaHTML(str);
+    }
+    return esc(str);
   }
 
   function t(val, lang) {
@@ -15955,7 +16127,7 @@ html[data-theme="dark"] .modal-dialog {
         choices.map(function (c, idx) {
           return (
             '<button type="button" class="kssm-btn kssm-btn-sm" data-mission-choice="' + (c.isCorrect ? '1' : '0') +
-            '" data-choice-idx="' + idx + '">' + esc(c.label) + '</button>'
+            '" data-choice-idx="' + idx + '">' + fmt(c.label) + '</button>'
           );
         }).join('') +
         '</div>' +
@@ -15969,7 +16141,7 @@ html[data-theme="dark"] .modal-dialog {
       '      🎯 ' + esc(t('activeMission', lang)) +
       '    </span>' +
       '    <strong style="font-size:13.5px;">' + esc(t(mission.title, lang)) + '</strong>' +
-      '    <span class="kssm-badge">C' + (mission.chainLength || 2) + ' → ' + esc(t(mission.targetName, lang)) + '</span>' +
+      '    <span class="kssm-badge">C' + (mission.chainLength || 2) + ' → ' + fmt(t(mission.targetName, lang)) + '</span>' +
       '  </div>' +
       '  <div class="mission-steps-track">' + chipsHtml + '</div>' +
       '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -16077,6 +16249,13 @@ html[data-theme="dark"] .modal-dialog {
     }
     if (val && typeof val === 'object') return val[lang || 'en'] || val.en || '';
     return String(val || '');
+  }
+
+  function fmtSVG(str) {
+    if (KSSM.engine && typeof KSSM.engine.formatFormulaSVG === 'function') {
+      return KSSM.engine.formatFormulaSVG(str);
+    }
+    return esc(str);
   }
 
   function getChainLabels(n, lang) {
@@ -16605,10 +16784,10 @@ html[data-theme="dark"] .modal-dialog {
           '" marker-end="' + marker + '" />' +
           (hl ? '<path class="pathway-edge-flow" d="' + edge.d + '" stroke="' + (hl === 'done' ? 'var(--accent-success)' : 'var(--accent-primary)') + '" stroke-width="3.2" />' : '') +
           '  <g transform="translate(' + edge.labelX + ',' + edge.labelY + ')">' +
-          '    <rect x="-56" y="-13" width="112" height="' + (edge.sublabel ? '27' : '18') + '" rx="6" fill="var(--bg-panel)" fill-opacity="0.92" stroke="' +
+          '    <rect x="-60" y="-13" width="120" height="' + (edge.sublabel ? '27' : '18') + '" rx="6" fill="var(--bg-panel)" fill-opacity="0.92" stroke="' +
           (isSelected || hl ? strokeColor : 'var(--border-color)') + '" stroke-width="1" />' +
-          '    <text x="0" y="-1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-primary)">' + esc(edge.label) + '</text>' +
-          (edge.sublabel ? '<text x="0" y="10.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--text-secondary)">' + esc(edge.sublabel) + '</text>' : '') +
+          '    <text x="0" y="-1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-primary)">' + fmtSVG(edge.label) + '</text>' +
+          (edge.sublabel ? '<text x="0" y="10.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--text-secondary)">' + fmtSVG(edge.sublabel) + '</text>' : '') +
           '  </g>' +
           labBadgeSvg +
           '</g>'
@@ -16632,14 +16811,14 @@ html[data-theme="dark"] .modal-dialog {
           '  <text x="' + n.x + '" y="' + (y0 + 25) + '" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-primary)">' +
           esc(n.title) + '</text>' +
           '  <text x="' + n.x + '" y="' + (y0 + 43) + '" text-anchor="middle" font-size="11.2" font-weight="700" class="mono" fill="' +
-          n.color + '">' + esc(n.subtitle) + '</text>' +
+          n.color + '">' + fmtSVG(n.subtitle) + '</text>' +
           (n.subtitle2 ? (
             '  <text x="' + n.x + '" y="' + (y0 + 57) + '" text-anchor="middle" font-size="11.2" font-weight="700" class="mono" fill="' +
-            n.color + '">' + esc(n.subtitle2) + '</text>'
+            n.color + '">' + fmtSVG(n.subtitle2) + '</text>'
           ) : '') +
           (n.exampleText ? (
             '  <text x="' + n.x + '" y="' + (y0 + (n.subtitle2 ? 75 : 62)) + '" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--text-secondary)">' +
-            esc(n.exampleText) + '</text>'
+            fmtSVG(n.exampleText) + '</text>'
           ) : '') +
           '</g>'
         );
@@ -17022,7 +17201,7 @@ html[data-theme="dark"] .modal-dialog {
               esc(ansRecord.isCorrect ? t('correctAnswer', lang) : (lang === 'bm' ? 'Jawapan tepat: ' : 'Correct answer: ')) +
               (!ansRecord.isCorrect ? '<span class="mono">' + fmt(activeDrill.answer) + '</span>' : '') +
               '  </div>' +
-              '  <div style="font-weight:500;font-size:12.5px;color:var(--text-secondary);">' + esc(t(activeDrill.explanation, lang)) + '</div>' +
+              '  <div style="font-weight:500;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(activeDrill.explanation, lang)) + '</div>' +
               '</div>'
             ) : '') +
             '  <div style="display:flex;justify-content:space-between;align-items:center;">' +
@@ -17054,9 +17233,9 @@ html[data-theme="dark"] .modal-dialog {
               : '<span class="kssm-badge">' + esc(t('notStartedBadge', lang)) + '</span>') +
             '    </div>' +
             '    <h3 style="margin:0;font-size:15.5px;">' + esc(t(m.title, lang)) + '</h3>' +
-            '    <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">' + esc(t(m.description, lang)) + '</p>' +
+            '    <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(m.description, lang)) + '</p>' +
             '    <div style="font-size:12px;color:var(--text-muted);">' +
-            esc(lang === 'bm' ? 'Sasaran: ' : 'Target: ') + '<strong>' + esc(t(m.targetName, lang)) + '</strong>' +
+            esc(lang === 'bm' ? 'Sasaran: ' : 'Target: ') + '<strong>' + fmt(t(m.targetName, lang)) + '</strong>' +
             '    </div>' +
             '  </div>' +
             '  <button type="button" class="kssm-btn kssm-btn-primary" data-launch-mission="' + esc(m.id) + '">' +
@@ -17225,8 +17404,8 @@ html[data-theme="dark"] .modal-dialog {
       var itemsHtml = (sec.items || []).map(function (item) {
         return (
           '<div style="border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;margin-bottom:8px;">' +
-          '<h4 style="margin:0 0 4px;font-size:14px;color:#0F172A;">' + esc(t(item.heading, lang)) + '</h4>' +
-          '<p style="margin:0 0 4px;font-size:13px;color:#334155;">' + esc(t(item.body, lang)) + '</p>' +
+          '<h4 style="margin:0 0 4px;font-size:14px;color:#0F172A;">' + fmt(t(item.heading, lang)) + '</h4>' +
+          '<p style="margin:0 0 4px;font-size:13px;color:#334155;">' + fmt(t(item.body, lang)) + '</p>' +
           (item.formula ? '<div style="font-family:monospace;background:#F8FAFC;padding:6px 8px;border-radius:6px;font-size:12.5px;">' + fmt(item.formula) + '</div>' : '') +
           '</div>'
         );
@@ -17234,7 +17413,7 @@ html[data-theme="dark"] .modal-dialog {
       return (
         '<section style="margin-bottom:20px;">' +
         '<h2 style="font-size:17px;color:#0284C7;border-bottom:2px solid #E2E8F0;padding-bottom:4px;">' + esc(t(sec.title, lang)) + '</h2>' +
-        '<p style="font-size:13px;color:#475569;">' + esc(t(sec.summary, lang)) + '</p>' +
+        '<p style="font-size:13px;color:#475569;">' + fmt(t(sec.summary, lang)) + '</p>' +
         itemsHtml +
         '</section>'
       );
@@ -17295,8 +17474,8 @@ html[data-theme="dark"] .modal-dialog {
     var itemsHtml = (activeSec.items || []).map(function (item) {
       return (
         '<div class="kssm-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;">' +
-        '  <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">' + esc(t(item.heading, lang)) + '</div>' +
-        '  <div style="font-size:13px;color:var(--text-secondary);">' + esc(t(item.body, lang)) + '</div>' +
+        '  <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">' + fmt(t(item.heading, lang)) + '</div>' +
+        '  <div style="font-size:13px;color:var(--text-secondary);">' + fmt(t(item.body, lang)) + '</div>' +
         (item.formula ? '<div class="chem-eq">' + fmt(item.formula) + '</div>' : '') +
         '</div>'
       );
@@ -17322,7 +17501,7 @@ html[data-theme="dark"] .modal-dialog {
       '    </div>' +
       '    <div class="modal-tabs">' + tabsHtml + '</div>' +
       '    <div class="modal-body">' +
-      '      <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">' + esc(t(activeSec.summary, lang)) + '</p>' +
+      '      <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">' + fmt(t(activeSec.summary, lang)) + '</p>' +
       '      <div style="display:flex;flex-direction:column;gap:10px;">' + itemsHtml + '</div>' +
       '    </div>' +
       '  </div>' +
