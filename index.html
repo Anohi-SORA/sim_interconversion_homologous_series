@@ -1210,6 +1210,7 @@ html[data-theme="dark"] .modal-dialog {
         { n: 2, name: { en: 'Ethane', bm: 'Etana' }, formula: 'C2H6', condensedFormula: 'CH3CH3' },
         { n: 3, name: { en: 'Propane', bm: 'Propana' }, formula: 'C3H8', condensedFormula: 'CH3CH2CH3' },
         { n: 4, name: { en: 'Butane', bm: 'Butana' }, formula: 'C4H10', condensedFormula: 'CH3CH2CH2CH3' },
+        { n: 5, name: { en: 'Pentane', bm: 'Pentana' }, formula: 'C5H12', condensedFormula: 'CH3(CH2)3CH3' },
         { n: 6, name: { en: 'Hexane', bm: 'Heksana' }, formula: 'C6H14', condensedFormula: 'CH3(CH2)4CH3' }
       ]
     },
@@ -1230,6 +1231,7 @@ html[data-theme="dark"] .modal-dialog {
         { n: 2, name: { en: 'Ethene', bm: 'Etena' }, formula: 'C2H4', condensedFormula: 'CH2=CH2' },
         { n: 3, name: { en: 'Propene', bm: 'Propena' }, formula: 'C3H6', condensedFormula: 'CH2=CHCH3' },
         { n: 4, name: { en: 'But-1-ene', bm: 'But-1-ena' }, formula: 'C4H8', condensedFormula: 'CH2=CHCH2CH3' },
+        { n: 5, name: { en: 'Pent-1-ene', bm: 'Pent-1-ena' }, formula: 'C5H10', condensedFormula: 'CH2=CH(CH2)2CH3' },
         { n: 6, name: { en: 'Hex-1-ene', bm: 'Heks-1-ena' }, formula: 'C6H12', condensedFormula: 'CH2=CH(CH2)3CH3' }
       ]
     },
@@ -1249,7 +1251,9 @@ html[data-theme="dark"] .modal-dialog {
       examples: [
         { n: 2, name: { en: 'Ethyne', bm: 'Etuna' }, formula: 'C2H2', condensedFormula: 'CH≡CH' },
         { n: 3, name: { en: 'Propyne', bm: 'Propuna' }, formula: 'C3H4', condensedFormula: 'CH≡CCH3' },
-        { n: 4, name: { en: 'But-1-yne', bm: 'But-1-una' }, formula: 'C4H6', condensedFormula: 'CH≡CCH2CH3' }
+        { n: 4, name: { en: 'But-1-yne', bm: 'But-1-una' }, formula: 'C4H6', condensedFormula: 'CH≡CCH2CH3' },
+        { n: 5, name: { en: 'Pent-1-yne', bm: 'Pent-1-una' }, formula: 'C5H8', condensedFormula: 'CH≡C(CH2)2CH3' },
+        { n: 6, name: { en: 'Hex-1-yne', bm: 'Heks-1-una' }, formula: 'C6H10', condensedFormula: 'CH≡C(CH2)3CH3' }
       ]
     },
     {
@@ -1269,7 +1273,9 @@ html[data-theme="dark"] .modal-dialog {
         { n: 1, name: { en: 'Methanol', bm: 'Metanol' }, formula: 'CH3OH', condensedFormula: 'CH3OH' },
         { n: 2, name: { en: 'Ethanol', bm: 'Etanol' }, formula: 'C2H5OH', condensedFormula: 'CH3CH2OH' },
         { n: 3, name: { en: 'Propan-1-ol', bm: 'Propan-1-ol' }, formula: 'C3H7OH', condensedFormula: 'CH3CH2CH2OH' },
-        { n: 4, name: { en: 'Butan-1-ol', bm: 'Butan-1-ol' }, formula: 'C4H9OH', condensedFormula: 'CH3CH2CH2CH2OH' }
+        { n: 4, name: { en: 'Butan-1-ol', bm: 'Butan-1-ol' }, formula: 'C4H9OH', condensedFormula: 'CH3CH2CH2CH2OH' },
+        { n: 5, name: { en: 'Pentan-1-ol', bm: 'Pentan-1-ol' }, formula: 'C5H11OH', condensedFormula: 'CH3(CH2)4OH' },
+        { n: 6, name: { en: 'Hexan-1-ol', bm: 'Heksan-1-ol' }, formula: 'C6H13OH', condensedFormula: 'CH3(CH2)5OH' }
       ]
     },
     {
@@ -1286,9 +1292,12 @@ html[data-theme="dark"] .modal-dialog {
         bm: 'Asid organik lemah yang mengandungi kumpulan karboksil –COOH. Terbentuk melalui pengoksidaan alkohol; bertindak balas dengan bes, karbonat logam, logam reaktif, dan alkohol (pengesteran).'
       },
       examples: [
+        { n: 1, name: { en: 'Methanoic acid', bm: 'Asid metanoik' }, formula: 'HCOOH', condensedFormula: 'HCOOH' },
         { n: 2, name: { en: 'Ethanoic acid', bm: 'Asid etanoik' }, formula: 'CH3COOH', condensedFormula: 'CH3COOH' },
         { n: 3, name: { en: 'Propanoic acid', bm: 'Asid propanoik' }, formula: 'C2H5COOH', condensedFormula: 'CH3CH2COOH' },
-        { n: 4, name: { en: 'Butanoic acid', bm: 'Asid butanoik' }, formula: 'C3H7COOH', condensedFormula: 'CH3CH2CH2COOH' }
+        { n: 4, name: { en: 'Butanoic acid', bm: 'Asid butanoik' }, formula: 'C3H7COOH', condensedFormula: 'CH3CH2CH2COOH' },
+        { n: 5, name: { en: 'Pentanoic acid', bm: 'Asid pentanoik' }, formula: 'C4H9COOH', condensedFormula: 'CH3(CH2)3COOH' },
+        { n: 6, name: { en: 'Hexanoic acid', bm: 'Asid heksanoik' }, formula: 'C5H11COOH', condensedFormula: 'CH3(CH2)4COOH' }
       ]
     },
     {
@@ -1305,9 +1314,12 @@ html[data-theme="dark"] .modal-dialog {
         bm: 'Sebatian meruap berbau harum buah-buahan yang mengandungi ikatan ester –COO–. Terbentuk melalui pengesteran asid karboksilik + alkohol dengan H2SO4 pekat.'
       },
       examples: [
+        { n: 1, name: { en: 'Methyl ethanoate', bm: 'Metil etanoat' }, formula: 'CH3COOCH3', condensedFormula: 'CH3COOCH3' },
         { n: 2, name: { en: 'Ethyl ethanoate', bm: 'Etil etanoat' }, formula: 'CH3COOC2H5', condensedFormula: 'CH3COOCH2CH3' },
         { n: 3, name: { en: 'Propyl ethanoate', bm: 'Propil etanoat' }, formula: 'CH3COOC3H7', condensedFormula: 'CH3COOCH2CH2CH3' },
-        { n: 4, name: { en: 'Butyl ethanoate', bm: 'Butil etanoat' }, formula: 'CH3COOC4H9', condensedFormula: 'CH3COOCH2CH2CH2CH3' }
+        { n: 4, name: { en: 'Butyl ethanoate', bm: 'Butil etanoat' }, formula: 'CH3COOC4H9', condensedFormula: 'CH3COOCH2CH2CH2CH3' },
+        { n: 5, name: { en: 'Pentyl ethanoate', bm: 'Pentil etanoat' }, formula: 'CH3COOC5H11', condensedFormula: 'CH3COO(CH2)4CH3' },
+        { n: 6, name: { en: 'Hexyl ethanoate', bm: 'Heksil etanoat' }, formula: 'CH3COOC6H13', condensedFormula: 'CH3COO(CH2)5CH3' }
       ]
     }
   ];
@@ -1598,7 +1610,12 @@ html[data-theme="dark"] .modal-dialog {
           bonds.push(mkBond('b' + (++bCount), cid, hLeft, 1));
         }
       } else {
-        // Carboxyl carbon: =O up, -OH right
+        // Carboxyl carbon: =O up, -OH right (and left H if n === 1: HCOOH)
+        if (n === 1) {
+          var hFormic = 'h' + (++hCount);
+          atoms.push(mkAtom(hFormic, 'H', cx - hOffset, cy, 'main'));
+          bonds.push(mkBond('b' + (++bCount), cid, hFormic, 1));
+        }
         atoms.push(mkAtom('o1', 'O', cx, cy - 54, 'main'));
         bonds.push(mkBond('b' + (++bCount), cid, 'o1', 2));
         atoms.push(mkAtom('o2', 'O', cx + stepX, cy, 'main'));
@@ -1626,7 +1643,7 @@ html[data-theme="dark"] .modal-dialog {
     // alcN = carbons in alkyl part (e.g., 2 for ethyl, 3 for propyl, 4 for butyl)
     var atoms = [];
     var bonds = [];
-    var stepX = 58;
+    var stepX = (acidN + 1 + alcN) >= 8 ? 50 : 58;
     var totalHeavy = acidN + 1 + alcN; // acyl Cs + ester O + alkyl Cs
     var startX = 380 - ((totalHeavy - 1) * stepX) / 2;
     var cy = 188;
@@ -1656,7 +1673,12 @@ html[data-theme="dark"] .modal-dialog {
           bonds.push(mkBond('b' + (++bCount), cid, hLeft, 1));
         }
       } else {
-        // Carbonyl C=O
+        // Carbonyl C=O (plus left H if acidN === 1, i.e. methanoate HCOO-)
+        if (acidN === 1) {
+          var hMeth = 'h' + (++hCount);
+          atoms.push(mkAtom(hMeth, 'H', cx - hOffset, cy, 'main'));
+          bonds.push(mkBond('b' + (++bCount), cid, hMeth, 1));
+        }
         atoms.push(mkAtom('o1', 'O', cx, cy - 52, 'main'));
         bonds.push(mkBond('b' + (++bCount), cid, 'o1', 2));
       }
@@ -1708,32 +1730,48 @@ html[data-theme="dark"] .modal-dialog {
     alkane_2: buildAlkane(2, { en: 'Ethane', bm: 'Etana' }, 'C2H6', 'CH3CH3'),
     alkane_3: buildAlkane(3, { en: 'Propane', bm: 'Propana' }, 'C3H8', 'CH3CH2CH3'),
     alkane_4: buildAlkane(4, { en: 'Butane', bm: 'Butana' }, 'C4H10', 'CH3CH2CH2CH3'),
+    alkane_5: buildAlkane(5, { en: 'Pentane', bm: 'Pentana' }, 'C5H12', 'CH3(CH2)3CH3'),
     alkane_6: buildAlkane(6, { en: 'Hexane', bm: 'Heksana' }, 'C6H14', 'CH3(CH2)4CH3'),
 
     alkene_2: buildAlkene(2, { en: 'Ethene', bm: 'Etena' }, 'C2H4', 'CH2=CH2'),
     alkene_3: buildAlkene(3, { en: 'Propene', bm: 'Propena' }, 'C3H6', 'CH2=CHCH3'),
     alkene_4: buildAlkene(4, { en: 'But-1-ene', bm: 'But-1-ena' }, 'C4H8', 'CH2=CHCH2CH3'),
+    alkene_5: buildAlkene(5, { en: 'Pent-1-ene', bm: 'Pent-1-ena' }, 'C5H10', 'CH2=CH(CH2)2CH3'),
     alkene_6: buildAlkene(6, { en: 'Hex-1-ene', bm: 'Heks-1-ena' }, 'C6H12', 'CH2=CH(CH2)3CH3'),
 
     alkyne_2: buildAlkyne(2, { en: 'Ethyne', bm: 'Etuna' }, 'C2H2', 'CH≡CH'),
     alkyne_3: buildAlkyne(3, { en: 'Propyne', bm: 'Propuna' }, 'C3H4', 'CH≡CCH3'),
     alkyne_4: buildAlkyne(4, { en: 'But-1-yne', bm: 'But-1-una' }, 'C4H6', 'CH≡CCH2CH3'),
+    alkyne_5: buildAlkyne(5, { en: 'Pent-1-yne', bm: 'Pent-1-una' }, 'C5H8', 'CH≡C(CH2)2CH3'),
+    alkyne_6: buildAlkyne(6, { en: 'Hex-1-yne', bm: 'Heks-1-una' }, 'C6H10', 'CH≡C(CH2)3CH3'),
 
+    alcohol_1: buildAlcohol(1, { en: 'Methanol', bm: 'Metanol' }, 'CH3OH', 'CH3OH'),
     alcohol_2: buildAlcohol(2, { en: 'Ethanol', bm: 'Etanol' }, 'C2H5OH', 'CH3CH2OH'),
     alcohol_3: buildAlcohol(3, { en: 'Propan-1-ol', bm: 'Propan-1-ol' }, 'C3H7OH', 'CH3CH2CH2OH'),
     alcohol_4: buildAlcohol(4, { en: 'Butan-1-ol', bm: 'Butan-1-ol' }, 'C4H9OH', 'CH3CH2CH2CH2OH'),
+    alcohol_5: buildAlcohol(5, { en: 'Pentan-1-ol', bm: 'Pentan-1-ol' }, 'C5H11OH', 'CH3(CH2)4OH'),
+    alcohol_6: buildAlcohol(6, { en: 'Hexan-1-ol', bm: 'Heksan-1-ol' }, 'C6H13OH', 'CH3(CH2)5OH'),
 
+    carboxylic_acid_1: buildCarboxylicAcid(1, { en: 'Methanoic acid', bm: 'Asid metanoik' }, 'HCOOH', 'HCOOH'),
     carboxylic_acid_2: buildCarboxylicAcid(2, { en: 'Ethanoic acid', bm: 'Asid etanoik' }, 'CH3COOH', 'CH3COOH'),
     carboxylic_acid_3: buildCarboxylicAcid(3, { en: 'Propanoic acid', bm: 'Asid propanoik' }, 'C2H5COOH', 'CH3CH2COOH'),
     carboxylic_acid_4: buildCarboxylicAcid(4, { en: 'Butanoic acid', bm: 'Asid butanoik' }, 'C3H7COOH', 'CH3CH2CH2COOH'),
+    carboxylic_acid_5: buildCarboxylicAcid(5, { en: 'Pentanoic acid', bm: 'Asid pentanoik' }, 'C4H9COOH', 'CH3(CH2)3COOH'),
+    carboxylic_acid_6: buildCarboxylicAcid(6, { en: 'Hexanoic acid', bm: 'Asid heksanoik' }, 'C5H11COOH', 'CH3(CH2)4COOH'),
 
+    ester_2_1: buildEster(2, 1, { en: 'Methyl ethanoate', bm: 'Metil etanoat' }, 'CH3COOCH3', 'CH3COOCH3'),
     ester_2_2: buildEster(2, 2, { en: 'Ethyl ethanoate', bm: 'Etil etanoat' }, 'CH3COOC2H5', 'CH3COOCH2CH3'),
     ester_2_3: buildEster(2, 3, { en: 'Propyl ethanoate', bm: 'Propil etanoat' }, 'CH3COOC3H7', 'CH3COOCH2CH2CH3'),
-    ester_2_4: buildEster(2, 4, { en: 'Butyl ethanoate', bm: 'Butil etanoat' }, 'CH3COOC4H9', 'CH3COOCH2CH2CH2CH3')
+    ester_2_4: buildEster(2, 4, { en: 'Butyl ethanoate', bm: 'Butil etanoat' }, 'CH3COOC4H9', 'CH3COOCH2CH2CH2CH3'),
+    ester_2_5: buildEster(2, 5, { en: 'Pentyl ethanoate', bm: 'Pentil etanoat' }, 'CH3COOC5H11', 'CH3COO(CH2)4CH3'),
+    ester_2_6: buildEster(2, 6, { en: 'Hexyl ethanoate', bm: 'Heksil etanoat' }, 'CH3COOC6H13', 'CH3COO(CH2)5CH3')
   };
 
   function getMolecule(seriesId, chainLength) {
     var n = Number(chainLength) || 2;
+    if (n === 1 && (seriesId === 'alkene' || seriesId === 'alkyne')) {
+      return null;
+    }
     if (seriesId === 'ester') {
       var esterKey = 'ester_2_' + n;
       return MOLECULE_MODELS[esterKey] || MOLECULE_MODELS.ester_2_2;
@@ -1790,8 +1828,8 @@ html[data-theme="dark"] .modal-dialog {
   // Name helpers (EN & BM)
   var ROOTS_EN = { 1: 'Meth', 2: 'Eth', 3: 'Prop', 4: 'But', 5: 'Pent', 6: 'Hex' };
   var ROOTS_BM = { 1: 'Met', 2: 'Et', 3: 'Prop', 4: 'But', 5: 'Pent', 6: 'Heks' };
-  var ALKYL_EN = { 1: 'Methyl', 2: 'Ethyl', 3: 'Propyl', 4: 'Butyl' };
-  var ALKYL_BM = { 1: 'Metil', 2: 'Etil', 3: 'Propil', 4: 'Butil' };
+  var ALKYL_EN = { 1: 'Methyl', 2: 'Ethyl', 3: 'Propyl', 4: 'Butyl', 5: 'Pentyl', 6: 'Hexyl' };
+  var ALKYL_BM = { 1: 'Metil', 2: 'Etil', 3: 'Propil', 4: 'Butil', 5: 'Pentil', 6: 'Heksil' };
 
   function alkaneName(n) {
     return { en: ROOTS_EN[n] + 'ane', bm: ROOTS_BM[n] + 'ana' };
@@ -1911,7 +1949,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Hydrogenation of Alkyne', bm: 'Penghidrogenan Alkuna' },
     reagents: { en: 'Hydrogen gas (2 mol H2)', bm: 'Gas hidrogen (2 mol H2)' },
     conditions: { en: 'Nickel (Ni) catalyst, 180 °C', bm: 'Mangkin nikel (Ni), 180 °C' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     observation: {
       en: 'Alkyne reacts completely with excess hydrogen gas over heated nickel catalyst to form a saturated alkane.',
@@ -1935,7 +1973,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var stepX = 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
       var startX = 360 - ((n - 1) * stepX) / 2;
       var c1x = startX;
@@ -2104,7 +2142,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Hydrogenation of Alkene', bm: 'Penghidrogenan Alkena' },
     reagents: { en: 'Hydrogen gas (H2)', bm: 'Gas hidrogen (H2)' },
     conditions: { en: 'Nickel (Ni) catalyst, 180 °C', bm: 'Mangkin nikel (Ni), 180 °C' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     observation: {
       en: 'Unsaturated alkene reacts with H2 gas over Ni catalyst at 180 °C to form a saturated alkane.',
@@ -2128,7 +2166,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var stepX = 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
       var s0 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s0.atoms.push(mkAtom('ha1', 'H', s0.c1x, 72, 'reagent'));
@@ -2499,7 +2537,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Halogenation of Alkene', bm: 'Penghalogenan Alkena' },
     reagents: { en: 'Bromine water / Br2 in CH3CCl3 (or Cl2 / I2)', bm: 'Air bromin / Br2 dalam CH3CCl3 (atau Cl2 / I2)' },
     conditions: { en: 'Room temperature', bm: 'Suhu bilik' },
-    supportedChains: [2, 3, 4, 6],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'confirmatory',
     linkedLabSubTab: 'part_bc',
@@ -2532,7 +2570,7 @@ html[data-theme="dark"] .modal-dialog {
       var active = HALOGEN_MAP[variant] ? variant : 'Br2';
       var info = HALOGEN_MAP[active];
       var el = info.el;
-      var stepX = n === 6 ? 56 : 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
 
       var s0 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
@@ -2676,7 +2714,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Addition of Hydrogen Halide', bm: 'Penambahan Hidrogen Halida' },
     reagents: { en: 'Hydrogen halide gas (HCl / HBr / HI)', bm: 'Gas hidrogen halida (HCl / HBr / HI)' },
     conditions: { en: 'Room temperature', bm: 'Suhu bilik' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     observation: {
       en: 'Rapid addition reaction occurs at room temperature yielding a saturated haloalkane.',
@@ -2707,7 +2745,7 @@ html[data-theme="dark"] .modal-dialog {
       var active = HX_MAP[variant] ? variant : 'HCl';
       var info = HX_MAP[active];
       var el = info.el;
-      var stepX = 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
 
       var s0 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
@@ -2845,7 +2883,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Oxidation of Alkene (Diol)', bm: 'Pengoksidaan Alkena (Diol)' },
     reagents: { en: 'Acidified potassium manganate(VII), KMnO4 / H+', bm: 'Larutan kalium manganat(VII) berasid, KMnO4 / H+' },
     conditions: { en: 'Room temperature (+ H2O + [O])', bm: 'Suhu bilik (+ H2O + [O])' },
-    supportedChains: [2, 3, 4, 6],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'confirmatory',
     linkedLabSubTab: 'part_bc',
@@ -2871,7 +2909,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var stepX = n === 6 ? 56 : 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 205;
 
       // Represent H2O + [O] as peroxo reagent pair H-O1-O2-H (every O=2, H=1) that cleaves into two -OH groups
@@ -3022,7 +3060,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Addition Polymerisation', bm: 'Pempolimeran Penambahan' },
     reagents: { en: 'Alkene monomers (n molecules)', bm: 'Monomer alkena (n molekul)' },
     conditions: { en: '200 °C, 1200 atm (trace O2 initiator)', bm: '200 °C, 1200 atm (pemula surih O2)' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     observation: {
       en: 'Thousands of alkene monomers link end-to-end into a long solid polymer chain.',
@@ -3034,7 +3072,10 @@ html[data-theme="dark"] .modal-dialog {
     },
     getEquation: function (n) {
       var rf = alkeneFormula(n);
-      var unit = n === 2 ? '—(CH2—CH2)n—' : (n === 3 ? '—(CH2—CH(CH3))n—' : '—(CH2—CH(C2H5))n—');
+      var unit = n === 2 ? '—(CH2—CH2)n—'
+        : (n === 3 ? '—(CH2—CH(CH3))n—'
+          : (n === 4 ? '—(CH2—CH(C2H5))n—'
+            : (n === 5 ? '—(CH2—CH(C3H7))n—' : '—(CH2—CH(C4H9))n—')));
       return {
         plain: 'n ' + rf + ' -> ' + unit,
         reactants: 'n ' + rf,
@@ -3047,7 +3088,7 @@ html[data-theme="dark"] .modal-dialog {
     },
     getMechanismData: function (n) {
       // Build 3-monomer addition polymerisation across x=110..650
-      var cy = 185;
+      var cy = n === 6 ? 92 : (n === 5 ? 116 : 185);
       var xPairs = [
         [115, 175],
         [330, 390],
@@ -3081,56 +3122,43 @@ html[data-theme="dark"] .modal-dialog {
           // H's on C1 (CH2): top and bottom
           var ha = 'h_' + (++hIdx);
           var hb = 'h_' + (++hIdx);
-          atoms.push(mkAtom(ha, 'H', x1, cy - 46, 'main'));
-          atoms.push(mkAtom(hb, 'H', x1, cy + 46, 'main'));
+          atoms.push(mkAtom(ha, 'H', x1, cy - 42, 'main'));
+          atoms.push(mkAtom(hb, 'H', x1, cy + 42, 'main'));
           bonds.push(mkBond('b_p_' + (++bIdx), cA, ha, 1));
           bonds.push(mkBond('b_p_' + (++bIdx), cA, hb, 1));
 
-          // On C2: top H, bottom substituent (H for ethene, CH3 for propene, C2H5 for but-1-ene)
+          // On C2: top H, bottom substituent (H for n=2, alkyl chain of length n-2 for n=3..6)
           var hc = 'h_' + (++hIdx);
-          atoms.push(mkAtom(hc, 'H', x2, cy - 46, 'main'));
+          atoms.push(mkAtom(hc, 'H', x2, cy - 42, 'main'));
           bonds.push(mkBond('b_p_' + (++bIdx), cB, hc, 1));
 
           if (n === 2) {
             var hd = 'h_' + (++hIdx);
-            atoms.push(mkAtom(hd, 'H', x2, cy + 46, 'main'));
+            atoms.push(mkAtom(hd, 'H', x2, cy + 42, 'main'));
             bonds.push(mkBond('b_p_' + (++bIdx), cB, hd, 1));
-          } else if (n === 3) {
-            var rc1 = 'm' + m + '_r1';
-            atoms.push(mkAtom(rc1, 'C', x2, cy + 52, 'main'));
-            bonds.push(mkBond('b_p_' + (++bIdx), cB, rc1, 1));
-            var rha = 'h_' + (++hIdx);
-            var rhb = 'h_' + (++hIdx);
-            var rhc = 'h_' + (++hIdx);
-            atoms.push(mkAtom(rha, 'H', x2 - 38, cy + 52, 'main'));
-            atoms.push(mkAtom(rhb, 'H', x2 + 38, cy + 52, 'main'));
-            atoms.push(mkAtom(rhc, 'H', x2, cy + 92, 'main'));
-            bonds.push(mkBond('b_p_' + (++bIdx), rc1, rha, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), rc1, rhb, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), rc1, rhc, 1));
           } else {
-            // n === 4: -CH2-CH3
-            var ec1 = 'm' + m + '_r1';
-            var ec2 = 'm' + m + '_r2';
-            atoms.push(mkAtom(ec1, 'C', x2, cy + 48, 'main'));
-            atoms.push(mkAtom(ec2, 'C', x2, cy + 96, 'main'));
-            bonds.push(mkBond('b_p_' + (++bIdx), cB, ec1, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec1, ec2, 1));
-            var eh1 = 'h_' + (++hIdx);
-            var eh2 = 'h_' + (++hIdx);
-            var eh3 = 'h_' + (++hIdx);
-            var eh4 = 'h_' + (++hIdx);
-            var eh5 = 'h_' + (++hIdx);
-            atoms.push(mkAtom(eh1, 'H', x2 - 38, cy + 48, 'main'));
-            atoms.push(mkAtom(eh2, 'H', x2 + 38, cy + 48, 'main'));
-            atoms.push(mkAtom(eh3, 'H', x2 - 38, cy + 96, 'main'));
-            atoms.push(mkAtom(eh4, 'H', x2 + 38, cy + 96, 'main'));
-            atoms.push(mkAtom(eh5, 'H', x2, cy + 136, 'main'));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec1, eh1, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec1, eh2, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec2, eh3, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec2, eh4, 1));
-            bonds.push(mkBond('b_p_' + (++bIdx), ec2, eh5, 1));
+            var pLen = n - 2;
+            var dyP = pLen >= 4 ? 48 : (pLen === 3 ? 52 : 48);
+            var hSide = pLen >= 3 ? 28 : 36;
+            var prevC = cB;
+            for (var p = 0; p < pLen; p++) {
+              var py = cy + (p + 1) * dyP;
+              var pcId = 'm' + m + '_r' + (p + 1);
+              atoms.push(mkAtom(pcId, 'C', x2, py, 'main'));
+              bonds.push(mkBond('b_p_' + (++bIdx), prevC, pcId, 1));
+              var pha = 'h_' + (++hIdx);
+              var phb = 'h_' + (++hIdx);
+              atoms.push(mkAtom(pha, 'H', x2 - hSide, py, 'main'));
+              atoms.push(mkAtom(phb, 'H', x2 + hSide, py, 'main'));
+              bonds.push(mkBond('b_p_' + (++bIdx), pcId, pha, 1));
+              bonds.push(mkBond('b_p_' + (++bIdx), pcId, phb, 1));
+              if (p === pLen - 1) {
+                var phc = 'h_' + (++hIdx);
+                atoms.push(mkAtom(phc, 'H', x2, py + 34, 'main'));
+                bonds.push(mkBond('b_p_' + (++bIdx), pcId, phc, 1));
+              }
+              prevC = pcId;
+            }
           }
 
           if (linked && m > 0) {
@@ -3149,8 +3177,14 @@ html[data-theme="dark"] .modal-dialog {
 
       var eq = this.getEquation(n);
       var rName = alkeneName(n);
-      var polyNameEn = n === 2 ? 'Polythene (Polyethene)' : (n === 3 ? 'Polypropene' : 'Polybut-1-ene');
-      var polyNameBm = n === 2 ? 'Politena (Polietena)' : (n === 3 ? 'Polipropena' : 'Polibut-1-ena');
+      var polyNameEn = n === 2 ? 'Polythene (Polyethene)'
+        : (n === 3 ? 'Polypropene'
+          : (n === 4 ? 'Polybut-1-ene'
+            : (n === 5 ? 'Polypent-1-ene' : 'Polyhex-1-ene')));
+      var polyNameBm = n === 2 ? 'Politena (Polietena)'
+        : (n === 3 ? 'Polipropena'
+          : (n === 4 ? 'Polibut-1-ena'
+            : (n === 5 ? 'Polipent-1-ena' : 'Poliheks-1-ena')));
 
       return {
         activeVariant: '3mer',
@@ -3244,7 +3278,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Hydration of Alkene', bm: 'Penghidratan Alkena' },
     reagents: { en: 'Steam (H2O)', bm: 'Stim (H2O)' },
     conditions: { en: 'Phosphoric(V) acid (H3PO4) catalyst, 300 °C, 60 atm', bm: 'Mangkin asid fosforik(V) (H3PO4), 300 °C, 60 atm' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     observation: {
       en: 'Alkene reacts with steam over solid H3PO4 catalyst at 300 °C and 60 atm to produce alcohol.',
@@ -3268,7 +3302,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var stepX = 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
 
       // Note: put -OH onto C1 and -H onto C2 (or -H onto C2 and -OH onto C1) -> matches primary alcohol (1-ol) cleanly!
@@ -3626,7 +3660,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Dehydration of Alcohol', bm: 'Pendehidratan Alkohol' },
     reagents: { en: 'Porcelain chips (or Al2O3 / conc. H2SO4)', bm: 'Serpihan porselin (atau Al2O3 / H2SO4 pekat)' },
     conditions: { en: 'Porcelain chips, heat strongly', bm: 'Serpihan porselin, panaskan dengan kuat' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'dehydration',
     observation: {
@@ -3655,9 +3689,9 @@ html[data-theme="dark"] .modal-dialog {
       // Wait: to keep C1=C2 on left-to-right consistent, put -OH on C1 (or C2 if n=2).
       // Actually if -OH is on C1 (leftmost or rightmost):
       // Let's put C1 on left with -OH attached at (c1x, cy-54), and C2 has an H at (c2x, cy-46) that eliminates!
-      var stepX = 64;
+      var stepX = n >= 5 ? 56 : 64;
       var cy = 195;
-      var startX = 340 - ((n - 1) * stepX) / 2;
+      var startX = (n >= 5 ? 310 : 340) - ((n - 1) * stepX) / 2;
 
       function buildAlc(state, interactive, phase) {
         var atoms = [];
@@ -3825,7 +3859,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Oxidation of Alcohol', bm: 'Pengoksidaan Alkohol' },
     reagents: { en: 'Acidified KMnO4 or acidified K2Cr2O7 (+ 2[O])', bm: 'Larutan KMnO4 berasid atau K2Cr2O7 berasid (+ 2[O])' },
     conditions: { en: 'Heated in water bath with Liebig condenser', bm: 'Dipanaskan dalam kukus air dengan kondenser Liebig' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'oxidation',
     observation: {
@@ -3851,9 +3885,9 @@ html[data-theme="dark"] .modal-dialog {
     },
     getMechanismData: function (n, variant) {
       var active = variant === 'k2cr2o7' ? 'k2cr2o7' : 'kmno4';
-      var stepX = 64;
+      var stepX = n >= 5 ? 50 : 64;
       var cy = 195;
-      var startX = 300 - ((n - 1) * stepX) / 2;
+      var startX = (n >= 5 ? 230 : 300) - ((n - 1) * stepX) / 2;
 
       function buildOx(phase) {
         var atoms = [];
@@ -3881,6 +3915,10 @@ html[data-theme="dark"] .modal-dialog {
               atoms.push(mkAtom(hl, 'H', cx - 44, cy, 'main'));
               bonds.push(mkBond('b_ch_' + (++bCount.v), cid, hl, 1));
             }
+          } else if (n === 1) {
+            var hl1 = 'h' + (++hCount.v);
+            atoms.push(mkAtom(hl1, 'H', cx - 44, cy, 'main'));
+            bonds.push(mkBond('b_ch_' + (++bCount.v), cid, hl1, 1));
           }
         }
 
@@ -4035,7 +4073,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Esterification', bm: 'Pengesteran' },
     reagents: { en: 'Carboxylic acid + Alcohol', bm: 'Asid karboksilik + Alkohol' },
     conditions: { en: 'Concentrated sulphuric acid (H2SO4) catalyst, heat gently', bm: 'Mangkin asid sulfurik (H2SO4) pekat, panaskan perlahan' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'esterification',
     observation: {
@@ -4066,16 +4104,18 @@ html[data-theme="dark"] .modal-dialog {
     getMechanismData: function (n, variant) {
       var active = variant === 'propanoic' ? 'propanoic' : 'ethanoic';
       var acidN = active === 'propanoic' ? 3 : 2;
-      var stepX = 56;
-      var cy = 195;
       var totalHeavy = acidN + 1 + n;
-      var startX = 330 - ((totalHeavy - 1) * stepX) / 2;
+      var stepX = totalHeavy >= 9 ? 44 : (totalHeavy >= 8 ? 48 : 56);
+      var hSide = totalHeavy >= 9 ? 36 : 42;
+      var cy = 195;
 
       function buildEst(phase) {
         var atoms = [];
         var bonds = [];
         var hCount = { v: 0 };
         var bCount = { v: 0 };
+        var alcShift = (phase === 'reactants' || phase === 'cleave') ? (totalHeavy >= 9 ? 54 : 70) : 0;
+        var startX = Math.max(58, (totalHeavy >= 9 ? 355 : 330) - ((totalHeavy - 1) * stepX + alcShift) / 2);
 
         // Left piece: Acid R-C(=O)-OH
         for (var i = 0; i < acidN; i++) {
@@ -4092,7 +4132,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds.push(mkBond('b_h_' + (++bCount.v), cid, hb, 1));
             if (i === 0) {
               var hl = 'h' + (++hCount.v);
-              atoms.push(mkAtom(hl, 'H', cx - 42, cy, 'main'));
+              atoms.push(mkAtom(hl, 'H', cx - hSide, cy, 'main'));
               bonds.push(mkBond('b_h_' + (++bCount.v), cid, hl, 1));
             }
           } else {
@@ -4104,7 +4144,6 @@ html[data-theme="dark"] .modal-dialog {
         var acidCarbX = startX + (acidN - 1) * stepX;
 
         // Right piece: Alcohol HO-C_n (in reactants shifted right to leave room for leaving OH/H)
-        var alcShift = (phase === 'reactants' || phase === 'cleave') ? 70 : 0;
         var alcOxX = startX + acidN * stepX + alcShift;
 
         atoms.push(mkAtom('o_alc', 'O', alcOxX, cy, 'main'));
@@ -4125,7 +4164,7 @@ html[data-theme="dark"] .modal-dialog {
           bonds.push(mkBond('b_h_' + (++bCount.v), alCid, lhb, 1));
           if (j === n - 1) {
             var lhr = 'h' + (++hCount.v);
-            atoms.push(mkAtom(lhr, 'H', ax + 42, cy, 'main'));
+            atoms.push(mkAtom(lhr, 'H', ax + hSide, cy, 'main'));
             bonds.push(mkBond('b_h_' + (++bCount.v), alCid, lhr, 1));
           }
         }
@@ -4134,9 +4173,9 @@ html[data-theme="dark"] .modal-dialog {
         if (phase === 'reactants' || phase === 'cleave') {
           var bState = phase === 'cleave' ? 'breaking' : 'normal';
           var inter = phase === 'cleave';
-          atoms.push(mkAtom('o_leav', 'O', acidCarbX + 46, cy + 52, 'leaving'));
-          atoms.push(mkAtom('h_leav1', 'H', acidCarbX + 84, cy + 52, 'leaving'));
-          atoms.push(mkAtom('h_leav2', 'H', alcOxX - 38, cy - 34, 'leaving'));
+          atoms.push(mkAtom('o_leav', 'O', acidCarbX + (totalHeavy >= 9 ? 38 : 46), cy + 52, 'leaving'));
+          atoms.push(mkAtom('h_leav1', 'H', acidCarbX + (totalHeavy >= 9 ? 74 : 84), cy + 52, 'leaving'));
+          atoms.push(mkAtom('h_leav2', 'H', alcOxX - (totalHeavy >= 9 ? 34 : 38), cy - 34, 'leaving'));
           bonds.push(mkBond('b_ac_oh', acidCarbId, 'o_leav', 1, bState, inter));
           bonds.push(mkBond('b_oh_leav', 'o_leav', 'h_leav1', 1));
           bonds.push(mkBond('b_alc_oh', 'o_alc', 'h_leav2', 1, bState, inter));
@@ -4151,7 +4190,7 @@ html[data-theme="dark"] .modal-dialog {
           bonds.push(mkBond('b_h2o_link', 'o_leav', 'h_leav2', 1, 'forming'));
         } else {
           bonds.push(mkBond('b_ester_link', acidCarbId, 'o_alc', 1, 'normal'));
-          var wx = alcOxX + 95;
+          var wx = Math.min(620, alcOxX + 95);
           var wy = 86;
           atoms.push(mkAtom('o_leav', 'O', wx, wy, 'product_byproduct'));
           atoms.push(mkAtom('h_leav1', 'H', wx - 38, wy, 'product_byproduct'));
@@ -4266,7 +4305,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Carboxylic Acid + Base (NaOH)', bm: 'Asid Karboksilik + Bes (NaOH)' },
     reagents: { en: 'Sodium hydroxide solution (NaOH)', bm: 'Larutan natrium hidroksida (NaOH)' },
     conditions: { en: 'Room temperature (neutralisation)', bm: 'Suhu bilik (peneutralan)' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'ethanoic_acid',
     linkedLabSubTab: 'bases',
@@ -4292,9 +4331,9 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var stepX = 60;
+      var stepX = n >= 5 ? 46 : 60;
       var cy = 195;
-      var startX = 270 - ((n - 1) * stepX) / 2;
+      var startX = (n >= 5 ? 220 : 270) - ((n - 1) * stepX) / 2;
 
       function buildNeutral(phase) {
         var atoms = [];
@@ -4320,6 +4359,11 @@ html[data-theme="dark"] .modal-dialog {
               bonds.push(mkBond('b_h_' + (++bCount.v), cid, hl, 1));
             }
           } else {
+            if (n === 1) {
+              var hl1 = 'h' + (++hCount.v);
+              atoms.push(mkAtom(hl1, 'H', cx - 42, cy, 'main'));
+              bonds.push(mkBond('b_h_' + (++bCount.v), cid, hl1, 1));
+            }
             atoms.push(mkAtom('o1', 'O', cx, cy - 52, 'main'));
             bonds.push(mkBond('b_co1', cid, 'o1', 2));
             atoms.push(mkAtom('o2', 'O', cx + stepX, cy, 'main'));
@@ -4454,7 +4498,7 @@ html[data-theme="dark"] .modal-dialog {
   // Helper for 2 R-COOH molecules in Carbonate & Metal reactions
   // ---------------------------------------------------------------------------
   function buildTwoAcids(n, xOffset, ys, phase, atoms, bonds) {
-    var stepX = 50;
+    var stepX = n >= 5 ? 40 : 50;
     for (var k = 0; k < 2; k++) {
       var p = 'a' + k + '_';
       var ay = ys[k];
@@ -4476,6 +4520,11 @@ html[data-theme="dark"] .modal-dialog {
             bonds.push(mkBond(p + 'bhl', cid, hl, 1));
           }
         } else {
+          if (n === 1) {
+            var hl1 = p + 'hl';
+            atoms.push(mkAtom(hl1, 'H', cx - 38, ay, 'main'));
+            bonds.push(mkBond(p + 'bhl', cid, hl1, 1));
+          }
           atoms.push(mkAtom(p + 'o1', 'O', cx, ay - 44, 'main'));
           bonds.push(mkBond(p + 'bco1', cid, p + 'o1', 2));
           atoms.push(mkAtom(p + 'o2', 'O', cx + stepX, ay, 'main'));
@@ -4502,7 +4551,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Carboxylic Acid + Metal Carbonate', bm: 'Asid Karboksilik + Karbonat Logam' },
     reagents: { en: 'Magnesium carbonate (MgCO3)', bm: 'Magnesium karbonat (MgCO3)' },
     conditions: { en: 'Room temperature', bm: 'Suhu bilik' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'ethanoic_acid',
     linkedLabSubTab: 'carbonates',
@@ -4528,7 +4577,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var xOffset = n === 4 ? 75 : 115;
+      var xOffset = n >= 5 ? 58 : (n === 4 ? 75 : 115);
       var ys = [95, 260];
 
       function buildCarb(phase) {
@@ -4692,7 +4741,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Carboxylic Acid + Reactive Metal', bm: 'Asid Karboksilik + Logam Reaktif' },
     reagents: { en: 'Magnesium ribbon (Mg)', bm: 'Pita magnesium (Mg)' },
     conditions: { en: 'Room temperature', bm: 'Suhu bilik' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'ethanoic_acid',
     linkedLabSubTab: 'metals',
@@ -4718,7 +4767,7 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n) {
-      var xOffset = n === 4 ? 95 : 135;
+      var xOffset = n >= 5 ? 64 : (n === 4 ? 95 : 135);
       var ys = [95, 260];
 
       function buildMetal(phase) {
@@ -4884,6 +4933,7 @@ html[data-theme="dark"] .modal-dialog {
     var hIdx = 0;
     var bIdx = 0;
     var i;
+    var hOff = stepX <= 42 ? 32 : 38;
     if (series === 'alkane') {
       for (i = 0; i < n; i++) {
         var cx = startX + i * stepX;
@@ -4892,18 +4942,18 @@ html[data-theme="dark"] .modal-dialog {
         if (i > 0) bonds.push(mkBond(prefix + 'bcc_' + i, prefix + 'c' + i, cid, 1, cleaveBonds ? 'breaking' : 'normal', cleaveBonds));
         var ha = prefix + 'h' + (++hIdx);
         var hb = prefix + 'h' + (++hIdx);
-        atoms.push(mkAtom(ha, 'H', cx, cy - 38, 'main'));
-        atoms.push(mkAtom(hb, 'H', cx, cy + 38, 'main'));
-        bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, ha, 1, cleaveBonds ? 'breaking' : 'normal'));
-        bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, hb, 1, cleaveBonds ? 'breaking' : 'normal'));
+        atoms.push(mkAtom(ha, 'H', cx, cy - hOff, 'main'));
+        atoms.push(mkAtom(hb, 'H', cx, cy + hOff, 'main'));
+        bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, ha, 1, cleaveBonds ? 'breaking' : 'normal', cleaveBonds && n === 1));
+        bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, hb, 1, cleaveBonds ? 'breaking' : 'normal', cleaveBonds && n === 1));
         if (i === 0) {
           var hl = prefix + 'h' + (++hIdx);
-          atoms.push(mkAtom(hl, 'H', cx - 38, cy, 'main'));
+          atoms.push(mkAtom(hl, 'H', cx - hOff, cy, 'main'));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, hl, 1));
         }
         if (i === n - 1) {
           var hr = prefix + 'h' + (++hIdx);
-          atoms.push(mkAtom(hr, 'H', cx + 38, cy, 'main'));
+          atoms.push(mkAtom(hr, 'H', cx + hOff, cy, 'main'));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), cid, hr, 1));
         }
       }
@@ -4916,8 +4966,8 @@ html[data-theme="dark"] .modal-dialog {
         if (i === 0) {
           var ah1 = prefix + 'h' + (++hIdx);
           var ah2 = prefix + 'h' + (++hIdx);
-          atoms.push(mkAtom(ah1, 'H', ax - 32, cy - 36, 'main'));
-          atoms.push(mkAtom(ah2, 'H', ax - 32, cy + 36, 'main'));
+          atoms.push(mkAtom(ah1, 'H', ax - 28, cy - hOff, 'main'));
+          atoms.push(mkAtom(ah2, 'H', ax - 28, cy + hOff, 'main'));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah1, 1));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah2, 1));
         } else if (i === 1 && n === 2) {
@@ -4929,15 +4979,15 @@ html[data-theme="dark"] .modal-dialog {
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah4, 1));
         } else {
           var ah5 = prefix + 'h' + (++hIdx);
-          atoms.push(mkAtom(ah5, 'H', ax, cy - 38, 'main'));
+          atoms.push(mkAtom(ah5, 'H', ax, cy - hOff, 'main'));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah5, 1));
           if (i >= 2) {
             var ah6 = prefix + 'h' + (++hIdx);
-            atoms.push(mkAtom(ah6, 'H', ax, cy + 38, 'main'));
+            atoms.push(mkAtom(ah6, 'H', ax, cy + hOff, 'main'));
             bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah6, 1));
             if (i === n - 1) {
               var ah7 = prefix + 'h' + (++hIdx);
-              atoms.push(mkAtom(ah7, 'H', ax + 38, cy, 'main'));
+              atoms.push(mkAtom(ah7, 'H', ax + hOff, cy, 'main'));
               bonds.push(mkBond(prefix + 'bh_' + (++bIdx), acid, ah7, 1));
             }
           }
@@ -4952,19 +5002,19 @@ html[data-theme="dark"] .modal-dialog {
         if (i > 0) bonds.push(mkBond(prefix + 'bcc_' + i, prefix + 'c' + i, lcid, 1, cleaveBonds ? 'breaking' : 'normal', cleaveBonds));
         var lha = prefix + 'h' + (++hIdx);
         var lhb = prefix + 'h' + (++hIdx);
-        atoms.push(mkAtom(lha, 'H', lx, cy - 38, 'main'));
-        atoms.push(mkAtom(lhb, 'H', lx, cy + 38, 'main'));
+        atoms.push(mkAtom(lha, 'H', lx, cy - hOff, 'main'));
+        atoms.push(mkAtom(lhb, 'H', lx, cy + hOff, 'main'));
         bonds.push(mkBond(prefix + 'bh_' + (++bIdx), lcid, lha, 1));
         bonds.push(mkBond(prefix + 'bh_' + (++bIdx), lcid, lhb, 1));
         if (i === 0) {
           var lhl = prefix + 'h' + (++hIdx);
-          atoms.push(mkAtom(lhl, 'H', lx - 38, cy, 'main'));
+          atoms.push(mkAtom(lhl, 'H', lx - hOff, cy, 'main'));
           bonds.push(mkBond(prefix + 'bh_' + (++bIdx), lcid, lhl, 1));
         }
       }
       var oxx = startX + n * stepX;
       atoms.push(mkAtom(prefix + 'o1', 'O', oxx, cy, 'main'));
-      atoms.push(mkAtom(prefix + 'ho', 'H', oxx + 38, cy, 'main'));
+      atoms.push(mkAtom(prefix + 'ho', 'H', oxx + (stepX <= 42 ? 30 : 38), cy, 'main'));
       bonds.push(mkBond(prefix + 'bco', prefix + 'c' + n, prefix + 'o1', 1, cleaveBonds ? 'breaking' : 'normal', cleaveBonds));
       bonds.push(mkBond(prefix + 'boh', prefix + 'o1', prefix + 'ho', 1));
     }
@@ -4978,7 +5028,7 @@ html[data-theme="dark"] .modal-dialog {
     name: { en: 'Complete Combustion', bm: 'Pembakaran Lengkap' },
     reagents: { en: 'Excess oxygen gas (O2)', bm: 'Gas oksigen berlebihan (O2)' },
     conditions: { en: 'Ignited (spark / flame)', bm: 'Dinyalakan (percikan / nyalaan api)' },
-    supportedChains: [2, 3, 4],
+    supportedChains: [1, 2, 3, 4, 5, 6],
     defaultChain: 2,
     linkedLabId: 'confirmatory',
     linkedLabSubTab: 'part_a',
@@ -4991,7 +5041,7 @@ html[data-theme="dark"] .modal-dialog {
       bm: 'Pembakaran lengkap hidrokarbon atau alkohol dalam O2 berlebihan hanya menghasilkan karbon dioksida (CO2) dan air (H2O).'
     },
     getEquation: function (n, variant) {
-      var active = (variant === 'alkene' || variant === 'alcohol') ? variant : 'alkane';
+      var active = (variant === 'alcohol' || (variant === 'alkene' && n >= 2)) ? variant : 'alkane';
       var st = getCombustionStoich(n, active);
       var prefixF = st.coeffFuel > 1 ? String(st.coeffFuel) : '';
       var reactStr = prefixF + st.fuelFormula + ' + ' + st.coeffO2 + 'O2';
@@ -5010,30 +5060,32 @@ html[data-theme="dark"] .modal-dialog {
       };
     },
     getMechanismData: function (n, variant) {
-      var active = (variant === 'alkene' || variant === 'alcohol') ? variant : 'alkane';
+      var active = (variant === 'alcohol' || (variant === 'alkene' && n >= 2)) ? variant : 'alkane';
       var st = getCombustionStoich(n, active);
 
       function buildReactantsFrame(cleaveBonds) {
         var atoms = [];
         var bonds = [];
-        var stepX = 56;
+        var stepX = n >= 5 ? 40 : 56;
+        var fuelStartX = n >= 5 ? 50 : 85;
         var fuelYs = st.coeffFuel === 2 ? [100, 255] : [180];
         for (var f = 0; f < st.coeffFuel; f++) {
-          appendFuelMolecule(atoms, bonds, 'f' + f + '_', active, n, 85, fuelYs[f], stepX, cleaveBonds);
+          appendFuelMolecule(atoms, bonds, 'f' + f + '_', active, n, fuelStartX, fuelYs[f], stepX, cleaveBonds);
         }
-        // Grid of O=O molecules on the right half (x: 410..700)
-        var cols = st.coeffO2 > 8 ? 3 : 2;
+        // Grid of O=O molecules on the right half
+        var cols = st.coeffO2 > 12 ? 4 : (st.coeffO2 > 8 ? 3 : 2);
         var rows = Math.ceil(st.coeffO2 / cols);
-        var dy = rows > 4 ? 62 : 72;
+        var dy = rows > 4 ? 62 : (rows > 3 ? 66 : 72);
         var startY = 180 - ((rows - 1) * dy) / 2;
-        var colXs = cols === 3 ? [435, 555, 675] : [480, 625];
+        var colXs = cols === 4 ? [382, 490, 598, 706] : (cols === 3 ? [435, 555, 675] : [480, 625]);
+        var halfO = cols === 4 ? 18 : 23;
         for (var o = 0; o < st.coeffO2; o++) {
           var col = o % cols;
           var row = Math.floor(o / cols);
           var cx = colXs[col];
           var cy = startY + row * dy;
-          atoms.push(mkAtom('o2_' + o + '_a', 'O', cx - 23, cy, 'reagent'));
-          atoms.push(mkAtom('o2_' + o + '_b', 'O', cx + 23, cy, 'reagent'));
+          atoms.push(mkAtom('o2_' + o + '_a', 'O', cx - halfO, cy, 'reagent'));
+          atoms.push(mkAtom('o2_' + o + '_b', 'O', cx + halfO, cy, 'reagent'));
           bonds.push(mkBond('b_o2_' + o, 'o2_' + o + '_a', 'o2_' + o + '_b', 2, cleaveBonds ? 'breaking' : 'normal', cleaveBonds));
         }
         return { atoms: atoms, bonds: bonds };
@@ -5043,38 +5095,42 @@ html[data-theme="dark"] .modal-dialog {
         var atoms = [];
         var bonds = [];
         var bState = forming ? 'forming' : 'normal';
-        // Left half: CO2 grid (up to 8)
-        var cCols = st.coeffCO2 > 4 ? 2 : 1;
+        // Left half: CO2 grid (up to 12)
+        var cCols = st.coeffCO2 > 8 ? 3 : (st.coeffCO2 > 4 ? 2 : 1);
         var cRows = Math.ceil(st.coeffCO2 / cCols);
         var cDy = cRows > 3 ? 74 : 88;
         var cStartY = 180 - ((cRows - 1) * cDy) / 2;
-        var cColXs = cCols === 2 ? [105, 275] : [180];
+        var cColXs = cCols === 3 ? [68, 184, 300] : (cCols === 2 ? [105, 275] : [180]);
+        var oOff = cCols === 3 ? 33 : 45;
         for (var c = 0; c < st.coeffCO2; c++) {
           var cc = c % cCols;
           var cr = Math.floor(c / cCols);
           var cx = cColXs[cc];
           var cy = cStartY + cr * cDy;
-          atoms.push(mkAtom('co2_' + c + '_o1', 'O', cx - 45, cy, 'product_byproduct'));
+          atoms.push(mkAtom('co2_' + c + '_o1', 'O', cx - oOff, cy, 'product_byproduct'));
           atoms.push(mkAtom('co2_' + c + '_c', 'C', cx, cy, 'product_byproduct'));
-          atoms.push(mkAtom('co2_' + c + '_o2', 'O', cx + 45, cy, 'product_byproduct'));
+          atoms.push(mkAtom('co2_' + c + '_o2', 'O', cx + oOff, cy, 'product_byproduct'));
           bonds.push(mkBond('b_co2_' + c + '_1', 'co2_' + c + '_o1', 'co2_' + c + '_c', 2, bState));
           bonds.push(mkBond('b_co2_' + c + '_2', 'co2_' + c + '_c', 'co2_' + c + '_o2', 2, bState));
         }
 
-        // Right half: H2O grid (up to 10)
-        var wCols = st.coeffH2O > 5 ? 2 : 1;
+        // Right half: H2O grid (up to 14)
+        var wCols = st.coeffH2O > 10 ? 3 : (st.coeffH2O > 5 ? 2 : 1);
         var wRows = Math.ceil(st.coeffH2O / wCols);
-        var wDy = wRows > 4 ? 64 : 74;
+        var wDy = wRows > 4 ? 62 : 74;
         var wStartY = 180 - ((wRows - 1) * wDy) / 2;
-        var wColXs = wCols === 2 ? [465, 635] : [550];
+        var wColXs = wCols === 3 ? [434, 558, 682] : (wCols === 2 ? [465, 635] : [550]);
+        var hDx = wCols === 3 ? 26 : 35;
+        var hDy = wCols === 3 ? 14 : 16;
+        var oDy = wCols === 3 ? -8 : -6;
         for (var w = 0; w < st.coeffH2O; w++) {
           var wc = w % wCols;
           var wr = Math.floor(w / wCols);
           var wx = wColXs[wc];
           var wy = wStartY + wr * wDy;
-          atoms.push(mkAtom('h2o_' + w + '_h1', 'H', wx - 35, wy + 16, 'product_byproduct'));
-          atoms.push(mkAtom('h2o_' + w + '_o', 'O', wx, wy - 6, 'product_byproduct'));
-          atoms.push(mkAtom('h2o_' + w + '_h2', 'H', wx + 35, wy + 16, 'product_byproduct'));
+          atoms.push(mkAtom('h2o_' + w + '_h1', 'H', wx - hDx, wy + hDy, 'product_byproduct'));
+          atoms.push(mkAtom('h2o_' + w + '_o', 'O', wx, wy + oDy, 'product_byproduct'));
+          atoms.push(mkAtom('h2o_' + w + '_h2', 'H', wx + hDx, wy + hDy, 'product_byproduct'));
           bonds.push(mkBond('b_h2o_' + w + '_1', 'h2o_' + w + '_o', 'h2o_' + w + '_h1', 1, bState));
           bonds.push(mkBond('b_h2o_' + w + '_2', 'h2o_' + w + '_o', 'h2o_' + w + '_h2', 1, bState));
         }
@@ -5093,12 +5149,16 @@ html[data-theme="dark"] .modal-dialog {
         if (s1.bonds[bi].interactiveTarget) cleaveIds.push(s1.bonds[bi].id);
       }
 
+      var combVariants = [
+        { id: 'alkane', label: { en: 'Alkane (' + alkaneFormula(n) + ')', bm: 'Alkana (' + alkaneFormula(n) + ')' } }
+      ];
+      if (n >= 2) {
+        combVariants.push({ id: 'alkene', label: { en: 'Alkene (' + alkeneFormula(n) + ')', bm: 'Alkena (' + alkeneFormula(n) + ')' } });
+      }
+      combVariants.push({ id: 'alcohol', label: { en: 'Alcohol (' + alcoholFormula(n) + ')', bm: 'Alkohol (' + alcoholFormula(n) + ')' } });
+
       return {
-        variants: [
-          { id: 'alkane', label: { en: 'Alkane (' + alkaneFormula(n) + ')', bm: 'Alkana (' + alkaneFormula(n) + ')' } },
-          { id: 'alkene', label: { en: 'Alkene (' + alkeneFormula(n) + ')', bm: 'Alkena (' + alkeneFormula(n) + ')' } },
-          { id: 'alcohol', label: { en: 'Alcohol (' + alcoholFormula(n) + ')', bm: 'Alkohol (' + alcoholFormula(n) + ')' } }
-        ],
+        variants: combVariants,
         activeVariant: active,
         stages: [
           {
@@ -6759,7 +6819,7 @@ html[data-theme="dark"] .modal-dialog {
   var state = cloneValue(DEFAULT_STATE);
   if (persisted.lang === 'en' || persisted.lang === 'bm') state.lang = persisted.lang;
   if (persisted.theme === 'light' || persisted.theme === 'dark') state.theme = persisted.theme;
-  if (persisted.chainLength === 2 || persisted.chainLength === 3 || persisted.chainLength === 4) {
+  if (persisted.chainLength >= 1 && persisted.chainLength <= 6) {
     state.chainLength = persisted.chainLength;
   }
   if (typeof persisted.sfxEnabled === 'boolean') state.sfxEnabled = persisted.sfxEnabled;
@@ -6894,7 +6954,7 @@ html[data-theme="dark"] .modal-dialog {
     };
     if (mission) {
       if (mission.startSeries) patch.selectedSeriesId = mission.startSeries;
-      if (mission.chainLength === 2 || mission.chainLength === 3 || mission.chainLength === 4) {
+      if (mission.chainLength >= 1 && mission.chainLength <= 6) {
         patch.chainLength = mission.chainLength;
       }
     }
@@ -7797,8 +7857,8 @@ html[data-theme="dark"] .modal-dialog {
     const headingText = lang === 'bm' ? 'Radas & Bahan' : 'Apparatus & Materials';
     const subHint =
       lang === 'bm'
-        ? 'Klik item untuk pasang atau guna di meja makmal.'
-        : 'Click an item to deploy or use on the bench.';
+        ? 'Klik atau seret item ke atas meja makmal.'
+        : 'Click or drag an item onto the lab bench.';
     const emptyText =
       lang === 'bm'
         ? 'Semua radas & bahan dulang telah dipasang di atas meja.'
@@ -7814,16 +7874,21 @@ html[data-theme="dark"] .modal-dialog {
         const nameText = t(item.name, lang);
         const hintText = item.hint ? t(item.hint, lang) : '';
         const roleBadge = item.role ? t(item.role, lang) : '';
+        const iconKey = item.icon || item.id;
         return (
-          '<button type="button" class="kssm-tray-card' +
+          '<button type="button" draggable="false" class="kssm-tray-card' +
           (isActive ? ' is-active' : '') +
           '" data-tray-item="' +
           escapeHtml(item.id) +
+          '" data-icon-type="' +
+          escapeHtml(iconKey) +
+          '" data-item-label="' +
+          escapeHtml(nameText) +
           '" title="' +
           escapeHtml(nameText) +
           '">' +
           '<span class="kssm-tray-icon">' +
-          getItemIconSVG(item.icon || item.id) +
+          getItemIconSVG(iconKey) +
           '</span>' +
           '<span class="kssm-tray-meta">' +
           '<span class="kssm-tray-name">' +
@@ -8358,8 +8423,8 @@ html[data-theme="dark"] .modal-dialog {
       next.activeToolId = null;
       return {
         nextState: next,
-        sfx: 'drop',
-        anim: { type: 'add_ethanol', duration: 1500 },
+        sfx: 'pour',
+        anim: { type: 'add_ethanol', duration: 1550 },
         toast: {
           type: 'success',
           text: { en: '2 cm³ ethanol soaked into glass wool.', bm: '2 cm³ etanol diserapkan ke dalam kapas kaca.' }
@@ -8783,12 +8848,14 @@ html[data-theme="dark"] .modal-dialog {
           '  <path d="M124 140c6-6 12 6 18-3s10 7 18 0M126 151c7-4 13 5 20-2s9 4 14 0" fill="none" stroke="' + (state.ethanolAdded ? '#0284C7' : '#64748B') + '" stroke-width="1.3" stroke-linecap="round"/>' +
           (state.ethanolAdded ? '<text x="144" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284C7">' + fmtSVG('2 cm³ C2H5OH') + '</text>' : '') +
           (activeAnim && activeAnim.type === 'add_ethanol'
-            ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
-              '  <path d="M 144 74 L 148 98 L 140 98 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>' +
-              '  <rect x="139" y="64" width="10" height="12" rx="4" fill="#0284C7"/>' +
-              '</g>' +
-              '<circle class="kssm-drop-fall" cx="144" cy="100" r="3.6" fill="#0EA5E9"/>' +
-              '<circle class="kssm-drop-fall-2" cx="144" cy="100" r="3.2" fill="#38BDF8"/>'
+            ? '<g pointer-events="none">' +
+              '  <g class="kssm-bottle-pour" style="transform-origin: 182px 84px;">' +
+              '    <rect x="168" y="66" width="26" height="40" rx="5" fill="rgba(226,232,240,0.88)" stroke="#475569" stroke-width="1.5"/>' +
+              '    <rect x="171" y="82" width="20" height="20" rx="2" fill="#38BDF8" fill-opacity="0.4"/>' +
+              '    <rect x="175" y="55" width="12" height="12" rx="2" fill="#0284C7"/>' +
+              '  </g>' +
+              '  <path class="kssm-pour-stream" d="M 162 76 Q 148 104 144 136" fill="none" stroke="#38BDF8" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>' +
+              '</g>'
             : '') +
           '</g>'
         : '') +
@@ -9408,8 +9475,8 @@ html[data-theme="dark"] .modal-dialog {
       next.activeToolId = null;
       return {
         nextState: next,
-        sfx: 'drop',
-        anim: { type: 'add_oxidant', target: next.oxidant, duration: 1500 },
+        sfx: 'pour',
+        anim: { type: 'add_oxidant', target: next.oxidant, duration: 1550 },
         toast: {
           type: 'success',
           text:
@@ -9714,17 +9781,20 @@ html[data-theme="dark"] .modal-dialog {
         ? '<g class="kssm-hit" data-action="flask_zone">' +
           '  <rect x="197" y="114" width="26" height="48" fill="url(#ox-glass)" stroke="' + (state.activeToolId === 'kmno4' || state.activeToolId === 'k2cr2o7' ? '#0EA5E9' : glassStroke) + '" stroke-width="2"/>' +
           '  <circle cx="210" cy="196" r="40" fill="url(#ox-glass)" stroke="' + (state.activeToolId === 'kmno4' || state.activeToolId === 'k2cr2o7' ? '#0EA5E9' : glassStroke) + '" stroke-width="2"/>' +
-          // Liquid inside round-bottom flask
-          '  <path class="' + flaskAnimCls + '" d="M 173 204 A 38 38 0 0 0 247 204 Z" fill="' + flaskFill + '"/>' +
-          '  <ellipse class="' + flaskAnimCls + '" cx="210" cy="204" rx="37" ry="4.5" fill="' + flaskFill + '"/>' +
+          // Liquid inside round-bottom flask (rises smoothly when oxidant is poured in)
+          '  <g class="' + (isAddOxAnim ? 'kssm-liquid-topup' : '') + '">' +
+          '    <path class="' + flaskAnimCls + '" d="M 173 204 A 38 38 0 0 0 247 204 Z" fill="' + flaskFill + '"/>' +
+          '    <ellipse class="' + flaskAnimCls + '" cx="210" cy="204" rx="37" ry="4.5" fill="' + flaskFill + '"/>' +
+          '  </g>' +
           (isAddOxAnim
-            ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
-              '  <rect x="204" y="54" width="12" height="16" rx="5" fill="' + oxDropCol + '"/>' +
-              '  <path d="M 205 70 L 215 70 L 212.5 100 L 207.5 100 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>' +
-              '</g>' +
-              '<circle class="kssm-drop-fall" cx="210" cy="102" r="4" fill="' + oxDropCol + '"/>' +
-              '<circle class="kssm-drop-fall-2" cx="210" cy="102" r="3.6" fill="' + oxDropCol + '"/>' +
-              '<circle class="kssm-drop-fall-3" cx="210" cy="102" r="3.4" fill="' + oxDropCol + '"/>'
+            ? '<g pointer-events="none">' +
+              '  <g class="kssm-bottle-pour" style="transform-origin: 246px 76px;">' +
+              '    <rect x="232" y="58" width="26" height="40" rx="5" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="1.5"/>' +
+              '    <rect x="235" y="74" width="20" height="20" rx="2" fill="' + oxDropCol + '" fill-opacity="0.72"/>' +
+              '    <rect x="239" y="48" width="12" height="11" rx="2" fill="' + oxDropCol + '"/>' +
+              '  </g>' +
+              '  <path class="kssm-pour-stream" d="M 226 68 Q 212 96 210 200" fill="none" stroke="' + oxDropCol + '" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>' +
+              '</g>'
             : '') +
           // Label pill positioned cleanly to the left of the flask/neck (zero tube overlap)
           '  <line x1="158" y1="104" x2="196" y2="124" stroke="' + glassStroke + '" stroke-width="1.2" stroke-dasharray="3 2"/>' +
@@ -10135,8 +10205,8 @@ html[data-theme="dark"] .modal-dialog {
         next.activeToolId = null;
         return {
           nextState: next,
-          sfx: 'drop',
-          anim: { type: 'add_reagent', target: 'ethanol', duration: 1500 },
+          sfx: 'pour',
+          anim: { type: 'add_reagent', target: 'ethanol', duration: 1550 },
           toast: {
             type: 'success',
             text: { en: '4 cm³ absolute ethanol added to boiling tube.', bm: '4 cm³ etanol mutlak ditambah ke dalam tabung didih.' }
@@ -10149,8 +10219,8 @@ html[data-theme="dark"] .modal-dialog {
         next.activeToolId = null;
         return {
           nextState: next,
-          sfx: 'drop',
-          anim: { type: 'add_reagent', target: 'ethanoic_acid', duration: 1500 },
+          sfx: 'pour',
+          anim: { type: 'add_reagent', target: 'ethanoic_acid', duration: 1550 },
           toast: {
             type: 'success',
             text: { en: '2 cm³ Glacial Ethanoic Acid added to boiling tube.', bm: '2 cm³ Asid Etanoik Glasial ditambah ke dalam tabung didih.' }
@@ -10350,18 +10420,33 @@ html[data-theme="dark"] .modal-dialog {
         : '<g class="kssm-hit" data-action="boiling_tube">' +
           '  <path d="M 196 92 L 196 226 A 24 24 0 0 0 244 226 L 244 92 Z" fill="url(#est-glass)" stroke="' + (showTubeHighlight ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
           (tubeFillH > 0
-            ? '<path d="M 198 ' + tubeFillY + ' L 242 ' + tubeFillY + ' L 242 226 A 22 22 0 0 1 198 226 Z" fill="' + (state.catalystAdded ? 'rgba(253,224,71,0.28)' : 'rgba(56,189,248,0.26)') + '"/>' +
-              '<ellipse cx="220" cy="' + tubeFillY + '" rx="22" ry="3.5" fill="rgba(255,255,255,0.45)"/>'
+            ? '<g class="' +
+              (isAddAnim && activeAnim.target !== 'conc_h2so4'
+                ? (liquidCount <= 1 ? 'kssm-liquid-rise' : 'kssm-liquid-topup')
+                : '') +
+              '">' +
+              '  <path d="M 198 ' + tubeFillY + ' L 242 ' + tubeFillY + ' L 242 226 A 22 22 0 0 1 198 226 Z" fill="' + (state.catalystAdded ? 'rgba(253,224,71,0.28)' : 'rgba(56,189,248,0.26)') + '"/>' +
+              '  <ellipse cx="220" cy="' + tubeFillY + '" rx="22" ry="3.5" fill="rgba(255,255,255,0.45)"/>' +
+              '</g>'
             : '') +
           '  <line x1="202" y1="102" x2="202" y2="218" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>' +
-          (isAddAnim
+          (isAddAnim && activeAnim.target === 'conc_h2so4'
             ? '<g class="kssm-dropper-squeeze" pointer-events="none">' +
-              '  <rect x="214" y="66" width="12" height="14" rx="4" fill="' + addDropColor + '"/>' +
-              '  <path d="M 215 80 L 225 80 L 222.5 104 L 217.5 104 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>' +
+              '  <rect x="214" y="58" width="12" height="14" rx="4" fill="' + addDropColor + '"/>' +
+              '  <path d="M 215 72 L 225 72 L 222.5 96 L 217.5 96 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>' +
               '</g>' +
-              '<circle class="kssm-drop-fall" cx="220" cy="108" r="3.8" fill="' + addDropColor + '"/>' +
-              '<circle class="kssm-drop-fall-2" cx="220" cy="108" r="3.4" fill="' + addDropColor + '"/>' +
-              '<circle class="kssm-drop-fall-3" cx="220" cy="108" r="3.2" fill="' + addDropColor + '"/>'
+              '<circle class="kssm-drop-fall" cx="220" cy="98" r="3.8" fill="' + addDropColor + '"/>' +
+              '<circle class="kssm-drop-fall-2" cx="220" cy="98" r="3.4" fill="' + addDropColor + '"/>' +
+              '<circle class="kssm-drop-fall-3" cx="220" cy="98" r="3.2" fill="' + addDropColor + '"/>'
+            : isAddAnim
+            ? '<g pointer-events="none">' +
+              '  <g class="kssm-bottle-pour" style="transform-origin: 258px 66px;">' +
+              '    <rect x="244" y="48" width="26" height="40" rx="5" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="1.5"/>' +
+              '    <rect x="247" y="64" width="20" height="20" rx="2" fill="' + addDropColor + '" fill-opacity="0.34"/>' +
+              '    <rect x="251" y="38" width="12" height="11" rx="2" fill="' + addDropColor + '"/>' +
+              '  </g>' +
+              '  <path class="kssm-pour-stream" d="M 238 58 Q 222 86 220 ' + (tubeFillY + 12) + '" fill="none" stroke="' + addDropColor + '" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
+              '</g>'
             : '') +
           (state.heatedGently
             ? '<g class="kssm-bubbles"><circle cx="212" cy="212" r="2.5" fill="#FFF"/><circle cx="226" cy="198" r="2.8" fill="#FFF"/></g>'
@@ -10784,6 +10869,7 @@ html[data-theme="dark"] .modal-dialog {
         return {
           nextState: next,
           sfx: 'pour',
+          anim: { type: 'pour_fuel', target: 'hexane', duration: 1550 },
           toast: {
             type: 'success',
             text: { en: '2 cm³ of hexane, C6H14 poured into the left evaporating dish.', bm: '2 cm³ heksana, C6H14 dituang ke dalam piring penyejat kiri.' }
@@ -10797,6 +10883,7 @@ html[data-theme="dark"] .modal-dialog {
         return {
           nextState: next,
           sfx: 'pour',
+          anim: { type: 'pour_fuel', target: 'hexene', duration: 1550 },
           toast: {
             type: 'success',
             text: { en: '2 cm³ of hexene, C6H12 poured into the right evaporating dish.', bm: '2 cm³ heksena, C6H12 dituang ke dalam piring penyejat kanan.' }
@@ -11135,6 +11222,19 @@ html[data-theme="dark"] .modal-dialog {
         (state.activeToolId === 'splinter' && poured && !lit) ||
         (state.activeToolId === 'filter_paper' && lit && !filterDone);
       const isSootAnim = Boolean(activeAnim && activeAnim.type === 'soot_test' && activeAnim.target === id);
+      const isPourAnim = Boolean(activeAnim && activeAnim.type === 'pour_fuel' && activeAnim.target === id);
+      const streamColor = isHeavy ? '#F59E0B' : '#38BDF8';
+      const bottleCap = isHeavy ? '#D97706' : '#475569';
+      const pourSvg = isPourAnim
+        ? '<g pointer-events="none">' +
+          '  <g class="kssm-bottle-pour" style="transform-origin: ' + (cx + 42) + 'px 236px;">' +
+          '    <rect x="' + (cx + 28) + '" y="218" width="28" height="44" rx="5" fill="rgba(226,232,240,0.88)" stroke="#475569" stroke-width="1.6"/>' +
+          '    <rect x="' + (cx + 31) + '" y="236" width="22" height="22" rx="2" fill="' + streamColor + '" fill-opacity="0.35"/>' +
+          '    <rect x="' + (cx + 35) + '" y="206" width="14" height="13" rx="2" fill="' + bottleCap + '"/>' +
+          '  </g>' +
+          '  <path class="kssm-pour-stream" d="M ' + (cx + 18) + ' 228 Q ' + (cx + 4) + ' 268 ' + cx + ' 322" fill="none" stroke="' + streamColor + '" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round"/>' +
+          '</g>'
+        : '';
 
       const smokeSvg = lit
         ? (isHeavy
@@ -11176,12 +11276,16 @@ html[data-theme="dark"] .modal-dialog {
       return (
         '<g class="kssm-hit" data-action="dish" data-target="' + id + '">' +
         filterSvg +
+        pourSvg +
         smokeSvg +
         flameSvg +
         '  <path d="M ' + (cx - 78) + ' 322 Q ' + (cx - 66) + ' 364 ' + cx + ' 364 Q ' + (cx + 66) + ' 364 ' + (cx + 78) + ' 322 Z" fill="' + dishFill + '" stroke="' + (highlight ? '#0EA5E9' : dishStroke) + '" stroke-width="' + (highlight ? '3' : '2.2') + '"/>' +
         '  <ellipse cx="' + cx + '" cy="322" rx="78" ry="12" fill="' + (poured ? 'rgba(56,189,248,0.28)' : dishFill) + '" stroke="' + (highlight ? '#0EA5E9' : dishStroke) + '" stroke-width="' + (highlight ? '3' : '2.2') + '"/>' +
         (poured
-          ? '<ellipse cx="' + cx + '" cy="324" rx="58" ry="7.5" fill="' + (isHeavy ? 'rgba(245,158,11,0.34)' : 'rgba(56,189,248,0.34)') + '"/>'
+          ? '<g class="' + (isPourAnim ? 'kssm-liquid-rise' : '') + '">' +
+            '  <path d="M ' + (cx - 60) + ' 324 Q ' + (cx - 50) + ' 352 ' + cx + ' 352 Q ' + (cx + 50) + ' 352 ' + (cx + 60) + ' 324 Z" fill="' + (isHeavy ? 'rgba(245,158,11,0.34)' : 'rgba(56,189,248,0.34)') + '"/>' +
+            '  <ellipse cx="' + cx + '" cy="324" rx="58" ry="7.5" fill="' + (isHeavy ? 'rgba(245,158,11,0.42)' : 'rgba(56,189,248,0.42)') + '"/>' +
+            '</g>'
           : '<text x="' + cx + '" y="326" text-anchor="middle" font-size="10" fill="' + muted + '">' + (lang === 'bm' ? 'Kosong' : 'Empty') + '</text>') +
         '  <text x="' + cx + '" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="' + ink + '">' + fmtSVG(titleText) + '</text>' +
         '  <text x="' + cx + '" y="408" text-anchor="middle" font-size="10" fill="' + muted + '">' + (lang === 'bm' ? 'Piring Penyejat' : 'Evaporating Dish') + '</text>' +
@@ -11518,6 +11622,7 @@ html[data-theme="dark"] .modal-dialog {
       // Stage (a): Fermentation
       glucoseAdded: false,
       yeastAdded: false,
+      rodInserted: false,
       stirred: false,
       deliveryAttached: false,
       fermentedDay: 0, // 0..3
@@ -11618,8 +11723,12 @@ html[data-theme="dark"] .modal-dialog {
         id: 'stir_mix',
         title: { en: 'Stir with Glass Rod', bm: 'Kacau dengan Rod Kaca' },
         instruction: {
-          en: 'Select the Glass Rod and click the conical flask to stir until the mixture is even.',
-          bm: 'Pilih Rod Kaca dan klik kelalang kon untuk mengacau sehingga campuran sekata.'
+          en: s.rodInserted && !s.stirred
+            ? 'Drag the Glass Rod back and forth inside the conical flask to stir until 100% evenly mixed!'
+            : 'Drag or click the Glass Rod onto the conical flask, then swirl it to stir until even.',
+          bm: s.rodInserted && !s.stirred
+            ? 'Seret Rod Kaca ke kiri dan ke kanan di dalam kelalang kon sehingga 100% sebati!'
+            : 'Seret atau klik Rod Kaca ke kelalang kon, kemudian kacau hingga campuran sekata.'
         },
         completed: s.stirred
       },
@@ -11707,6 +11816,7 @@ html[data-theme="dark"] .modal-dialog {
           return {
             nextState: next,
             sfx: 'pour',
+            anim: { type: 'add_glucose', duration: 1100 },
             toast: { type: 'success', text: { en: '20 g of glucose, C6H12O6 added to 200 cm³ distilled water.', bm: '20 g glukosa, C6H12O6 ditambah ke dalam 200 cm³ air suling.' } }
           };
         }
@@ -11717,21 +11827,27 @@ html[data-theme="dark"] .modal-dialog {
           return {
             nextState: next,
             sfx: 'pour',
-            toast: { type: 'success', text: { en: '10 g of yeast added. Now stir evenly using the Glass Rod.', bm: '10 g yis ditambah. Sekarang kacau sekata menggunakan Rod Kaca.' } }
+            anim: { type: 'add_yeast', duration: 1100 },
+            toast: { type: 'success', text: { en: '10 g of yeast added. Now insert the Glass Rod and stir evenly.', bm: '10 g yis ditambah. Sekarang masukkan Rod Kaca dan kacau sekata.' } }
           };
         }
         if (next.activeToolId === 'glass_rod') {
           if (!next.glucoseAdded || !next.yeastAdded) {
             return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add both glucose and yeast before stirring.', bm: 'Tambah kedua-dua glukosa dan yis sebelum mengacau.' } } };
           }
-          next.stirred = true;
-          next.deployedIds.push('glass_rod');
+          next.rodInserted = true;
+          if (next.deployedIds.indexOf('glass_rod') === -1) next.deployedIds.push('glass_rod');
           next.activeToolId = null;
           return {
             nextState: next,
-            sfx: 'stir',
-            anim: { type: 'stir_mix', duration: 1700 },
-            toast: { type: 'success', text: { en: 'Mixture stirred evenly! Now fit the stopper and delivery tube into limewater.', bm: 'Campuran dikacau sekata! Pasangkan penyumbat dan salur penghantar ke dalam air kapur.' } }
+            sfx: 'click',
+            toast: {
+              type: 'info',
+              text: {
+                en: 'Glass rod inserted! Drag the rod left and right inside the flask to stir until evenly mixed.',
+                bm: 'Rod kaca dimasukkan! Seret rod ke kiri dan ke kanan dalam kelalang untuk mengacau sehingga sebati.'
+              }
+            }
           };
         }
         if (next.activeToolId === 'delivery_limewater') {
@@ -11747,6 +11863,19 @@ html[data-theme="dark"] .modal-dialog {
             toast: { type: 'success', text: { en: 'Delivery tube immersed in limewater (anaerobic seal ready). Click the 3-Day Time-Lapse button!', bm: 'Salur penghantar terendam dalam air kapur. Klik butang Selang Masa 3 Hari!' } }
           };
         }
+      }
+
+      if (action === 'complete_stir') {
+        if (!next.glucoseAdded || !next.yeastAdded || next.stirred) return null;
+        next.stirred = true;
+        next.rodInserted = false;
+        if (next.deployedIds.indexOf('glass_rod') === -1) next.deployedIds.push('glass_rod');
+        next.activeToolId = null;
+        return {
+          nextState: next,
+          sfx: 'success',
+          toast: { type: 'success', text: { en: 'Mixture stirred evenly! Now fit the stopper and delivery tube into limewater.', bm: 'Campuran dikacau sekata! Pasangkan penyumbat dan salur penghantar ke dalam air kapur.' } }
+        };
       }
 
       if (action === 'run_timelapse') {
@@ -11896,7 +12025,9 @@ html[data-theme="dark"] .modal-dialog {
     const benchEdge = isDark ? '#0F172A' : '#CBD5E1';
     const glassStroke = isDark ? '#94A3B8' : '#64748B';
     const labelBg = isDark ? 'rgba(15,23,42,0.92)' : 'rgba(255,255,255,0.95)';
-    const isStirAnim = Boolean(activeAnim && activeAnim.type === 'stir_mix');
+    const isAddGlucose = Boolean(activeAnim && activeAnim.type === 'add_glucose');
+    const isAddYeast = Boolean(activeAnim && activeAnim.type === 'add_yeast');
+    const isInteractiveStir = Boolean(state.rodInserted && !state.stirred);
     const isTimeLapse = Boolean(activeAnim && activeAnim.type === 'ferment_timelapse');
     const flaskMixFill = state.yeastAdded ? 'rgba(253,230,138,0.52)' : state.glucoseAdded ? 'rgba(186,230,253,0.48)' : 'rgba(56,189,248,0.28)';
     const highlightFlask = state.activeToolId === 'glucose' || state.activeToolId === 'yeast' || state.activeToolId === 'glass_rod' || state.activeToolId === 'delivery_limewater';
@@ -11915,12 +12046,36 @@ html[data-theme="dark"] .modal-dialog {
 
       // Conical Flask (left)
       '<g class="kssm-hit" data-action="ferm_flask">' +
-      '  <path d="M 192 146 L 238 146 L 238 190 L 298 352 Q 302 364 288 364 L 142 364 Q 128 364 132 352 L 192 190 Z" fill="url(#ferm-glass)" stroke="' + (highlightFlask ? '#0EA5E9' : glassStroke) + '" stroke-width="' + (highlightFlask ? '3' : '2.3') + '"/>' +
+      '  <path d="M 192 146 L 238 146 L 238 190 L 298 352 Q 302 364 288 364 L 142 364 Q 128 364 132 352 L 192 190 Z" fill="url(#ferm-glass)" stroke="' + (highlightFlask || isInteractiveStir ? '#0EA5E9' : glassStroke) + '" stroke-width="' + (highlightFlask || isInteractiveStir ? '3' : '2.3') + '"/>' +
       '  <path d="M 164 268 L 266 268 L 298 352 Q 302 362 288 362 L 142 362 Q 128 362 132 352 Z" fill="' + flaskMixFill + '"/>' +
       '  <line x1="164" y1="268" x2="266" y2="268" stroke="#38BDF8" stroke-width="1.6"/>' +
-      (state.glucoseAdded && !state.stirred ? '<ellipse cx="215" cy="354" rx="44" ry="6" fill="#F8FAFC" fill-opacity="0.85"/>' : '') +
-      (state.yeastAdded && !state.stirred ? '<ellipse cx="235" cy="346" rx="28" ry="5" fill="#D97706" fill-opacity="0.65"/>' : '') +
-      (isStirAnim ? '<line class="kssm-stir-spin" x1="215" y1="92" x2="215" y2="338" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round"/>' : '') +
+      (isAddGlucose
+        ? '<g pointer-events="none"><circle class="kssm-solid-fall" cx="210" cy="146" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.8"/><circle class="kssm-solid-fall-2" cx="218" cy="146" r="3.6" fill="#FFFFFF"/><circle class="kssm-solid-fall-3" cx="214" cy="146" r="4.2" fill="#E2E8F0"/></g>'
+        : '') +
+      (isAddYeast
+        ? '<g pointer-events="none"><circle class="kssm-solid-fall" cx="212" cy="146" r="4" fill="#F59E0B"/><circle class="kssm-solid-fall-2" cx="220" cy="146" r="3.6" fill="#D97706"/><circle class="kssm-solid-fall-3" cx="215" cy="146" r="3.8" fill="#FBBF24"/></g>'
+        : '') +
+      (state.glucoseAdded && !state.stirred ? '<ellipse data-stir-powder="glucose" cx="215" cy="354" rx="44" ry="6" fill="#F8FAFC" fill-opacity="0.85"/>' : '') +
+      (state.yeastAdded && !state.stirred ? '<ellipse data-stir-powder="yeast" cx="235" cy="346" rx="28" ry="5" fill="#D97706" fill-opacity="0.65"/>' : '') +
+      (isInteractiveStir
+        ? '<g data-stir-zone="true" style="cursor: ew-resize; touch-action: none;">' +
+          '  <ellipse data-stir-ripple="true" cx="215" cy="272" rx="46" ry="7" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 5" opacity="0.35"/>' +
+          '  <ellipse data-stir-ripple="true" cx="215" cy="310" rx="54" ry="8" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="8 6" opacity="0.28"/>' +
+          '  <g data-stir-rod="true">' +
+          '    <line x1="215" y1="84" x2="215" y2="346" stroke="#BAE6FD" stroke-width="8" stroke-linecap="round"/>' +
+          '    <line x1="215" y1="84" x2="215" y2="346" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>' +
+          '    <circle cx="215" cy="84" r="5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>' +
+          '  </g>' +
+          // Generous transparent drag hit area around rod and flask interior
+          '  <rect x="132" y="76" width="168" height="284" fill="transparent"/>' +
+          '  <g pointer-events="none">' +
+          '    <rect x="266" y="138" width="178" height="46" rx="10" fill="' + labelBg + '" stroke="#0284C7" stroke-width="1.5"/>' +
+          '    <text data-stir-label="true" x="355" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0284C7">' + (lang === 'bm' ? '↔ Seret rod kaca untuk kacau (0%)' : '↔ Drag rod left/right to stir (0%)') + '</text>' +
+          '    <rect x="282" y="166" width="146" height="8" rx="4" fill="rgba(148,163,184,0.28)"/>' +
+          '    <rect data-stir-bar="true" x="282" y="166" width="4" height="8" rx="4" fill="#0284C7"/>' +
+          '  </g>' +
+          '</g>'
+        : '') +
       (state.fermentedDone
         ? '<g class="kssm-bubbles"><circle cx="196" cy="326" r="4" fill="#FFF" fill-opacity="0.85"/><circle cx="222" cy="312" r="3.4" fill="#FFF" fill-opacity="0.85"/><circle cx="236" cy="296" r="4.2" fill="#FFF" fill-opacity="0.85"/></g>'
         : '') +
@@ -11981,11 +12136,109 @@ html[data-theme="dark"] .modal-dialog {
     containerEl.querySelectorAll('.kssm-hit').forEach(function (el) {
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        if (isInteractiveStir && el.getAttribute('data-action') === 'ferm_flask') return;
         if (containerEl._onBenchAction) {
           containerEl._onBenchAction(el.getAttribute('data-action'), el.getAttribute('data-target') || '');
         }
       });
     });
+
+    // Interactive glass rod stirring controller (drag back-and-forth or tap 3x to mix to 100%)
+    const stirZone = containerEl.querySelector('[data-stir-zone]');
+    if (isInteractiveStir && stirZone) {
+      const rodEl = containerEl.querySelector('[data-stir-rod]');
+      const barEl = containerEl.querySelector('[data-stir-bar]');
+      const lblEl = containerEl.querySelector('[data-stir-label]');
+      const ripples = containerEl.querySelectorAll('[data-stir-ripple]');
+      const powders = containerEl.querySelectorAll('[data-stir-powder]');
+      const svgEl = containerEl.querySelector('svg');
+      let stirProgress = 0;
+      let draggingRod = false;
+      let lastX = 0;
+      let movedDist = 0;
+      let lastSfxMark = 0;
+      let completed = false;
+
+      function updateStirUI(offsetX) {
+        const pct = Math.min(100, Math.round(stirProgress));
+        const clamped = Math.max(-20, Math.min(20, offsetX || 0));
+        const tilt = clamped * 0.45;
+        if (rodEl) {
+          rodEl.setAttribute('transform', 'translate(' + clamped.toFixed(1) + ', 0) rotate(' + tilt.toFixed(1) + ' 215 160)');
+        }
+        if (barEl) barEl.setAttribute('width', String(Math.max(4, Math.round((pct / 100) * 146))));
+        if (lblEl) {
+          lblEl.textContent = (lang === 'bm' ? '↔ Mengacau campuran (' : '↔ Stirring mixture (') + pct + '%)';
+        }
+        const rem = Math.max(0.05, 1 - pct / 100);
+        powders.forEach(function (p) {
+          p.setAttribute('fill-opacity', String((0.8 * rem).toFixed(2)));
+        });
+        ripples.forEach(function (r) {
+          r.setAttribute('opacity', draggingRod ? '0.85' : '0.35');
+          if (draggingRod) r.classList.add('kssm-stir-ripple');
+          else r.classList.remove('kssm-stir-ripple');
+        });
+        if (pct >= lastSfxMark + 28 && containerEl._playSFX) {
+          lastSfxMark = pct;
+          containerEl._playSFX('stir');
+        }
+        if (pct >= 100 && !completed) {
+          completed = true;
+          draggingRod = false;
+          if (containerEl._onBenchAction) {
+            containerEl._onBenchAction('complete_stir', '');
+          }
+        }
+      }
+
+      stirZone.addEventListener('pointerdown', function (ev) {
+        if (completed) return;
+        ev.stopPropagation();
+        ev.preventDefault();
+        draggingRod = true;
+        lastX = ev.clientX;
+        movedDist = 0;
+        if (stirZone.setPointerCapture) {
+          try { stirZone.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+        updateStirUI(0);
+
+        function onMove(moveEv) {
+          if (!draggingRod || completed) return;
+          const dx = moveEv.clientX - lastX;
+          lastX = moveEv.clientX;
+          movedDist += Math.abs(dx);
+          stirProgress = Math.min(100, stirProgress + Math.abs(dx) * 0.34);
+          let relOffset = 0;
+          if (svgEl) {
+            const rect = svgEl.getBoundingClientRect();
+            const svgX = ((moveEv.clientX - rect.left) / (rect.width || 1)) * 860;
+            relOffset = svgX - 215;
+          }
+          updateStirUI(relOffset);
+        }
+
+        function onUp() {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          draggingRod = false;
+          // Tap / quick click fallback advances stirring smoothly by 34% per swirl
+          if (!completed && movedDist < 10) {
+            stirProgress = Math.min(100, stirProgress + 34);
+            if (containerEl._playSFX) containerEl._playSFX('stir');
+            updateStirUI(stirProgress % 68 === 0 ? -12 : 12);
+          } else if (!completed) {
+            updateStirUI(0);
+          }
+        }
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
   }
 
   function renderStageBSVG(containerEl, state, lang, theme, activeAnim) {
@@ -12000,6 +12253,7 @@ html[data-theme="dark"] .modal-dialog {
     const labelBg = isDark ? 'rgba(15,23,42,0.92)' : 'rgba(255,255,255,0.95)';
     const jacketFilled = state.waterInConnected && state.waterOutConnected;
     const isDistillAnim = Boolean(activeAnim && activeAnim.type === 'distill_78');
+    const isPourFiltrate = Boolean(activeAnim && activeAnim.type === 'pour_filtrate');
 
     containerEl.innerHTML =
       '<svg class="kssm-lab-svg" viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity 2B Distillation at 78 C">' +
@@ -12039,7 +12293,23 @@ html[data-theme="dark"] .modal-dialog {
       '<g class="kssm-hit" data-action="distill_flask">' +
       '  <rect x="197" y="132" width="26" height="36" fill="url(#fdist-glass)" stroke="' + (state.activeToolId === 'filter_funnel' ? '#0EA5E9' : glassStroke) + '" stroke-width="2"/>' +
       '  <circle cx="210" cy="202" r="38" fill="url(#fdist-glass)" stroke="' + (state.activeToolId === 'filter_funnel' ? '#0EA5E9' : glassStroke) + '" stroke-width="2"/>' +
-      (state.filtered ? '<path d="M 174 210 A 36 36 0 0 0 246 210 Z" fill="rgba(253,230,138,0.52)"/>' : '<text x="210" y="206" text-anchor="middle" font-size="9" fill="' + muted + '">' + (lang === 'bm' ? 'Kosong' : 'Empty') + '</text>') +
+      (state.filtered
+        ? '<g class="' + (isPourFiltrate ? 'kssm-liquid-rise' : '') + '">' +
+          '  <path d="M 174 210 A 36 36 0 0 0 246 210 Z" fill="rgba(253,230,138,0.54)"/>' +
+          '  <ellipse cx="210" cy="210" rx="35" ry="4" fill="rgba(253,230,138,0.68)"/>' +
+          '</g>'
+        : '<text x="210" y="206" text-anchor="middle" font-size="9" fill="' + muted + '">' + (lang === 'bm' ? 'Kosong' : 'Empty') + '</text>') +
+      (isPourFiltrate
+        ? '<g pointer-events="none">' +
+          '  <polygon points="184,96 236,96 215,126 215,148 205,148 205,126" fill="rgba(226,232,240,0.82)" stroke="#64748B" stroke-width="1.6"/>' +
+          '  <polygon points="190,100 230,100 212,122 208,122" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>' +
+          '  <g class="kssm-bottle-pour" style="transform-origin: 254px 72px;">' +
+          '    <path d="M 244 54 L 266 54 L 270 90 L 240 90 Z" fill="rgba(253,230,138,0.72)" stroke="#475569" stroke-width="1.6"/>' +
+          '  </g>' +
+          '  <path class="kssm-pour-stream" d="M 238 68 Q 218 82 210 106" fill="none" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
+          '  <path class="kssm-pour-stream" d="M 210 146 L 210 208" fill="none" stroke="#FDE047" stroke-opacity="0.82" stroke-width="3.4" stroke-linecap="round"/>' +
+          '</g>'
+        : '') +
       '</g>' +
       // Distillation hotspot
       (!state.distillAttached
@@ -12097,11 +12367,109 @@ html[data-theme="dark"] .modal-dialog {
     containerEl.querySelectorAll('.kssm-hit').forEach(function (el) {
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        if (isInteractiveStir && el.getAttribute('data-action') === 'ferm_flask') return;
         if (containerEl._onBenchAction) {
           containerEl._onBenchAction(el.getAttribute('data-action'), el.getAttribute('data-target') || '');
         }
       });
     });
+
+    // Interactive glass rod stirring controller (drag back-and-forth or tap 3x to mix to 100%)
+    const stirZone = containerEl.querySelector('[data-stir-zone]');
+    if (isInteractiveStir && stirZone) {
+      const rodEl = containerEl.querySelector('[data-stir-rod]');
+      const barEl = containerEl.querySelector('[data-stir-bar]');
+      const lblEl = containerEl.querySelector('[data-stir-label]');
+      const ripples = containerEl.querySelectorAll('[data-stir-ripple]');
+      const powders = containerEl.querySelectorAll('[data-stir-powder]');
+      const svgEl = containerEl.querySelector('svg');
+      let stirProgress = 0;
+      let draggingRod = false;
+      let lastX = 0;
+      let movedDist = 0;
+      let lastSfxMark = 0;
+      let completed = false;
+
+      function updateStirUI(offsetX) {
+        const pct = Math.min(100, Math.round(stirProgress));
+        const clamped = Math.max(-20, Math.min(20, offsetX || 0));
+        const tilt = clamped * 0.45;
+        if (rodEl) {
+          rodEl.setAttribute('transform', 'translate(' + clamped.toFixed(1) + ', 0) rotate(' + tilt.toFixed(1) + ' 215 160)');
+        }
+        if (barEl) barEl.setAttribute('width', String(Math.max(4, Math.round((pct / 100) * 146))));
+        if (lblEl) {
+          lblEl.textContent = (lang === 'bm' ? '↔ Mengacau campuran (' : '↔ Stirring mixture (') + pct + '%)';
+        }
+        const rem = Math.max(0.05, 1 - pct / 100);
+        powders.forEach(function (p) {
+          p.setAttribute('fill-opacity', String((0.8 * rem).toFixed(2)));
+        });
+        ripples.forEach(function (r) {
+          r.setAttribute('opacity', draggingRod ? '0.85' : '0.35');
+          if (draggingRod) r.classList.add('kssm-stir-ripple');
+          else r.classList.remove('kssm-stir-ripple');
+        });
+        if (pct >= lastSfxMark + 28 && containerEl._playSFX) {
+          lastSfxMark = pct;
+          containerEl._playSFX('stir');
+        }
+        if (pct >= 100 && !completed) {
+          completed = true;
+          draggingRod = false;
+          if (containerEl._onBenchAction) {
+            containerEl._onBenchAction('complete_stir', '');
+          }
+        }
+      }
+
+      stirZone.addEventListener('pointerdown', function (ev) {
+        if (completed) return;
+        ev.stopPropagation();
+        ev.preventDefault();
+        draggingRod = true;
+        lastX = ev.clientX;
+        movedDist = 0;
+        if (stirZone.setPointerCapture) {
+          try { stirZone.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+        updateStirUI(0);
+
+        function onMove(moveEv) {
+          if (!draggingRod || completed) return;
+          const dx = moveEv.clientX - lastX;
+          lastX = moveEv.clientX;
+          movedDist += Math.abs(dx);
+          stirProgress = Math.min(100, stirProgress + Math.abs(dx) * 0.34);
+          let relOffset = 0;
+          if (svgEl) {
+            const rect = svgEl.getBoundingClientRect();
+            const svgX = ((moveEv.clientX - rect.left) / (rect.width || 1)) * 860;
+            relOffset = svgX - 215;
+          }
+          updateStirUI(relOffset);
+        }
+
+        function onUp() {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          draggingRod = false;
+          // Tap / quick click fallback advances stirring smoothly by 34% per swirl
+          if (!completed && movedDist < 10) {
+            stirProgress = Math.min(100, stirProgress + 34);
+            if (containerEl._playSFX) containerEl._playSFX('stir');
+            updateStirUI(stirProgress % 68 === 0 ? -12 : 12);
+          } else if (!completed) {
+            updateStirUI(0);
+          }
+        }
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
   }
 
   function renderBenchSVG(containerEl, state, lang, theme, activeAnim) {
@@ -12156,6 +12524,14 @@ html[data-theme="dark"] .modal-dialog {
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
+
+  const FORCEPS_MG_CURSOR_SVG =
+    '<svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">' +
+    '<path d="M 6 6 L 17 20 L 22 25" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M 10 4 L 20 18 L 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M 16 26 Q 22 21 28 27 Q 31 30 33 26" fill="none" stroke="#E2E8F0" stroke-width="3.6" stroke-linecap="round"/>' +
+    '<path d="M 16 26 Q 22 21 28 27 Q 31 30 33 26" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>' +
+    '</svg>';
 
   function getInitialState() {
     return {
@@ -12219,67 +12595,168 @@ html[data-theme="dark"] .modal-dialog {
 
   function getTrayItems(s) {
     if (s.subTab === 'bases') {
-      const items = [
-        { id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Add to test tube', bm: 'Tambah ke tabung uji' } }
-      ];
-      if (s.baseReagent === 'naoh') {
-        items.push({ id: 'naoh', icon: 'naoh', name: { en: 'NaOH Solution (2 cm³)', bm: 'Larutan NaOH (2 cm³)' }, hint: { en: 'Alkali reactant', bm: 'Bahan tindak balas alkali' } });
-      } else {
-        items.push({ id: 'cuo', icon: 'cuo', name: { en: 'CuO Powder (1 spatula)', bm: 'Serbuk CuO (1 spatula)' }, hint: { en: 'Black metal oxide', bm: 'Oksida logam hitam' } });
+      const items = [];
+      if (!s.baseAcidAdded) {
+        items.push({ id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Pour into test tube', bm: 'Tuang ke tabung uji' } });
       }
-      items.push(
-        { id: 'test_tube_holder', icon: 'test_tube_holder', name: { en: 'Pour into Evaporating Dish', bm: 'Tuang ke Piring Penyejat' }, hint: { en: 'Transfer mixture to dish', bm: 'Pindah campuran ke piring' } },
-        { id: 'bunsen_burner', icon: 'bunsen_burner', name: { en: 'Bunsen Burner', bm: 'Penunu Bunsen' }, hint: { en: 'Heat until dry', bm: 'Panaskan hingga kering' } }
-      );
+      if (!s.baseReagentAdded) {
+        if (s.baseReagent === 'naoh') {
+          items.push({ id: 'naoh', icon: 'naoh', name: { en: 'NaOH Solution (2 cm³)', bm: 'Larutan NaOH (2 cm³)' }, hint: { en: 'Alkali reactant', bm: 'Bahan tindak balas alkali' } });
+        } else {
+          items.push({ id: 'cuo', icon: 'cuo', name: { en: 'CuO Powder (1 spatula)', bm: 'Serbuk CuO (1 spatula)' }, hint: { en: 'Black metal oxide', bm: 'Oksida logam hitam' } });
+        }
+      }
+      // NOTE: No "Pour into Evaporating Dish" button in panel — student drags the test tube directly above the evaporating dish!
+      if (!s.baseHeatedDry) {
+        items.push({ id: 'bunsen_burner', icon: 'bunsen_burner', name: { en: 'Bunsen Burner', bm: 'Penunu Bunsen' }, hint: { en: 'Heat dish until dry', bm: 'Panaskan piring hingga kering' } });
+      }
       return items;
     }
 
     if (s.subTab === 'carbonates') {
-      return [
-        { id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Pour into test tube', bm: 'Tuang ke tabung uji' } },
-        s.carbReagent === 'na2co3'
-          ? { id: 'na2co3', icon: 'na2co3', name: { en: 'Na2CO3 Powder (1 spatula)', bm: 'Serbuk Na2CO3 (1 spatula)' }, hint: { en: 'White sodium carbonate', bm: 'Natrium karbonat putih' } }
-          : { id: 'caco3', icon: 'caco3', name: { en: 'CaCO3 Powder (1 spatula)', bm: 'Serbuk CaCO3 (1 spatula)' }, hint: { en: 'White calcium carbonate', bm: 'Kalsium karbonat putih' } },
-        { id: 'delivery_limewater', icon: 'delivery_limewater', name: { en: 'Stopper & Delivery Tube', bm: 'Penyumbat & Salur Penghantar' }, hint: { en: 'Dip into limewater', bm: 'Rendam ke dalam air kapur' } }
-      ];
+      const items = [];
+      if (!s.carbAcidAdded) {
+        items.push({ id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Pour into test tube', bm: 'Tuang ke tabung uji' } });
+      }
+      if (!s.carbSolidAdded) {
+        items.push(
+          s.carbReagent === 'na2co3'
+            ? { id: 'na2co3', icon: 'na2co3', name: { en: 'Na2CO3 Powder (1 spatula)', bm: 'Serbuk Na2CO3 (1 spatula)' }, hint: { en: 'White sodium carbonate', bm: 'Natrium karbonat putih' } }
+            : { id: 'caco3', icon: 'caco3', name: { en: 'CaCO3 Powder (1 spatula)', bm: 'Serbuk CaCO3 (1 spatula)' }, hint: { en: 'White calcium carbonate', bm: 'Kalsium karbonat putih' } }
+        );
+      }
+      if (!s.carbTubeAttached) {
+        items.push({ id: 'delivery_limewater', icon: 'delivery_limewater', name: { en: 'Stopper & Delivery Tube', bm: 'Penyumbat & Salur Penghantar' }, hint: { en: 'Dip into limewater', bm: 'Rendam ke dalam air kapur' } });
+      }
+      return items;
     }
 
-    // Sub-tab C: Reactive Metals
+    // Sub-tab C: Reactive Metals (Mg ribbon is pre-deployed on watch glass — NOT in panel!)
     const items = [];
-    if (s.metalReagent === 'mg') {
-      items.push({ id: 'sandpaper', icon: 'sandpaper', name: { en: 'Sandpaper', bm: 'Kertas Pasir' }, hint: { en: 'Clean Mg ribbon oxide layer', bm: 'Gosok lapisan oksida Mg' } });
+    if (s.metalReagent === 'mg' && !s.mgCleaned) {
+      items.push({ id: 'sandpaper', icon: 'sandpaper', name: { en: 'Sandpaper', bm: 'Kertas Pasir' }, hint: { en: 'Rub Mg ribbon oxide layer', bm: 'Gosok lapisan oksida Mg' } });
     }
-    items.push(
-      { id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Pour into test tube', bm: 'Tuang ke tabung uji' } },
-      s.metalReagent === 'zn'
-        ? { id: 'zn_powder', icon: 'zn_powder', name: { en: 'Zinc Powder (Zn)', bm: 'Serbuk Zink (Zn)' }, hint: { en: 'Add to acid', bm: 'Tambah ke dalam asid' } }
-        : { id: 'mg_ribbon', icon: 'mg_ribbon', name: { en: 'Magnesium Ribbon (Mg)', bm: 'Pita Magnesium (Mg)' }, hint: { en: 'Add cleaned Mg to acid', bm: 'Tambah Mg bersih ke asid' } },
-      { id: 'stopper_tube', icon: 'stopper_tube', name: { en: 'Stopper (Trap Gas)', bm: 'Penyumbat (Perangkap Gas)' }, hint: { en: 'Collect hydrogen gas', bm: 'Kumpul gas hidrogen' } },
-      { id: 'splinter', icon: 'splinter', name: { en: 'Lighted Wooden Splinter', bm: 'Kayu Uji Menyala' }, hint: { en: "Test for 'pop' sound", bm: "Uji bunyi 'pop'" } }
-    );
+    if (!s.metalAcidAdded) {
+      items.push({ id: 'ethanoic_dilute', icon: 'ethanoic_dilute', name: { en: 'Dilute Ethanoic Acid (2 cm³)', bm: 'Asid Etanoik Cair (2 cm³)' }, hint: { en: 'Pour into test tube', bm: 'Tuang ke tabung uji' } });
+    }
+    if (s.metalReagent === 'zn' && !s.metalDropped) {
+      items.push({ id: 'zn_powder', icon: 'zn_powder', name: { en: 'Zinc Powder (Zn)', bm: 'Serbuk Zink (Zn)' }, hint: { en: 'Add to acid', bm: 'Tambah ke dalam asid' } });
+    }
+    if (!s.metalStoppered) {
+      items.push({ id: 'stopper_tube', icon: 'stopper_tube', name: { en: 'Stopper (Trap Gas)', bm: 'Penyumbat (Perangkap Gas)' }, hint: { en: 'Collect hydrogen gas', bm: 'Kumpul gas hidrogen' } });
+    }
+    if (!s.metalPopped) {
+      items.push({ id: 'splinter', icon: 'splinter', name: { en: 'Lighted Wooden Splinter', bm: 'Kayu Uji Menyala' }, hint: { en: "Test for 'pop' sound", bm: "Uji bunyi 'pop'" } });
+    }
     return items;
   }
 
   function getSteps(s) {
     if (s.subTab === 'bases') {
       return [
-        { id: 'add_acid_base', title: { en: 'Add Acid + Base', bm: 'Tambah Asid + Bes' }, instruction: { en: 'Add 2 cm³ dilute ethanoic acid, then add ' + (s.baseReagent === 'cuo' ? 'CuO powder' : 'NaOH solution') + '.', bm: 'Tambah 2 cm³ asid etanoik cair, kemudian tambah ' + (s.baseReagent === 'cuo' ? 'serbuk CuO' : 'larutan NaOH') + '.' }, completed: s.baseAcidAdded && s.baseReagentAdded },
-        { id: 'pour_dish', title: { en: 'Pour to Evaporating Dish', bm: 'Tuang ke Piring Penyejat' }, instruction: { en: 'Transfer the mixture into the evaporating dish.', bm: 'Pindahkan campuran ke dalam piring penyejat.' }, completed: s.basePoured },
-        { id: 'heat_dry', title: { en: 'Heat Until Dry', bm: 'Panaskan Hingga Kering' }, instruction: { en: 'Use the Bunsen burner to evaporate to dryness and observe the solid residue.', bm: 'Gunakan penunu Bunsen untuk memanaskan hingga kering dan perhati baki pepejal.' }, completed: s.baseHeatedDry }
+        {
+          id: 'add_acid_base',
+          title: { en: 'Add Acid + Base', bm: 'Tambah Asid + Bes' },
+          instruction: {
+            en: 'Pour 2 cm³ dilute ethanoic acid into the test tube, then add ' + (s.baseReagent === 'cuo' ? 'CuO powder' : 'NaOH solution') + '.',
+            bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji, kemudian tambah ' + (s.baseReagent === 'cuo' ? 'serbuk CuO' : 'larutan NaOH') + '.'
+          },
+          completed: s.baseAcidAdded && s.baseReagentAdded
+        },
+        {
+          id: 'pour_dish',
+          title: { en: 'Drag Tube to Evaporating Dish', bm: 'Seret Tabung ke Piring Penyejat' },
+          instruction: {
+            en: 'Drag the test tube directly above the evaporating dish to pour the mixture smoothly.',
+            bm: 'Seret tabung uji terus ke atas piring penyejat untuk menuang campuran dengan lancar.'
+          },
+          completed: s.basePoured
+        },
+        {
+          id: 'heat_dry',
+          title: { en: 'Heat Until Dry', bm: 'Panaskan Hingga Kering' },
+          instruction: {
+            en: 'Place the Bunsen burner beneath the evaporating dish to evaporate until dry and observe the solid residue.',
+            bm: 'Letakkan penunu Bunsen di bawah piring penyejat untuk memanaskan hingga kering dan perhati baki pepejal.'
+          },
+          completed: s.baseHeatedDry
+        }
       ];
     }
     if (s.subTab === 'carbonates') {
       return [
-        { id: 'add_acid', title: { en: 'Pour Ethanoic Acid', bm: 'Tuang Asid Etanoik' }, instruction: { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube.', bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji.' }, completed: s.carbAcidAdded },
-        { id: 'add_carb', title: { en: 'Add Carbonate Powder', bm: 'Tambah Serbuk Karbonat' }, instruction: { en: 'Add one spatula of ' + (s.carbReagent === 'na2co3' ? 'Na2CO3' : 'CaCO3') + ' powder to observe effervescence.', bm: 'Tambah satu spatula serbuk ' + (s.carbReagent === 'na2co3' ? 'Na2CO3' : 'CaCO3') + '.' }, completed: s.carbSolidAdded },
-        { id: 'attach_lime', title: { en: 'Bubble Gas into Limewater', bm: 'Salur Gas ke Air Kapur' }, instruction: { en: 'Close with stopper & delivery tube dipping into limewater.', bm: 'Tutup dengan penyumbat & salur penghantar terendam dalam air kapur.' }, completed: s.carbTubeAttached }
+        {
+          id: 'add_acid',
+          title: { en: 'Pour Ethanoic Acid', bm: 'Tuang Asid Etanoik' },
+          instruction: { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube.', bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji.' },
+          completed: s.carbAcidAdded
+        },
+        {
+          id: 'add_carb',
+          title: { en: 'Add Carbonate Powder', bm: 'Tambah Serbuk Karbonat' },
+          instruction: {
+            en: 'Add one spatula of ' + (s.carbReagent === 'na2co3' ? 'Na2CO3' : 'CaCO3') + ' powder to observe effervescence.',
+            bm: 'Tambah satu spatula serbuk ' + (s.carbReagent === 'na2co3' ? 'Na2CO3' : 'CaCO3') + '.'
+          },
+          completed: s.carbSolidAdded
+        },
+        {
+          id: 'attach_lime',
+          title: { en: 'Bubble Gas into Limewater', bm: 'Salur Gas ke Air Kapur' },
+          instruction: {
+            en: 'Close with stopper & delivery tube dipping into limewater.',
+            bm: 'Tutup dengan penyumbat & salur penghantar terendam dalam air kapur.'
+          },
+          completed: s.carbTubeAttached
+        }
       ];
     }
     return [
-      ...(s.metalReagent === 'mg' ? [{ id: 'clean_mg', title: { en: 'Clean Mg with Sandpaper', bm: 'Gosok Mg dgn Kertas Pasir' }, instruction: { en: 'Rub the dull Mg ribbon on the watch glass with sandpaper to remove its oxide layer.', bm: 'Gosok pita Mg di atas kaca jam dengan kertas pasir untuk menanggalkan lapisan oksida.' }, completed: s.mgCleaned }] : []),
-      { id: 'add_acid_metal', title: { en: 'Add Acid & Metal', bm: 'Tambah Asid & Logam' }, instruction: { en: 'Pour 2 cm³ dilute ethanoic acid, then drop ' + (s.metalReagent === 'zn' ? 'Zn powder' : 'cleaned Mg ribbon') + ' into the tube.', bm: 'Tuang 2 cm³ asid etanoik cair, kemudian masukkan ' + (s.metalReagent === 'zn' ? 'serbuk Zn' : 'pita Mg bersih') + '.' }, completed: s.metalAcidAdded && s.metalDropped },
-      { id: 'trap_gas', title: { en: 'Close Tube to Trap Gas', bm: 'Tutup Tabung Perangkap Gas' }, instruction: { en: 'Fit the stopper to collect the gas released.', bm: 'Pasangkan penyumbat untuk mengumpul gas yang terbebas.' }, completed: s.metalStoppered },
-      { id: 'pop_test', title: { en: 'Test with Lighted Splinter', bm: 'Uji dengan Kayu Uji Menyala' }, instruction: { en: "Bring the lighted wooden splinter near the mouth of the test tube for the 'pop' test.", bm: "Dekatkan kayu uji menyala ke mulut tabung uji untuk ujian 'pop'." }, completed: s.metalPopped }
+      ...(s.metalReagent === 'mg'
+        ? [
+            {
+              id: 'clean_mg',
+              title: { en: 'Clean Mg with Sandpaper', bm: 'Gosok Mg dgn Kertas Pasir' },
+              instruction: {
+                en: 'Select or drag Sandpaper onto the dull Mg ribbon on the watch glass to scrub away the oxide layer.',
+                bm: 'Pilih atau seret Kertas Pasir ke pita Mg kusam di atas kaca jam untuk menanggalkan lapisan oksida.'
+              },
+              completed: s.mgCleaned
+            }
+          ]
+        : []),
+      {
+        id: 'add_acid_metal',
+        title: { en: 'Add Acid & Metal', bm: 'Tambah Asid & Logam' },
+        instruction: {
+          en: s.metalReagent === 'zn'
+            ? 'Pour 2 cm³ dilute ethanoic acid into the test tube, then add Zn powder.'
+            : !s.metalAcidAdded
+            ? 'Pour 2 cm³ dilute ethanoic acid into the test tube.'
+            : 'Drag the cleaned shiny Mg ribbon from the watch glass onto the test tube (released via forceps).',
+          bm: s.metalReagent === 'zn'
+            ? 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji, kemudian tambah serbuk Zn.'
+            : !s.metalAcidAdded
+            ? 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji.'
+            : 'Seret pita Mg berkilat dari kaca jam terus ke tabung uji (dilepaskan menggunakan forsep).'
+        },
+        completed: s.metalAcidAdded && s.metalDropped
+      },
+      {
+        id: 'trap_gas',
+        title: { en: 'Close Tube to Trap Gas', bm: 'Tutup Tabung Perangkap Gas' },
+        instruction: { en: 'Fit the stopper to collect the gas released.', bm: 'Pasangkan penyumbat untuk mengumpul gas yang terbebas.' },
+        completed: s.metalStoppered
+      },
+      {
+        id: 'pop_test',
+        title: { en: 'Test with Lighted Splinter', bm: 'Uji dengan Kayu Uji Menyala' },
+        instruction: {
+          en: "Bring the lighted wooden splinter near the mouth of the test tube for the 'pop' test.",
+          bm: "Dekatkan kayu uji menyala ke mulut tabung uji untuk ujian 'pop'."
+        },
+        completed: s.metalPopped
+      }
     ];
   }
 
@@ -12288,7 +12765,6 @@ html[data-theme="dark"] .modal-dialog {
     if (s.activeToolId === 'splinter') return 'cursor-splinter';
     if (s.activeToolId === 'sandpaper') return 'cursor-sandpaper';
     if (s.activeToolId === 'cuo' || s.activeToolId === 'caco3' || s.activeToolId === 'na2co3' || s.activeToolId === 'zn_powder') return 'cursor-spatula';
-    if (s.activeToolId === 'test_tube_holder') return 'cursor-tongs';
     return '';
   }
 
@@ -12296,13 +12772,10 @@ html[data-theme="dark"] .modal-dialog {
     const next = clone(state);
     if (state.subTab === 'bases') {
       if ((itemId === 'naoh' || itemId === 'cuo') && !next.baseAcidAdded) {
-        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add 2 cm³ dilute ethanoic acid into the test tube first.', bm: 'Tambah 2 cm³ asid etanoik cair ke dalam tabung uji dahulu.' } } };
-      }
-      if (itemId === 'test_tube_holder' && (!next.baseAcidAdded || !next.baseReagentAdded)) {
-        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add both dilute ethanoic acid and the base first.', bm: 'Tambah asid etanoik cair dan bes dahulu.' } } };
+        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube first.', bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji dahulu.' } } };
       }
       if (itemId === 'bunsen_burner' && !next.basePoured) {
-        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour the mixture into the evaporating dish before heating.', bm: 'Tuang campuran ke dalam piring penyejat sebelum memanaskan.' } } };
+        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Drag the test tube above the evaporating dish to pour the mixture first.', bm: 'Seret tabung uji ke atas piring penyejat untuk menuang campuran dahulu.' } } };
       }
     } else if (state.subTab === 'carbonates') {
       if ((itemId === 'caco3' || itemId === 'na2co3') && !next.carbAcidAdded) {
@@ -12312,10 +12785,7 @@ html[data-theme="dark"] .modal-dialog {
         return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add carbonate powder to the acid first.', bm: 'Tambah serbuk karbonat ke dalam asid dahulu.' } } };
       }
     } else if (state.subTab === 'metals') {
-      if (itemId === 'mg_ribbon' && !next.mgCleaned) {
-        return { blocked: true, sfx: 'warning', toast: { type: 'danger', text: { en: 'Clean Mg ribbon with sandpaper first to remove the protective oxide layer!', bm: 'Gosok pita Mg dengan kertas pasir dahulu untuk menanggalkan lapisan oksida!' } } };
-      }
-      if ((itemId === 'mg_ribbon' || itemId === 'zn_powder') && !next.metalAcidAdded) {
+      if (itemId === 'zn_powder' && !next.metalAcidAdded) {
         return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube first.', bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji dahulu.' } } };
       }
       if (itemId === 'stopper_tube' && !next.metalDropped) {
@@ -12367,39 +12837,65 @@ html[data-theme="dark"] .modal-dialog {
         if (next.activeToolId === 'ethanoic_dilute') {
           next.baseAcidAdded = true;
           next.activeToolId = null;
-          return { nextState: next, sfx: 'pour', toast: { type: 'success', text: { en: '2 cm³ dilute ethanoic acid added.', bm: '2 cm³ asid etanoik cair ditambah.' } } };
+          return {
+            nextState: next,
+            sfx: 'pour',
+            anim: { type: 'base_pour_acid', duration: 1550 },
+            toast: { type: 'success', text: { en: '2 cm³ dilute ethanoic acid poured into the test tube.', bm: '2 cm³ asid etanoik cair dituang ke dalam tabung uji.' } }
+          };
         }
         if (next.activeToolId === 'naoh' || next.activeToolId === 'cuo') {
-          if (!next.baseAcidAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add dilute ethanoic acid first.', bm: 'Tambah asid etanoik cair dahulu.' } } };
+          if (!next.baseAcidAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour dilute ethanoic acid first.', bm: 'Tuang asid etanoik cair dahulu.' } } };
           next.baseReagentAdded = true;
           next.activeToolId = null;
           return {
             nextState: next,
-            sfx: 'drop',
-            anim: { type: 'base_mix', target: next.baseReagent, duration: 1900 },
+            sfx: next.baseReagent === 'naoh' ? 'pour' : 'drop',
+            anim: { type: 'base_mix', target: next.baseReagent, duration: 1750 },
             toast: {
               type: 'success',
               text: next.baseReagent === 'cuo'
-                ? { en: 'Black CuO powder dissolves to form a blue solution! Now pour into the evaporating dish.', bm: 'Serbuk CuO hitam melarut membentuk larutan biru! Tuang ke piring penyejat.' }
-                : { en: 'Colourless solution formed! Now pour into the evaporating dish.', bm: 'Larutan tidak berwarna terbentuk! Tuang ke piring penyejat.' }
+                ? { en: 'Black CuO powder dissolves to form a blue solution! Now drag the test tube above the evaporating dish to pour.', bm: 'Serbuk CuO hitam melarut membentuk larutan biru! Sekarang seret tabung uji ke atas piring penyejat.' }
+                : { en: 'Colourless solution formed! Now drag the test tube above the evaporating dish to pour.', bm: 'Larutan tidak berwarna terbentuk! Sekarang seret tabung uji ke atas piring penyejat.' }
             }
           };
         }
-        if (next.activeToolId === 'test_tube_holder') {
-          if (!next.baseReagentAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add the base first.', bm: 'Tambah bes dahulu.' } } };
-          next.basePoured = true;
-          next.activeToolId = null;
-          return { nextState: next, sfx: 'pour', toast: { type: 'success', text: { en: 'Mixture poured into evaporating dish! Now heat until dry with Bunsen burner.', bm: 'Campuran dituang ke piring penyejat! Panaskan hingga kering.' } } };
+        if (next.baseAcidAdded && next.baseReagentAdded && !next.basePoured && !next.activeToolId) {
+          return {
+            blocked: true,
+            sfx: 'click',
+            toast: {
+              type: 'info',
+              text: {
+                en: 'Hold and drag this test tube directly above the evaporating dish on the right to pour!',
+                bm: 'Tahan dan seret tabung uji ini terus ke atas piring penyejat di sebelah kanan untuk menuang!'
+              }
+            }
+          };
         }
       }
-      if (action === 'evap_dish' && next.activeToolId === 'test_tube_holder') {
-        if (!next.baseReagentAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add acid and base first.', bm: 'Tambah asid dan bes dahulu.' } } };
+      if (action === 'pour_to_dish') {
+        if (!next.baseAcidAdded || !next.baseReagentAdded) {
+          return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add dilute ethanoic acid and the base first.', bm: 'Tambah asid etanoik cair dan bes dahulu.' } } };
+        }
+        if (next.basePoured) return null;
         next.basePoured = true;
         next.activeToolId = null;
-        return { nextState: next, sfx: 'pour', toast: { type: 'success', text: { en: 'Mixture poured into evaporating dish! Heat until dry.', bm: 'Campuran dituang ke piring penyejat! Panaskan hingga kering.' } } };
+        return {
+          nextState: next,
+          sfx: 'pour',
+          anim: { type: 'pour_to_dish', target: next.baseReagent, duration: 1750 },
+          toast: {
+            type: 'success',
+            text: {
+              en: 'Mixture poured smoothly into the evaporating dish! Now heat until dry using the Bunsen Burner.',
+              bm: 'Campuran dituang dengan lancar ke dalam piring penyejat! Panaskan hingga kering menggunakan Penunu Bunsen.'
+            }
+          }
+        };
       }
       if ((action === 'heat_zone' || action === 'evap_dish') && next.activeToolId === 'bunsen_burner') {
-        if (!next.basePoured) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour the mixture into the evaporating dish first.', bm: 'Tuang campuran ke dalam piring penyejat dahulu.' } } };
+        if (!next.basePoured) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Drag the test tube above the evaporating dish to pour the mixture first.', bm: 'Seret tabung uji ke atas piring penyejat untuk menuang campuran dahulu.' } } };
         next.baseHeatedDry = true;
         next.baseDone[next.baseReagent] = true;
         next.activeToolId = null;
@@ -12443,13 +12939,23 @@ html[data-theme="dark"] .modal-dialog {
         if (next.activeToolId === 'ethanoic_dilute') {
           next.carbAcidAdded = true;
           next.activeToolId = null;
-          return { nextState: next, sfx: 'pour', toast: { type: 'success', text: { en: '2 cm³ dilute ethanoic acid poured into test tube.', bm: '2 cm³ asid etanoik cair dituang ke tabung uji.' } } };
+          return {
+            nextState: next,
+            sfx: 'pour',
+            anim: { type: 'carb_pour_acid', duration: 1550 },
+            toast: { type: 'success', text: { en: '2 cm³ dilute ethanoic acid poured into test tube.', bm: '2 cm³ asid etanoik cair dituang ke tabung uji.' } }
+          };
         }
         if (next.activeToolId === 'caco3' || next.activeToolId === 'na2co3') {
           if (!next.carbAcidAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour dilute ethanoic acid first.', bm: 'Tuang asid etanoik cair dahulu.' } } };
           next.carbSolidAdded = true;
           next.activeToolId = null;
-          return { nextState: next, sfx: 'fizz', toast: { type: 'info', text: { en: 'Effervescence! White powder dissolves with gas bubbles. Attach stopper & delivery tube into limewater!', bm: 'Pembuakan! Serbuk putih melarut dengan gelembung gas. Pasang salur penghantar ke air kapur!' } } };
+          return {
+            nextState: next,
+            sfx: 'fizz',
+            anim: { type: 'carb_add_solid', duration: 1100 },
+            toast: { type: 'info', text: { en: 'Effervescence! White powder dissolves with gas bubbles. Attach stopper & delivery tube into limewater!', bm: 'Pembuakan! Serbuk putih melarut dengan gelembung gas. Pasang salur penghantar ke air kapur!' } }
+          };
         }
         if (next.activeToolId === 'delivery_limewater') {
           if (!next.carbSolidAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Add carbonate powder first.', bm: 'Tambah serbuk karbonat dahulu.' } } };
@@ -12487,29 +12993,100 @@ html[data-theme="dark"] .modal-dialog {
     }
 
     // SUB-TAB C: Reactive Metals
-    if (action === 'watch_glass' && next.activeToolId === 'sandpaper') {
-      next.mgCleaned = true;
+    if (action === 'watch_glass') {
+      if (next.activeToolId === 'sandpaper') {
+        next.mgCleaned = true;
+        next.activeToolId = null;
+        return {
+          nextState: next,
+          sfx: 'scrape',
+          anim: { type: 'zoom_rub_mg', duration: 2550 },
+          toast: {
+            type: 'success',
+            text: {
+              en: 'Rubbing Mg ribbon (4× Zoom): dull MgO oxide layer removed to expose shiny Mg! Now pour ethanoic acid and drag the shiny Mg ribbon to the test tube.',
+              bm: 'Menggosok pita Mg (Zum 4×): lapisan oksida MgO ditanggalkan mendedahkan Mg berkilat! Tuang asid etanoik dan seret pita Mg ke tabung uji.'
+            }
+          }
+        };
+      }
+      if (!next.mgCleaned && !next.activeToolId) {
+        return {
+          blocked: true,
+          sfx: 'warning',
+          toast: {
+            type: 'warning',
+            text: {
+              en: 'Select or drag Sandpaper from the left panel onto the Mg ribbon first to remove its dull oxide layer.',
+              bm: 'Pilih atau seret Kertas Pasir dari panel kiri ke atas pita Mg dahulu untuk menanggalkan lapisan oksida.'
+            }
+          }
+        };
+      }
+      if (next.mgCleaned && !next.metalDropped) {
+        return {
+          blocked: true,
+          sfx: 'click',
+          toast: {
+            type: 'info',
+            text: !next.metalAcidAdded
+              ? { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube first, then drag this shiny Mg ribbon onto the tube.', bm: 'Tuang 2 cm³ asid etanoik cair ke tabung uji dahulu, kemudian seret pita Mg berkilat ini ke tabung uji.' }
+              : { en: 'Drag the cleaned Mg ribbon directly onto the test tube to drop it in using forceps!', bm: 'Seret pita Mg berkilat terus ke tabung uji untuk melepaskannya dengan forsep!' }
+          }
+        };
+      }
+    }
+
+    if (action === 'drop_mg_forceps') {
+      if (!next.mgCleaned) {
+        return { blocked: true, sfx: 'warning', toast: { type: 'danger', text: { en: 'Clean the Mg ribbon with sandpaper first!', bm: 'Gosok pita Mg dengan kertas pasir dahulu!' } } };
+      }
+      if (!next.metalAcidAdded) {
+        return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour 2 cm³ dilute ethanoic acid into the test tube BEFORE dropping the Mg ribbon!', bm: 'Tuang 2 cm³ asid etanoik cair ke dalam tabung uji SEBELUM memasukkan pita Mg!' } } };
+      }
+      if (next.metalDropped) return null;
+      next.metalDropped = true;
       next.activeToolId = null;
       return {
         nextState: next,
-        sfx: 'scrape',
-        toast: { type: 'success', text: { en: 'Mg ribbon scrubbed shiny! Oxide layer removed. Now pour dilute ethanoic acid into the test tube.', bm: 'Pita Mg digosok berkilat! Lapisan oksida ditanggalkan. Tuang asid etanoik cair.' } }
+        sfx: 'fizz',
+        anim: { type: 'forceps_drop_mg', duration: 1850 },
+        toast: {
+          type: 'info',
+          text: {
+            en: 'Forceps released cleaned Mg ribbon into ethanoic acid! Effervescence occurs — fit the stopper to collect H2 gas.',
+            bm: 'Forsep melepaskan pita Mg bersih ke dalam asid etanoik! Pembuakan berlaku — pasang penyumbat untuk mengumpul gas H2.'
+          }
+        }
       };
     }
+
     if (action === 'metal_tube') {
       if (next.activeToolId === 'ethanoic_dilute') {
         next.metalAcidAdded = true;
         next.activeToolId = null;
-        return { nextState: next, sfx: 'pour', toast: { type: 'success', text: { en: '2 cm³ dilute ethanoic acid poured into test tube.', bm: '2 cm³ asid etanoik cair dituang ke tabung uji.' } } };
+        return {
+          nextState: next,
+          sfx: 'pour',
+          anim: { type: 'metal_pour_acid', duration: 1550 },
+          toast: {
+            type: 'success',
+            text: next.metalReagent === 'mg'
+              ? { en: '2 cm³ dilute ethanoic acid poured! Now drag the cleaned Mg ribbon from the watch glass onto this tube.', bm: '2 cm³ asid etanoik cair dituang! Sekarang seret pita Mg bersih dari kaca jam ke tabung ini.' }
+              : { en: '2 cm³ dilute ethanoic acid poured! Now add Zinc Powder (Zn).', bm: '2 cm³ asid etanoik cair dituang! Sekarang tambah Serbuk Zink (Zn).' }
+          }
+        };
       }
-      if (next.activeToolId === 'mg_ribbon' || next.activeToolId === 'zn_powder') {
-        if (next.metalReagent === 'mg' && !next.mgCleaned) {
-          return { blocked: true, sfx: 'warning', toast: { type: 'danger', text: { en: 'Clean the Mg ribbon with sandpaper on the watch glass first!', bm: 'Gosok pita Mg dengan kertas pasir dahulu!' } } };
-        }
+      if (next.activeToolId === 'zn_powder') {
         if (!next.metalAcidAdded) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Pour dilute ethanoic acid into the test tube first.', bm: 'Tuang asid etanoik cair dahulu.' } } };
         next.metalDropped = true;
         next.activeToolId = null;
-        return { nextState: next, sfx: 'fizz', toast: { type: 'info', text: { en: 'Effervescence! Colourless gas bubbles evolve. Fit the stopper to collect gas.', bm: 'Pembuakan! Gelembung gas tidak berwarna terbebas. Pasang penyumbat untuk mengumpul gas.' } } };
+        return {
+          nextState: next,
+          sfx: 'fizz',
+          anim: { type: 'zn_sprinkle', duration: 1100 },
+          toast: { type: 'info', text: { en: 'Effervescence! Colourless gas bubbles evolve. Fit the stopper to collect gas.', bm: 'Pembuakan! Gelembung gas tidak berwarna terbebas. Pasang penyumbat untuk mengumpul gas.' } }
+        };
       }
       if (next.activeToolId === 'stopper_tube') {
         if (!next.metalDropped) return { blocked: true, sfx: 'warning', toast: { type: 'warning', text: { en: 'Drop the metal into the acid first.', bm: 'Masukkan logam ke dalam asid dahulu.' } } };
@@ -12553,6 +13130,19 @@ html[data-theme="dark"] .modal-dialog {
     return null;
   }
 
+  function renderBottlePourOverlay(cx, mouthY, fillTopY, colorHex) {
+    return (
+      '<g pointer-events="none">' +
+      '  <g class="kssm-bottle-pour" style="transform-origin: ' + (cx + 38) + 'px ' + (mouthY - 26) + 'px;">' +
+      '    <rect x="' + (cx + 24) + '" y="' + (mouthY - 44) + '" width="26" height="40" rx="5" fill="rgba(226,232,240,0.92)" stroke="#475569" stroke-width="1.5"/>' +
+      '    <rect x="' + (cx + 27) + '" y="' + (mouthY - 28) + '" width="20" height="20" rx="2" fill="' + colorHex + '" fill-opacity="0.34"/>' +
+      '    <rect x="' + (cx + 31) + '" y="' + (mouthY - 54) + '" width="12" height="11" rx="2" fill="' + colorHex + '"/>' +
+      '  </g>' +
+      '  <path class="kssm-pour-stream" d="M ' + (cx + 18) + ' ' + (mouthY - 34) + ' Q ' + (cx + 2) + ' ' + (mouthY - 4) + ' ' + cx + ' ' + (fillTopY + 12) + '" fill="none" stroke="' + colorHex + '" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
+      '</g>'
+    );
+  }
+
   function renderBenchSVG(containerEl, state, lang, theme, activeAnim) {
     const isDark = theme === 'dark';
     const ink = isDark ? '#F1F5F9' : '#0F172A';
@@ -12574,34 +13164,108 @@ html[data-theme="dark"] .modal-dialog {
     }
 
     let bodySvg = '';
+    const canDragBaseTube = state.subTab === 'bases' && state.baseAcidAdded && state.baseReagentAdded && !state.basePoured;
+    const isZoomRubbing = state.subTab === 'metals' && Boolean(activeAnim && activeAnim.type === 'zoom_rub_mg');
+    const canDragCleanedMg =
+      state.subTab === 'metals' &&
+      state.metalReagent === 'mg' &&
+      state.mgCleaned &&
+      !state.metalDropped &&
+      !isZoomRubbing;
+
     if (state.subTab === 'bases') {
       const isCuo = state.baseReagent === 'cuo';
+      const isPourAcid = Boolean(activeAnim && activeAnim.type === 'base_pour_acid');
+      const isBaseMix = Boolean(activeAnim && activeAnim.type === 'base_mix');
+      const isPourDish = Boolean(activeAnim && activeAnim.type === 'pour_to_dish');
       const solFill = state.baseReagentAdded
-        ? (isCuo ? 'rgba(2,132,199,0.58)' : 'rgba(226,232,240,0.38)')
-        : state.baseAcidAdded ? 'rgba(226,232,240,0.3)' : 'transparent';
-      const mixAnim = activeAnim && activeAnim.type === 'base_mix' && isCuo ? 'kssm-fade-to-blue' : '';
+        ? (isCuo ? 'rgba(2,132,199,0.58)' : 'rgba(186,230,253,0.44)')
+        : state.baseAcidAdded ? 'rgba(226,232,240,0.34)' : 'transparent';
+      const tubeFillTopY = state.baseReagentAdded && !isCuo ? 212 : 242;
+      const tubeFillClass = isPourAcid
+        ? 'kssm-liquid-rise'
+        : isBaseMix && !isCuo
+        ? 'kssm-liquid-topup'
+        : '';
+      const mixColorClass = isBaseMix && isCuo ? 'kssm-fade-to-blue' : '';
+
+      // Dynamic tube label (strictly synchronous with actual tube contents!)
+      const baseTubeLabel = !state.baseAcidAdded
+        ? (lang === 'bm' ? 'Tabung Uji Kosong' : 'Empty Test Tube')
+        : !state.baseReagentAdded
+        ? (lang === 'bm' ? 'CH3COOH Cair' : 'Dilute CH3COOH')
+        : !state.basePoured
+        ? ('CH3COOH + ' + (isCuo ? 'CuO' : 'NaOH'))
+        : (lang === 'bm' ? 'Tabung Uji Kosong (Dituang)' : 'Empty Test Tube (Poured)');
+
+      const dishLabel = !state.basePoured
+        ? (lang === 'bm' ? 'Piring Penyejat (Kosong)' : 'Evaporating Dish (Empty)')
+        : state.baseHeatedDry
+        ? (isCuo ? '(CH3COO)2Cu(s)' : 'CH3COONa(s)')
+        : (isCuo ? '(CH3COO)2Cu(aq)' : 'CH3COONa(aq)');
+
       bodySvg =
         pillToggle(250, 18, 170, 'switch_base', 'naoh', 'NaOH solution', !isCuo, state.baseDone.naoh) +
         pillToggle(440, 18, 170, 'switch_base', 'cuo', 'CuO powder', isCuo, state.baseDone.cuo) +
-        // Test tube (left)
-        '<g class="kssm-hit" data-action="acid_tube">' +
-        '  <path d="M 192 106 L 192 316 A 28 28 0 0 0 248 316 L 248 106 Z" fill="rgba(226,232,240,0.16)" stroke="' + (state.activeToolId === 'ethanoic_dilute' || state.activeToolId === 'naoh' || state.activeToolId === 'cuo' || state.activeToolId === 'test_tube_holder' ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
-        (state.baseAcidAdded && !state.basePoured
-          ? '<path class="' + mixAnim + '" d="M 194 236 L 246 236 L 246 316 A 26 26 0 0 1 194 316 Z" fill="' + solFill + '"/>'
+
+        // Drop zone above evaporating dish when test tube is ready to drag-pour
+        (canDragBaseTube
+          ? '<g data-dish-dropzone="true" pointer-events="none">' +
+            '  <rect x="492" y="88" width="196" height="142" rx="14" fill="rgba(14,165,233,0.08)" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '  <text data-dropzone-label="true" x="590" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#0284C7">' +
+            (lang === 'bm' ? '⬇ Lepaskan tabung di sini untuk tuang' : '⬇ Drop test tube here to pour') +
+            '</text>' +
+            '</g>'
           : '') +
-        (state.baseReagentAdded && isCuo && !state.basePoured
-          ? '<ellipse class="kssm-powder-dissolve" cx="220" cy="330" rx="18" ry="6" fill="#0F172A"/>'
-          : '') +
-        '  <text x="220" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG(lang === 'bm' ? 'Tabung Uji (CH3COOH)' : 'Test Tube (CH3COOH)') + '</text>' +
-        '</g>' +
+
+        // Stationary or Draggable Test Tube (hidden on left during pour_to_dish animation so tilted pouring tube above dish takes over cleanly)
+        (isPourDish
+          ? '<g pointer-events="none">' +
+            '  <g transform="translate(526, 134) rotate(112)">' +
+            '    <path d="M -26 -90 L -26 52 A 26 26 0 0 0 26 52 L 26 -90 Z" fill="rgba(226,232,240,0.22)" stroke="' + glassStroke + '" stroke-width="2.4"/>' +
+            '    <path class="kssm-tube-drain" d="M -24 -86 L 24 -86 L 24 6 L -24 6 Z" fill="' + (isCuo ? 'rgba(2,132,199,0.58)' : 'rgba(186,230,253,0.52)') + '"/>' +
+            '  </g>' +
+            '  <path class="kssm-pour-stream" d="M 594 148 Q 594 196 590 246" fill="none" stroke="' + (isCuo ? '#0284C7' : '#38BDF8') + '" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>' +
+            '  <text x="220" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + muted + '">' + fmtSVG(lang === 'bm' ? 'Menuang ke piring penyejat...' : 'Pouring into evaporating dish...') + '</text>' +
+            '</g>'
+          : '<g class="kssm-hit" data-action="acid_tube"' + (canDragBaseTube ? ' data-drag-tube="true" style="cursor: grab; touch-action: none;"' : '') + '>' +
+            '  <g data-tube-body="true">' +
+            '    <path d="M 192 106 L 192 316 A 28 28 0 0 0 248 316 L 248 106 Z" fill="rgba(226,232,240,0.16)" stroke="' + (state.activeToolId === 'ethanoic_dilute' || state.activeToolId === 'naoh' || state.activeToolId === 'cuo' || canDragBaseTube ? '#0EA5E9' : glassStroke) + '" stroke-width="' + (canDragBaseTube ? '3' : '2.4') + '"/>' +
+            (state.baseAcidAdded && !state.basePoured
+              ? '<g class="' + tubeFillClass + '">' +
+                '  <path class="' + mixColorClass + '" d="M 194 ' + tubeFillTopY + ' L 246 ' + tubeFillTopY + ' L 246 316 A 26 26 0 0 1 194 316 Z" fill="' + solFill + '"/>' +
+                '  <ellipse cx="220" cy="' + tubeFillTopY + '" rx="25" ry="3.5" fill="rgba(255,255,255,0.48)"/>' +
+                '</g>'
+              : '') +
+            (state.baseReagentAdded && isCuo && !state.basePoured
+              ? '<ellipse class="kssm-powder-dissolve" cx="220" cy="330" rx="18" ry="6" fill="#0F172A"/>'
+              : '') +
+            '  </g>' +
+            (isPourAcid ? renderBottlePourOverlay(220, 106, 242, '#E11D48') : '') +
+            (isBaseMix && !isCuo ? renderBottlePourOverlay(220, 106, 212, '#0284C7') : '') +
+            (isBaseMix && isCuo
+              ? '<g pointer-events="none"><circle class="kssm-solid-fall" cx="214" cy="110" r="3.6" fill="#1E293B"/><circle class="kssm-solid-fall-2" cx="224" cy="110" r="3.4" fill="#0F172A"/><circle class="kssm-solid-fall-3" cx="219" cy="110" r="3.8" fill="#334155"/></g>'
+              : '') +
+            (canDragBaseTube
+              ? '<g data-drag-hint="true" pointer-events="none">' +
+                '  <rect x="116" y="66" width="208" height="26" rx="13" fill="' + labelBg + '" stroke="#0284C7" stroke-width="1.4"/>' +
+                '  <text x="220" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0284C7">' + (lang === 'bm' ? '✋ Seret tabung ke piring penyejat →' : '✋ Drag tube above evaporating dish →') + '</text>' +
+                '</g>'
+              : '') +
+            '  <text x="220" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG(baseTubeLabel) + '</text>' +
+            '</g>') +
+
         // Tripod + Evaporating Dish (right)
         '<g class="kssm-hit" data-action="evap_dish">' +
         '  <line x1="518" y1="276" x2="498" y2="366" stroke="' + metalDark + '" stroke-width="5" stroke-linecap="round"/>' +
         '  <line x1="662" y1="276" x2="682" y2="366" stroke="' + metalDark + '" stroke-width="5" stroke-linecap="round"/>' +
         '  <rect x="506" y="270" width="168" height="8" rx="2" fill="' + metalDark + '"/>' +
-        '  <path d="M 516 232 Q 530 270 590 270 Q 650 270 664 232 Z" fill="' + (isDark ? '#334155' : '#F8FAFC') + '" stroke="' + (state.activeToolId === 'test_tube_holder' || state.activeToolId === 'bunsen_burner' ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
+        '  <path d="M 516 232 Q 530 270 590 270 Q 650 270 664 232 Z" fill="' + (isDark ? '#334155' : '#F8FAFC') + '" stroke="' + (state.activeToolId === 'bunsen_burner' || canDragBaseTube ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
         (state.basePoured && !state.baseHeatedDry
-          ? '<ellipse cx="590" cy="238" rx="64" ry="10" fill="' + (isCuo ? 'rgba(2,132,199,0.58)' : 'rgba(226,232,240,0.45)') + '"/>'
+          ? '<g class="' + (isPourDish ? 'kssm-liquid-rise' : '') + '">' +
+            '  <path d="M 526 240 Q 538 266 590 266 Q 642 266 654 240 Z" fill="' + (isCuo ? 'rgba(2,132,199,0.56)' : 'rgba(186,230,253,0.46)') + '"/>' +
+            '  <ellipse cx="590" cy="240" rx="64" ry="9" fill="' + (isCuo ? 'rgba(2,132,199,0.68)' : 'rgba(226,232,240,0.58)') + '"/>' +
+            '</g>'
           : '') +
         (state.baseHeatedDry
           ? '<g class="' + (activeAnim && activeAnim.type === 'heat_dry' ? 'kssm-crystal-form' : '') + '">' +
@@ -12612,26 +13276,45 @@ html[data-theme="dark"] .modal-dialog {
             '</text>' +
             '</g>'
           : '') +
-        '  <text x="590" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + (lang === 'bm' ? 'Piring Penyejat' : 'Evaporating Dish') + '</text>' +
+        '  <text x="590" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG(dishLabel) + '</text>' +
         '</g>' +
         (state.baseHeatedDry
           ? '<g><path class="kssm-flame-pulse" d="M 590 272 C 598 286, 599 296, 590 302 C 581 296, 582 286, 590 272 Z" fill="#38BDF8"/><rect x="584" y="302" width="12" height="46" rx="2" fill="' + metal + '"/><path d="M 566 365 L 614 365 L 604 346 L 576 346 Z" fill="' + metalDark + '"/></g>'
           : '<g class="kssm-hit" data-action="heat_zone"><rect x="546" y="280" width="88" height="82" rx="8" fill="' + (state.activeToolId === 'bunsen_burner' ? 'rgba(14,165,233,0.18)' : 'transparent') + '" stroke="' + (state.activeToolId === 'bunsen_burner' ? '#0EA5E9' : 'transparent') + '" stroke-dasharray="4 3"/></g>');
     } else if (state.subTab === 'carbonates') {
       const isNa = state.carbReagent === 'na2co3';
-      const isCloudyAnim = activeAnim && activeAnim.type === 'carb_lime';
+      const isCloudyAnim = Boolean(activeAnim && activeAnim.type === 'carb_lime');
+      const isCarbPour = Boolean(activeAnim && activeAnim.type === 'carb_pour_acid');
+      const isCarbSolid = Boolean(activeAnim && activeAnim.type === 'carb_add_solid');
+
+      // Dynamic tube label synchronous with what has been added
+      const carbTubeLabel = !state.carbAcidAdded
+        ? (lang === 'bm' ? 'Tabung Uji Kosong' : 'Empty Test Tube')
+        : !state.carbSolidAdded
+        ? (lang === 'bm' ? 'CH3COOH Cair' : 'Dilute CH3COOH')
+        : ('CH3COOH + ' + (isNa ? 'Na2CO3' : 'CaCO3'));
+
       bodySvg =
         pillToggle(250, 18, 170, 'switch_carb', 'caco3', 'CaCO3 powder', !isNa, state.carbDone.caco3) +
         pillToggle(440, 18, 170, 'switch_carb', 'na2co3', 'Na2CO3 powder', isNa, state.carbDone.na2co3) +
         // Reaction test tube (left)
         '<g class="kssm-hit" data-action="carb_tube">' +
         '  <path d="M 206 118 L 206 330 A 30 30 0 0 0 266 330 L 266 118 Z" fill="rgba(226,232,240,0.18)" stroke="' + (state.activeToolId ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
-        (state.carbAcidAdded ? '<path d="M 208 228 L 264 228 L 264 330 A 28 28 0 0 1 208 330 Z" fill="rgba(226,232,240,0.34)"/>' : '') +
+        (state.carbAcidAdded
+          ? '<g class="' + (isCarbPour ? 'kssm-liquid-rise' : '') + '">' +
+            '  <path d="M 208 228 L 264 228 L 264 330 A 28 28 0 0 1 208 330 Z" fill="rgba(226,232,240,0.36)"/>' +
+            '  <ellipse cx="236" cy="228" rx="28" ry="4" fill="rgba(255,255,255,0.48)"/>' +
+            '</g>'
+          : '') +
+        (isCarbPour ? renderBottlePourOverlay(236, 118, 228, '#E11D48') : '') +
+        (isCarbSolid
+          ? '<g pointer-events="none"><circle class="kssm-solid-fall" cx="230" cy="122" r="3.6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/><circle class="kssm-solid-fall-2" cx="242" cy="122" r="3.4" fill="#F8FAFC"/><circle class="kssm-solid-fall-3" cx="236" cy="122" r="3.8" fill="#E2E8F0"/></g>'
+          : '') +
         (state.carbSolidAdded
           ? '<ellipse cx="236" cy="346" rx="18" ry="5" fill="#F8FAFC" fill-opacity="0.85"/>' +
             '<g class="kssm-bubbles"><circle cx="222" cy="316" r="4" fill="#FFF"/><circle cx="242" cy="296" r="3.5" fill="#FFF"/><circle cx="232" cy="272" r="4" fill="#FFF"/></g>'
           : '') +
-        '  <text x="236" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG('CH3COOH + ' + (isNa ? 'Na2CO3' : 'CaCO3')) + '</text>' +
+        '  <text x="236" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG(carbTubeLabel) + '</text>' +
         '</g>' +
         (state.carbTubeAttached
           ? '<g pointer-events="none"><rect x="204" y="110" width="64" height="18" rx="4" fill="#475569"/>' +
@@ -12652,28 +13335,143 @@ html[data-theme="dark"] .modal-dialog {
         '  <text x="516" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + (lang === 'bm' ? 'Air Kapur' : 'Limewater') + '</text>' +
         '</g>';
     } else {
+      // SUB-TAB C: Reactive Metals (Mg / Zn)
       const isZn = state.metalReagent === 'zn';
-      const isPopAnim = activeAnim && activeAnim.type === 'pop_flash';
+      const isPopAnim = Boolean(activeAnim && activeAnim.type === 'pop_flash');
+      const isMetalPour = Boolean(activeAnim && activeAnim.type === 'metal_pour_acid');
+      const isForcepsDrop = Boolean(activeAnim && activeAnim.type === 'forceps_drop_mg');
+      const isZnSprinkle = Boolean(activeAnim && activeAnim.type === 'zn_sprinkle');
+
+      // STRICT REQUIREMENT: Dynamic label synchronous with what has ACTUALLY been added!
+      const metalTubeLabel = !state.metalAcidAdded
+        ? (lang === 'bm' ? 'Tabung Uji Kosong' : 'Empty Test Tube')
+        : !state.metalDropped
+        ? (lang === 'bm' ? 'CH3COOH Cair' : 'Dilute CH3COOH')
+        : !state.metalPopped
+        ? ('CH3COOH + ' + (isZn ? 'Zn' : 'Mg'))
+        : (isZn ? '(CH3COO)2Zn(aq) + H2(g)' : '(CH3COO)2Mg(aq) + H2(g)');
+
+      const zoomRubOverlay = isZoomRubbing
+        ? '<g pointer-events="none">' +
+          '  <rect x="0" y="0" width="860" height="430" fill="rgba(15,23,42,0.68)"/>' +
+          '  <rect x="115" y="54" width="630" height="322" rx="22" fill="' + (isDark ? '#0F172A' : '#FFFFFF') + '" stroke="#0EA5E9" stroke-width="2.6"/>' +
+          // Header pill inside magnifier
+          '  <rect x="230" y="70" width="400" height="28" rx="14" fill="rgba(14,165,233,0.16)" stroke="#0EA5E9" stroke-width="1.2"/>' +
+          '  <text x="430" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0284C7">🔍 ' +
+          (lang === 'bm' ? 'Paparan Zum 4× — Menggosok Pita Magnesium dengan Kertas Pasir' : '4× Zoom View — Rubbing Magnesium Ribbon with Sandpaper') +
+          '</text>' +
+          // Magnified watch glass arc
+          '  <ellipse cx="430" cy="252" rx="250" ry="42" fill="rgba(226,232,240,0.22)" stroke="' + glassStroke + '" stroke-width="2"/>' +
+          // Shiny Mg ribbon underneath (gleaming silver metallic gradient)
+          '  <rect x="205" y="206" width="450" height="46" rx="10" fill="url(#mg-shiny-grad)" stroke="#94A3B8" stroke-width="2"/>' +
+          '  <line x1="225" y1="216" x2="635" y2="216" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="4" stroke-linecap="round"/>' +
+          '  <text x="275" y="235" font-size="11" font-weight="800" fill="#334155">✨ ' + (lang === 'bm' ? 'Magnesium Berkilat (Mg)' : 'Shiny Magnesium (Mg)') + '</text>' +
+          // Matte dark grey MgO oxide layer being scrubbed away cleanly!
+          '  <g class="kssm-oxide-wipe">' +
+          '    <rect x="205" y="206" width="450" height="46" rx="10" fill="#475569" fill-opacity="0.94" stroke="#334155" stroke-width="1.6"/>' +
+          '    <path d="M 225 220 L 290 226 L 360 218 L 440 228 L 520 219 L 615 227" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="10 6"/>' +
+          '    <text x="530" y="235" text-anchor="middle" font-size="11" font-weight="700" fill="#E2E8F0">' + (lang === 'bm' ? 'Lapisan Oksida Kusam (MgO)' : 'Dull Oxide Layer (MgO)') + '</text>' +
+          '  </g>' +
+          // Animated Sandpaper rubbing back and forth on top of the ribbon
+          '  <g class="kssm-rub-motion">' +
+          '    <rect x="358" y="150" width="144" height="66" rx="9" fill="#B45309" stroke="#78350F" stroke-width="2.4"/>' +
+          '    <rect x="364" y="196" width="132" height="16" rx="3" fill="#92400E"/>' +
+          '    <circle cx="384" cy="176" r="2.2" fill="#FDE68A"/><circle cx="408" cy="184" r="2.2" fill="#FDE68A"/><circle cx="430" cy="174" r="2.2" fill="#FDE68A"/><circle cx="456" cy="183" r="2.2" fill="#FDE68A"/><circle cx="480" cy="175" r="2.2" fill="#FDE68A"/>' +
+          '    <text x="430" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FEF3C7">' + (lang === 'bm' ? 'KERTAS PASIR' : 'SANDPAPER') + '</text>' +
+          '  </g>' +
+          // Oxide dust particles flaking off
+          '  <g>' +
+          '    <circle class="kssm-dust-puff" cx="390" cy="252" r="3.5" fill="#64748B" style="--dx:-24px;"/>' +
+          '    <circle class="kssm-dust-puff" cx="430" cy="254" r="4" fill="#475569" style="--dx:18px;animation-delay:0.22s;"/>' +
+          '    <circle class="kssm-dust-puff" cx="470" cy="252" r="3.2" fill="#64748B" style="--dx:-12px;animation-delay:0.44s;"/>' +
+          '  </g>' +
+          // Footer status
+          '  <text x="430" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="' + ink + '">' +
+          (lang === 'bm' ? 'Menanggalkan lapisan oksida MgO supaya pita magnesium bertindak balas terus dengan asid...' : 'Removing dull magnesium oxide (MgO) layer so clean Mg reacts directly with ethanoic acid...') +
+          '</text>' +
+          '  <text x="430" y="352" text-anchor="middle" font-size="10.5" font-weight="600" fill="#10B981">' +
+          (lang === 'bm' ? 'Kembali ke paparan makmal normal selepas digosok bersih...' : 'Returning to normal bench view once clean...') +
+          '</text>' +
+          '</g>'
+        : '';
+
       bodySvg =
         pillToggle(250, 18, 170, 'switch_metal', 'mg', 'Mg ribbon', !isZn, state.metalDone.mg) +
         pillToggle(440, 18, 170, 'switch_metal', 'zn', 'Zn powder', isZn, state.metalDone.zn) +
-        // Watch glass for Mg ribbon cleaning
+
+        // Watch glass for Mg ribbon cleaning & direct dragging
         (!isZn
           ? '<g class="kssm-hit" data-action="watch_glass">' +
-            '  <ellipse cx="215" cy="340" rx="74" ry="18" fill="rgba(226,232,240,0.32)" stroke="' + (state.activeToolId === 'sandpaper' ? '#0EA5E9' : glassStroke) + '" stroke-width="2.2"/>' +
+            '  <ellipse cx="215" cy="340" rx="76" ry="18" fill="rgba(226,232,240,0.32)" stroke="' + (state.activeToolId === 'sandpaper' || canDragCleanedMg ? '#0EA5E9' : glassStroke) + '" stroke-width="' + (state.activeToolId === 'sandpaper' || canDragCleanedMg ? '2.8' : '2.2') + '"/>' +
             (!state.metalDropped
-              ? '<path d="M 178 338 Q 198 324 215 338 Q 232 350 252 336" fill="none" stroke="' + (state.mgCleaned ? '#E2E8F0' : '#64748B') + '" stroke-width="6" stroke-linecap="round"/>'
+              ? '<g' + (canDragCleanedMg ? ' data-drag-mg="true" style="cursor: grab; touch-action: none;"' : '') + '>' +
+                '  <path d="M 176 338 Q 196 322 215 338 Q 234 352 254 336" fill="none" stroke="' + (state.mgCleaned ? '#F8FAFC' : '#64748B') + '" stroke-width="7.5" stroke-linecap="round"/>' +
+                (state.mgCleaned
+                  ? '<path d="M 176 338 Q 196 322 215 338 Q 234 352 254 336" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>'
+                  : '') +
+                // Invisible generous hit area for easy dragging
+                '  <rect x="155" y="308" width="120" height="54" fill="transparent"/>' +
+                '</g>'
               : '') +
-            '  <text x="215" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="' + ink + '">' + (state.mgCleaned ? (lang === 'bm' ? 'Pita Mg (Berkilat ✓)' : 'Mg Ribbon (Cleaned ✓)') : (lang === 'bm' ? 'Kaca Jam (Mg Kusam)' : 'Watch Glass (Dull Mg)')) + '</text>' +
+            (canDragCleanedMg
+              ? '<g data-mg-drag-hint="true" pointer-events="none">' +
+                '  <rect x="96" y="274" width="238" height="28" rx="14" fill="' + labelBg + '" stroke="#0284C7" stroke-width="1.4"/>' +
+                '  <text x="215" y="292" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0284C7">' +
+                (state.metalAcidAdded
+                  ? (lang === 'bm' ? '✋ Seret pita Mg berkilat ke tabung uji →' : '✋ Drag shiny Mg ribbon to test tube →')
+                  : (lang === 'bm' ? 'Pita Mg bersih ✓ (Tuang CH3COOH dahulu)' : 'Cleaned Mg ✓ (Pour CH3COOH first)')) +
+                '</text>' +
+                '</g>'
+              : '') +
+            '  <text x="215" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="' + ink + '">' +
+            (state.metalDropped
+              ? (lang === 'bm' ? 'Kaca Jam (Kosong)' : 'Watch Glass (Empty)')
+              : state.mgCleaned
+              ? (lang === 'bm' ? 'Pita Mg Berkilat (Seret ke Tabung)' : 'Cleaned Shiny Mg Ribbon')
+              : (lang === 'bm' ? 'Kaca Jam (Pita Mg Kusam)' : 'Watch Glass (Dull Mg Ribbon)')) +
+            '</text>' +
             '</g>'
           : '') +
+
         // Metal test tube
-        '<g class="kssm-hit" data-action="metal_tube">' +
+        '<g class="kssm-hit" data-action="metal_tube" data-metal-dropzone="true">' +
+        (canDragCleanedMg && state.metalAcidAdded
+          ? '<rect data-mg-target-ring="true" x="462" y="92" width="100" height="264" rx="16" fill="rgba(14,165,233,0.06)" stroke="#0EA5E9" stroke-width="1.8" stroke-dasharray="6 4" pointer-events="none"/>'
+          : '') +
         '  <path d="M 480 128 L 480 326 A 32 32 0 0 0 544 326 L 544 128 Z" fill="rgba(226,232,240,0.18)" stroke="' + (state.activeToolId && state.activeToolId !== 'sandpaper' ? '#0EA5E9' : glassStroke) + '" stroke-width="2.4"/>' +
-        (state.metalAcidAdded ? '<path d="M 482 224 L 542 224 L 542 326 A 30 30 0 0 1 482 326 Z" fill="rgba(226,232,240,0.36)"/>' : '') +
-        (state.metalDropped
-          ? (isZn ? '<ellipse cx="512" cy="342" rx="18" ry="5" fill="#94A3B8"/>' : '<path d="M 492 340 Q 510 330 532 340" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>') +
+        (state.metalAcidAdded
+          ? '<g class="' + (isMetalPour ? 'kssm-liquid-rise' : '') + '">' +
+            '  <path d="M 482 224 L 542 224 L 542 326 A 30 30 0 0 1 482 326 Z" fill="rgba(226,232,240,0.38)"/>' +
+            '  <ellipse cx="512" cy="224" rx="29" ry="4" fill="rgba(255,255,255,0.52)"/>' +
+            '</g>'
+          : '') +
+        (isMetalPour ? renderBottlePourOverlay(512, 128, 224, '#E11D48') : '') +
+        (isZnSprinkle
+          ? '<g pointer-events="none"><circle class="kssm-solid-fall" cx="506" cy="132" r="3.6" fill="#94A3B8"/><circle class="kssm-solid-fall-2" cx="518" cy="132" r="3.2" fill="#64748B"/><circle class="kssm-solid-fall-3" cx="512" cy="132" r="3.8" fill="#CBD5E1"/></g>'
+          : '') +
+        // Forceps holding & releasing shiny Mg ribbon smoothly into the test tube!
+        (isForcepsDrop
+          ? '<g pointer-events="none">' +
+            '  <g class="kssm-forceps-approach">' +
+            '    <path d="M 464 58 L 502 104 L 508 118" fill="none" stroke="#64748B" stroke-width="3.6" stroke-linecap="round"/>' +
+            '    <path d="M 472 52 L 510 100 L 517 116" fill="none" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round"/>' +
+            '    <circle cx="468" cy="55" r="4" fill="#475569"/>' +
+            '  </g>' +
+            '  <g class="kssm-mg-fall-tube">' +
+            '    <path d="M 498 116 Q 512 108 526 116" fill="none" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round"/>' +
+            '    <path d="M 498 116 Q 512 108 526 116" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>' +
+            '  </g>' +
+            '  <circle class="kssm-splash-dot" cx="504" cy="224" r="3" fill="#BAE6FD" style="--sx:-12px;--sx2:-18px;"/>' +
+            '  <circle class="kssm-splash-dot" cx="520" cy="224" r="2.8" fill="#E0F2FE" style="--sx:12px;--sx2:18px;"/>' +
+            '</g>'
+          : '') +
+        (state.metalDropped && !isForcepsDrop
+          ? (isZn
+              ? '<ellipse cx="512" cy="342" rx="18" ry="5" fill="#94A3B8"/>'
+              : '<path d="M 492 340 Q 510 330 532 340" fill="none" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round"/>') +
             '<g class="kssm-bubbles"><circle cx="498" cy="310" r="4" fill="#FFF"/><circle cx="518" cy="288" r="3.6" fill="#FFF"/><circle cx="510" cy="260" r="4.2" fill="#FFF"/></g>'
+          : state.metalDropped && isForcepsDrop
+          ? '<g class="kssm-bubbles kssm-delayed-show-fast"><circle cx="498" cy="310" r="4" fill="#FFF"/><circle cx="518" cy="288" r="3.6" fill="#FFF"/><circle cx="510" cy="260" r="4.2" fill="#FFF"/></g>'
           : '') +
         (state.metalStoppered && !state.metalPopped ? '<rect x="478" y="116" width="68" height="20" rx="4" fill="#475569"/>' : '') +
         (state.metalPopped
@@ -12683,25 +13481,181 @@ html[data-theme="dark"] .modal-dialog {
             '  <text x="628" y="109" text-anchor="middle" font-size="13" font-weight="900" fill="#EA580C">POP! (' + fmtSVG('H2') + ')</text>' +
             '</g>'
           : '') +
-        '  <text x="512" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG('CH3COOH + ' + (isZn ? 'Zn' : 'Mg')) + '</text>' +
-        '</g>';
+        '  <text x="512" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + ink + '">' + fmtSVG(metalTubeLabel) + '</text>' +
+        '</g>' +
+        zoomRubOverlay;
     }
 
     containerEl.innerHTML =
       '<svg class="kssm-lab-svg" viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activity 2D Ethanoic Acid Properties">' +
+      '<defs>' +
+      '  <linearGradient id="mg-shiny-grad" x1="0" y1="0" x2="1" y2="1">' +
+      '    <stop offset="0%" stop-color="#CBD5E1"/>' +
+      '    <stop offset="35%" stop-color="#F8FAFC"/>' +
+      '    <stop offset="55%" stop-color="#FFFFFF"/>' +
+      '    <stop offset="100%" stop-color="#94A3B8"/>' +
+      '  </linearGradient>' +
+      '</defs>' +
       '<rect x="0" y="366" width="860" height="64" fill="' + benchTop + '"/>' +
       '<line x1="0" y1="366" x2="860" y2="366" stroke="' + benchEdge + '" stroke-width="2.5"/>' +
       bodySvg +
       '</svg>';
 
+    const svgEl = containerEl.querySelector('svg');
+    let suppressNextBenchClick = false;
+
     containerEl.querySelectorAll('.kssm-hit').forEach(function (el) {
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        if (suppressNextBenchClick) {
+          suppressNextBenchClick = false;
+          return;
+        }
         if (containerEl._onBenchAction) {
           containerEl._onBenchAction(el.getAttribute('data-action'), el.getAttribute('data-target') || '');
         }
       });
     });
+
+    function clientToSvg(clientX, clientY) {
+      if (!svgEl) return { x: 0, y: 0 };
+      const r = svgEl.getBoundingClientRect();
+      return {
+        x: ((clientX - r.left) / (r.width || 1)) * 860,
+        y: ((clientY - r.top) / (r.height || 1)) * 430
+      };
+    }
+
+    // Sub-Tab A (Bases): Drag test tube directly above the evaporating dish to pour
+    const dragTubeEl = containerEl.querySelector('[data-drag-tube]');
+    if (canDragBaseTube && dragTubeEl) {
+      const tubeBody = dragTubeEl.querySelector('[data-tube-body]');
+      const hintEl = dragTubeEl.querySelector('[data-drag-hint]');
+      const dropZone = containerEl.querySelector('[data-dish-dropzone]');
+      const dropLbl = containerEl.querySelector('[data-dropzone-label]');
+
+      dragTubeEl.addEventListener('pointerdown', function (ev) {
+        if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+        ev.stopPropagation();
+        const startPt = clientToSvg(ev.clientX, ev.clientY);
+        let dragging = false;
+
+        function onMove(moveEv) {
+          const cur = clientToSvg(moveEv.clientX, moveEv.clientY);
+          const dx = cur.x - startPt.x;
+          const dy = cur.y - startPt.y;
+          if (!dragging && Math.hypot(dx, dy) > 6) {
+            dragging = true;
+            if (hintEl) hintEl.setAttribute('opacity', '0');
+          }
+          if (!dragging) return;
+          const overDish = cur.x >= 470 && cur.x <= 710 && cur.y >= 55 && cur.y <= 310;
+          const tilt = overDish ? 68 : Math.max(-18, Math.min(34, dx * 0.09));
+          if (tubeBody) {
+            tubeBody.setAttribute('transform', 'translate(' + dx.toFixed(1) + ', ' + dy.toFixed(1) + ') rotate(' + tilt.toFixed(1) + ' 220 210)');
+          }
+          if (dropZone) {
+            const rect = dropZone.querySelector('rect');
+            if (rect) {
+              rect.setAttribute('fill', overDish ? 'rgba(14,165,233,0.22)' : 'rgba(14,165,233,0.08)');
+              rect.setAttribute('stroke', overDish ? '#10B981' : '#0EA5E9');
+            }
+            if (dropLbl) {
+              dropLbl.textContent = overDish
+                ? (lang === 'bm' ? '✓ Lepaskan untuk menuang!' : '✓ Release to pour!')
+                : (lang === 'bm' ? '⬇ Lepaskan tabung di sini untuk tuang' : '⬇ Drop test tube here to pour');
+            }
+          }
+        }
+
+        function onUp(upEv) {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          if (!dragging) return;
+          suppressNextBenchClick = true;
+          setTimeout(function () { suppressNextBenchClick = false; }, 120);
+          const endPt = clientToSvg(upEv.clientX, upEv.clientY);
+          const overDish = endPt.x >= 470 && endPt.x <= 710 && endPt.y >= 55 && endPt.y <= 310;
+          if (overDish && containerEl._onBenchAction) {
+            containerEl._onBenchAction('pour_to_dish', '');
+          } else {
+            if (tubeBody) tubeBody.removeAttribute('transform');
+            if (hintEl) hintEl.removeAttribute('opacity');
+          }
+        }
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    // Sub-Tab C (Metals): Drag cleaned Mg ribbon from watch glass directly to test tube (held in forceps)
+    const dragMgEl = containerEl.querySelector('[data-drag-mg]');
+    if (canDragCleanedMg && dragMgEl) {
+      const targetRing = containerEl.querySelector('[data-mg-target-ring]');
+      dragMgEl.addEventListener('pointerdown', function (ev) {
+        if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+        ev.stopPropagation();
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        let dragging = false;
+
+        function onMove(moveEv) {
+          if (!dragging && Math.hypot(moveEv.clientX - startX, moveEv.clientY - startY) > 6) {
+            dragging = true;
+            dragMgEl.setAttribute('opacity', '0.25');
+          }
+          if (!dragging) return;
+          if (containerEl._setCustomFloatCursor) {
+            containerEl._setCustomFloatCursor(
+              true,
+              FORCEPS_MG_CURSOR_SVG,
+              moveEv.clientX,
+              moveEv.clientY,
+              lang === 'bm' ? 'Pita Mg (Forsep)' : 'Mg Ribbon (Forceps)'
+            );
+          }
+          const pt = clientToSvg(moveEv.clientX, moveEv.clientY);
+          const overTube = pt.x >= 445 && pt.x <= 585 && pt.y >= 65 && pt.y <= 365;
+          if (targetRing) {
+            targetRing.setAttribute('fill', overTube ? 'rgba(16,185,129,0.20)' : 'rgba(14,165,233,0.06)');
+            targetRing.setAttribute('stroke', overTube ? '#10B981' : '#0EA5E9');
+          }
+        }
+
+        function onUp(upEv) {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          if (containerEl._setCustomFloatCursor) {
+            containerEl._setCustomFloatCursor(false);
+          }
+          dragMgEl.removeAttribute('opacity');
+          if (!dragging) return;
+          suppressNextBenchClick = true;
+          setTimeout(function () { suppressNextBenchClick = false; }, 120);
+          const endPt = clientToSvg(upEv.clientX, upEv.clientY);
+          const overTube = endPt.x >= 445 && endPt.x <= 585 && endPt.y >= 65 && endPt.y <= 365;
+          if (overTube && containerEl._onBenchAction) {
+            containerEl._onBenchAction('drop_mg_forceps', '');
+          }
+        }
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+
+      // Accessible double-click fallback for keyboard/touch users
+      dragMgEl.addEventListener('dblclick', function (ev) {
+        ev.stopPropagation();
+        if (containerEl._onBenchAction) {
+          containerEl._onBenchAction('drop_mg_forceps', '');
+        }
+      });
+    }
   }
 
   KSSM.components.labs.ethanoic_acid = {
@@ -12829,7 +13783,9 @@ html[data-theme="dark"] .modal-dialog {
       '.kssm-sidebar-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--text-secondary, #475569); }',
       'html[data-theme="dark"] .kssm-sidebar-sub { color: #94A3B8; }',
       '.kssm-tray-list { display: flex; flex-direction: column; gap: 7px; flex: 1; }',
-      '.kssm-tray-card { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-color, #E2E8F0); background: var(--bg-canvas, #F8FAFC); color: inherit; cursor: pointer; transition: all 0.15s ease; }',
+      '.kssm-tray-card { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-color, #E2E8F0); background: var(--bg-canvas, #F8FAFC); color: inherit; cursor: grab; touch-action: none; user-select: none; transition: all 0.15s ease; }',
+      '.kssm-tray-card:active { cursor: grabbing; }',
+      '.kssm-tray-card.is-dragging { opacity: 0.48; transform: scale(0.97); }',
       '.kssm-tray-card:hover { border-color: #0284C7; transform: translateY(-1px); }',
       '.kssm-tray-card.is-active { border-color: #0284C7; background: rgba(2,132,199,0.12); box-shadow: 0 0 0 2px rgba(2,132,199,0.18); }',
       'html[data-theme="dark"] .kssm-tray-card { background: #1E293B; border-color: #334155; }',
@@ -12850,7 +13806,16 @@ html[data-theme="dark"] .modal-dialog {
       '.kssm-bench-svg-host { width: 100%; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }',
       '.kssm-lab-svg { width: 100%; height: 100%; max-height: 440px; max-width: 900px; user-select: none; }',
       '.kssm-hit { cursor: pointer; transition: filter 0.15s ease; }',
-      '.kssm-hit:hover { filter: drop-shadow(0 0 6px rgba(14,165,233,0.45)); }',
+      '.kssm-hit:hover, .kssm-hit.is-drop-hover { filter: drop-shadow(0 0 8px rgba(14,165,233,0.72)); }',
+      /* Floating lab tool icon cursor (desktop fine pointer only) */
+      '.kssm-lab-float-cursor { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; display: none; align-items: center; gap: 6px; transform: translate(-20px, -20px); will-change: left, top; }',
+      '.kssm-lab-float-cursor.is-visible { display: flex; }',
+      '.kssm-lab-float-badge { width: 40px; height: 40px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.92); border: 1.6px solid #0284C7; box-shadow: 0 6px 18px rgba(15,23,42,0.22), 0 0 0 2px rgba(56,189,248,0.22); }',
+      'html[data-theme="dark"] .kssm-lab-float-badge { background: rgba(15,23,42,0.92); border-color: #38BDF8; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 0 2px rgba(56,189,248,0.26); }',
+      '.kssm-lab-float-label { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; background: rgba(15,23,42,0.88); color: #F8FAFC; box-shadow: 0 4px 12px rgba(15,23,42,0.22); }',
+      'html[data-theme="dark"] .kssm-lab-float-label { background: rgba(248,250,252,0.94); color: #0F172A; }',
+      '@media (pointer: fine) { .kssm-bench-stage.has-float-tool, .kssm-bench-stage.has-float-tool .kssm-hit { cursor: none !important; } }',
+      '@media (pointer: coarse) { .kssm-lab-float-cursor { display: none !important; } }',
       '.kssm-toast { position: relative; z-index: 20; flex-shrink: 0; display: flex; align-items: center; gap: 10px; max-width: 780px; width: 100%; padding: 7px 12px; border-radius: 9px; font-size: 12.2px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,23,42,0.08); border: 1px solid transparent; pointer-events: auto; }',
       '.kssm-toast-info { background: #EFF6FF; border-color: #38BDF8; color: #0369A1; }',
       '.kssm-toast-success { background: #ECFDF5; border-color: #34D399; color: #047857; }',
@@ -12965,6 +13930,35 @@ html[data-theme="dark"] .modal-dialog {
       '.kssm-powder-dissolve { transform-box: fill-box; transform-origin: center; animation: kssmPowderDissolve 1.8s ease-out forwards; }',
       '@keyframes kssmFadeToBlue { 0% { fill: rgba(226,232,240,0.34); } 100% { fill: rgba(2,132,199,0.58); } }',
       '.kssm-fade-to-blue { animation: kssmFadeToBlue 2.0s ease-in-out forwards; }',
+      /* Smooth natural pouring, rising liquid, forceps drop & zoom sandpaper rubbing */
+      '@keyframes kssmLiquidRise { 0% { transform: scaleY(0.06); opacity: 0.45; } 22% { opacity: 0.95; } 100% { transform: scaleY(1); opacity: 1; } }',
+      '.kssm-liquid-rise { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidRise 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmLiquidTopUp { 0% { transform: scaleY(0.46); } 100% { transform: scaleY(1); } }',
+      '.kssm-liquid-topup { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidTopUp 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmTubeDrain { 0% { transform: scaleY(1); opacity: 0.92; } 100% { transform: scaleY(0.05); opacity: 0.12; } }',
+      '.kssm-tube-drain { transform-box: fill-box; transform-origin: bottom center; animation: kssmTubeDrain 1.45s ease-in-out forwards; }',
+      '@keyframes kssmBottlePour { 0% { opacity: 0; transform: translate(16px, -14px) rotate(0deg); } 14% { opacity: 1; transform: translate(0, 0) rotate(-38deg); } 78% { opacity: 1; transform: translate(0, 0) rotate(-52deg); } 100% { opacity: 0; transform: translate(12px, -10px) rotate(-10deg); } }',
+      '.kssm-bottle-pour { transform-box: fill-box; transform-origin: center; animation: kssmBottlePour 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmBottlePourRight { 0% { opacity: 0; transform: translate(-16px, -14px) rotate(0deg); } 14% { opacity: 1; transform: translate(0, 0) rotate(38deg); } 78% { opacity: 1; transform: translate(0, 0) rotate(52deg); } 100% { opacity: 0; transform: translate(-12px, -10px) rotate(10deg); } }',
+      '.kssm-bottle-pour-right { transform-box: fill-box; transform-origin: center; animation: kssmBottlePourRight 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmSolidFall { 0% { transform: translateY(0); opacity: 0; } 18% { opacity: 1; } 85% { opacity: 0.95; } 100% { transform: translateY(82px); opacity: 0; } }',
+      '.kssm-solid-fall { animation: kssmSolidFall 0.95s ease-in 1 forwards; }',
+      '.kssm-solid-fall-2 { animation: kssmSolidFall 0.95s ease-in 0.18s 1 forwards; }',
+      '.kssm-solid-fall-3 { animation: kssmSolidFall 0.95s ease-in 0.36s 1 forwards; }',
+      '@keyframes kssmForcepsApproach { 0% { transform: translate(-64px, -28px) rotate(-12deg); opacity: 0; } 24% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; } 72% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; } 100% { transform: translate(-20px, -24px) rotate(-8deg); opacity: 0; } }',
+      '.kssm-forceps-approach { transform-box: fill-box; transform-origin: center; animation: kssmForcepsApproach 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmMgFallTube { 0%, 34% { transform: translateY(0px) rotate(0deg); opacity: 1; } 68% { transform: translateY(216px) rotate(8deg); opacity: 1; } 82% { transform: translateY(210px) rotate(-4deg); opacity: 1; } 100% { transform: translateY(220px) rotate(0deg); opacity: 1; } }',
+      '.kssm-mg-fall-tube { transform-box: fill-box; transform-origin: center; animation: kssmMgFallTube 1.8s cubic-bezier(0.32, 0.04, 0.45, 1) forwards; }',
+      '@keyframes kssmSplashDot { 0%, 62% { transform: translate(0, 0) scale(0.2); opacity: 0; } 74% { transform: translate(var(--sx, -10px), -14px) scale(1); opacity: 0.95; } 100% { transform: translate(var(--sx2, -16px), 4px) scale(0.4); opacity: 0; } }',
+      '.kssm-splash-dot { animation: kssmSplashDot 1.8s ease-out forwards; }',
+      '@keyframes kssmRubBackForth { 0%, 100% { transform: translateX(-68px) rotate(-4deg); } 25% { transform: translateX(64px) rotate(4deg); } 50% { transform: translateX(-56px) rotate(-3deg); } 75% { transform: translateX(72px) rotate(4deg); } }',
+      '.kssm-rub-motion { animation: kssmRubBackForth 1.1s ease-in-out infinite; }',
+      '@keyframes kssmOxideFade { 0% { opacity: 0.96; transform: scaleX(1); } 45% { opacity: 0.62; transform: scaleX(0.65); } 88% { opacity: 0.08; transform: scaleX(0.12); } 100% { opacity: 0; transform: scaleX(0); } }',
+      '.kssm-oxide-wipe { transform-box: fill-box; transform-origin: right center; animation: kssmOxideFade 2.25s ease-in-out forwards; }',
+      '@keyframes kssmDustPuff { 0% { transform: translate(0, 0) scale(0.5); opacity: 0.85; } 100% { transform: translate(var(--dx, -18px), 24px) scale(1.3); opacity: 0; } }',
+      '.kssm-dust-puff { animation: kssmDustPuff 0.75s ease-out infinite; }',
+      '@keyframes kssmRipplePulse { 0%, 100% { transform: scaleX(0.94); opacity: 0.45; } 50% { transform: scaleX(1.06); opacity: 0.9; } }',
+      '.kssm-stir-ripple { transform-box: fill-box; transform-origin: center; animation: kssmRipplePulse 0.45s ease-in-out infinite; }',
       '@media (max-width: 960px) { .kssm-lab-main { flex-direction: column; } .kssm-lab-sidebar { width: 100%; max-height: 180px; border-right: none; border-bottom: 1px solid var(--border-color, #E2E8F0); } }'
     ].join('\n');
     document.head.appendChild(style);
@@ -12981,6 +13975,121 @@ html[data-theme="dark"] .modal-dialog {
     let currentToast = null;
     let toastTimer = null;
     let destroyed = false;
+
+    // Floating tool icon cursor & panel-to-bench drag controller
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+
+    let floatCursorEl = null;
+    if (typeof document !== 'undefined' && !isCoarsePointer) {
+      floatCursorEl = document.createElement('div');
+      floatCursorEl.className = 'kssm-lab-float-cursor';
+      floatCursorEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(floatCursorEl);
+    }
+
+    const dragState = {
+      active: false,
+      moved: false,
+      itemId: null,
+      iconType: null,
+      label: '',
+      startX: 0,
+      startY: 0,
+      cardEl: null,
+      hoveredEl: null
+    };
+    let suppressNextTrayClick = false;
+    let customBenchCursorActive = false;
+
+    function showFloatCursor(iconType, x, y, labelText, rawSvg) {
+      if (!floatCursorEl || isCoarsePointer) return;
+      const svgMarkup =
+        rawSvg ||
+        (KSSM.components.ApparatusSidebar &&
+        typeof KSSM.components.ApparatusSidebar.getItemIconSVG === 'function'
+          ? KSSM.components.ApparatusSidebar.getItemIconSVG(iconType || 'glass_dropper')
+          : '');
+      if (!svgMarkup) {
+        hideFloatCursor();
+        return;
+      }
+      const key = (rawSvg ? 'raw:' + rawSvg.length : String(iconType || '')) + '|' + (labelText || '');
+      if (floatCursorEl.dataset.renderKey !== key) {
+        floatCursorEl.dataset.renderKey = key;
+        floatCursorEl.innerHTML =
+          '<span class="kssm-lab-float-badge">' +
+          svgMarkup +
+          '</span>' +
+          (labelText ? '<span class="kssm-lab-float-label">' + esc(labelText) + '</span>' : '');
+      }
+      floatCursorEl.style.left = Math.round(x) + 'px';
+      floatCursorEl.style.top = Math.round(y) + 'px';
+      floatCursorEl.classList.add('is-visible');
+    }
+
+    function hideFloatCursor() {
+      if (!floatCursorEl) return;
+      floatCursorEl.classList.remove('is-visible');
+    }
+
+    function clearDropHover() {
+      if (dragState.hoveredEl) {
+        dragState.hoveredEl.classList.remove('is-drop-hover');
+        dragState.hoveredEl = null;
+      }
+    }
+
+    function findBenchTargetAtPoint(clientX, clientY) {
+      if (typeof document === 'undefined' || typeof document.elementsFromPoint !== 'function') return null;
+      const els = document.elementsFromPoint(clientX, clientY);
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
+        if (el && el.closest) {
+          const hit = el.closest('[data-lab-svg] [data-action]');
+          if (hit) return hit;
+        }
+      }
+      return null;
+    }
+
+    function isPointInsideBench(clientX, clientY) {
+      const stage = containerEl.querySelector('.kssm-bench-stage');
+      if (!stage) return false;
+      const r = stage.getBoundingClientRect();
+      return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+    }
+
+    function getActiveToolIconInfo(mod, state, lang) {
+      if (!mod || !state || !state.activeToolId) return null;
+      const items = typeof mod.getTrayItems === 'function' ? mod.getTrayItems(state) : [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i] && items[i].id === state.activeToolId) {
+          return {
+            iconType: items[i].icon || items[i].id,
+            label: t(items[i].name, lang)
+          };
+        }
+      }
+      return { iconType: state.activeToolId, label: '' };
+    }
+
+    function onWindowBlur() {
+      if (dragState.active) {
+        if (dragState.cardEl) dragState.cardEl.classList.remove('is-dragging');
+        clearDropHover();
+        dragState.active = false;
+        dragState.moved = false;
+      }
+      customBenchCursorActive = false;
+      hideFloatCursor();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('blur', onWindowBlur);
+    }
 
     function triggerLabAnim(labId, animObj) {
       if (labAnimTimers[labId]) {
@@ -13266,6 +14375,7 @@ html[data-theme="dark"] .modal-dialog {
         '    <aside class="kssm-lab-sidebar" data-lab-sidebar="true"></aside>' +
         '    <div class="kssm-bench-stage ' +
         esc(cursorClass) +
+        (state.activeToolId && !isCoarsePointer ? ' has-float-tool' : '') +
         '">' +
         toastHtml +
         '      <div class="kssm-bench-svg-host" data-lab-svg="true"></div>' +
@@ -13283,6 +14393,10 @@ html[data-theme="dark"] .modal-dialog {
           activeToolId: state.activeToolId,
           lang: lang,
           onSelectItem: function (itemId) {
+            if (suppressNextTrayClick) {
+              suppressNextTrayClick = false;
+              return;
+            }
             try {
               const prevObs = getLabObservations(mod.sourceKey);
               const result = mod.handleTraySelect(state, itemId, { addObservation: addObservationSafe });
@@ -13296,11 +14410,151 @@ html[data-theme="dark"] .modal-dialog {
             }
           }
         });
+
+        // Enable drag-and-drop from Apparatus & Materials panel onto the bench SVG
+        sidebarEl.querySelectorAll('[data-tray-item]').forEach(function (cardBtn) {
+          cardBtn.addEventListener('pointerdown', function (ev) {
+            if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+            const itemId = cardBtn.getAttribute('data-tray-item');
+            const iconType = cardBtn.getAttribute('data-icon-type') || itemId;
+            const label = cardBtn.getAttribute('data-item-label') || '';
+            dragState.active = true;
+            dragState.moved = false;
+            dragState.itemId = itemId;
+            dragState.iconType = iconType;
+            dragState.label = label;
+            dragState.startX = ev.clientX;
+            dragState.startY = ev.clientY;
+            dragState.cardEl = cardBtn;
+
+            function onMove(moveEv) {
+              if (!dragState.active) return;
+              const dx = moveEv.clientX - dragState.startX;
+              const dy = moveEv.clientY - dragState.startY;
+              if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+                dragState.moved = true;
+                cardBtn.classList.add('is-dragging');
+              }
+              if (dragState.moved) {
+                showFloatCursor(dragState.iconType, moveEv.clientX, moveEv.clientY, dragState.label);
+                const hit = findBenchTargetAtPoint(moveEv.clientX, moveEv.clientY);
+                if (hit !== dragState.hoveredEl) {
+                  clearDropHover();
+                  if (hit) {
+                    hit.classList.add('is-drop-hover');
+                    dragState.hoveredEl = hit;
+                  }
+                }
+              }
+            }
+
+            function onUp(upEv) {
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', onUp);
+              window.removeEventListener('pointercancel', onUp);
+              cardBtn.classList.remove('is-dragging');
+              const wasMoved = dragState.moved;
+              const droppedItemId = dragState.itemId;
+              clearDropHover();
+              dragState.active = false;
+              dragState.moved = false;
+              dragState.cardEl = null;
+
+              if (!wasMoved) return;
+              suppressNextTrayClick = true;
+              setTimeout(function () {
+                suppressNextTrayClick = false;
+              }, 120);
+              hideFloatCursor();
+
+              if (!isPointInsideBench(upEv.clientX, upEv.clientY)) return;
+
+              const hitEl = findBenchTargetAtPoint(upEv.clientX, upEv.clientY);
+              const hitAction = hitEl ? hitEl.getAttribute('data-action') : null;
+              const hitTarget = hitEl ? hitEl.getAttribute('data-target') || '' : '';
+
+              try {
+                const prevObs = getLabObservations(mod.sourceKey);
+                const selectRes = mod.handleTraySelect(state, droppedItemId, { addObservation: addObservationSafe });
+                if (!selectRes) return;
+                if (selectRes.blocked) {
+                  handleResult(activeLabId, mod, state, prevObs, selectRes);
+                  return;
+                }
+                const afterSelectState = selectRes.nextState || state;
+                // If item selected a tool/reagent (not direct-deployed) and user dropped onto a bench target, execute immediately!
+                const wasDirectDeployed =
+                  Array.isArray(afterSelectState.deployedIds) &&
+                  afterSelectState.deployedIds.indexOf(droppedItemId) !== -1 &&
+                  afterSelectState.activeToolId !== droppedItemId;
+
+                if (!wasDirectDeployed && hitAction && afterSelectState.activeToolId) {
+                  const benchRes = mod.handleBenchAction(afterSelectState, hitAction, hitTarget, {
+                    addObservation: addObservationSafe
+                  });
+                  if (benchRes && !benchRes.blocked && benchRes.nextState) {
+                    handleResult(activeLabId, mod, state, prevObs, benchRes);
+                    return;
+                  }
+                  if (benchRes && benchRes.toast) {
+                    // Apply selection first, then show bench guidance toast
+                    labStates[activeLabId] = afterSelectState;
+                    if (benchRes.sfx) playSFX(benchRes.sfx);
+                    setToast(benchRes.toast);
+                    render();
+                    return;
+                  }
+                }
+                handleResult(activeLabId, mod, state, prevObs, selectRes);
+              } catch (err) {
+                setToast({
+                  type: 'warning',
+                  text: { en: 'Lab action error: ' + err.message, bm: 'Ralat tindakan makmal: ' + err.message }
+                });
+                render();
+              }
+            }
+
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+            window.addEventListener('pointercancel', onUp);
+          });
+        });
+      }
+
+      // Wire floating tool icon cursor on bench stage when a tool/material is active
+      const stageEl = containerEl.querySelector('.kssm-bench-stage');
+      const activeToolInfo = getActiveToolIconInfo(mod, state, lang);
+      if (stageEl && !isCoarsePointer) {
+        stageEl.addEventListener('pointermove', function (ev) {
+          if (dragState.active || customBenchCursorActive) return;
+          if (activeToolInfo) {
+            showFloatCursor(activeToolInfo.iconType, ev.clientX, ev.clientY, '');
+          } else {
+            hideFloatCursor();
+          }
+        });
+        stageEl.addEventListener('pointerleave', function () {
+          if (!dragState.active && !customBenchCursorActive) hideFloatCursor();
+        });
+      }
+      if (!activeToolInfo && !dragState.active && !customBenchCursorActive) {
+        hideFloatCursor();
       }
 
       // Render Bench SVG
       const svgHost = containerEl.querySelector('[data-lab-svg]');
       if (svgHost) {
+        svgHost._setCustomFloatCursor = function (active, svgMarkup, x, y, labelText) {
+          customBenchCursorActive = Boolean(active);
+          if (stageEl) stageEl.classList.toggle('has-float-tool', Boolean(active || state.activeToolId));
+          if (active && svgMarkup) {
+            showFloatCursor(null, x, y, labelText || '', svgMarkup);
+          } else if (!dragState.active) {
+            hideFloatCursor();
+          }
+        };
+        svgHost._playSFX = playSFX;
         svgHost._onBenchAction = function (action, target) {
           try {
             const prevObs = getLabObservations(mod.sourceKey);
@@ -13408,6 +14662,13 @@ html[data-theme="dark"] .modal-dialog {
         Object.keys(labAnimTimers).forEach(function (k) {
           clearTimeout(labAnimTimers[k]);
         });
+        if (typeof window !== 'undefined') {
+          window.removeEventListener('blur', onWindowBlur);
+        }
+        if (floatCursorEl && floatCursorEl.parentNode) {
+          floatCursorEl.parentNode.removeChild(floatCursorEl);
+          floatCursorEl = null;
+        }
         if (typeof unsubscribe === 'function') unsubscribe();
         containerEl.innerHTML = '';
       }
@@ -18025,7 +19286,13 @@ html[data-theme="dark"] .modal-dialog {
         esc(lang === 'bm' ? 'Formula struktur ringkas: ' : 'Condensed: ') +
         '<span class="mono">' + fmt(mol.condensedFormula) + '</span></div>' +
         '</div>'
-      ) : '') +
+      ) : (
+        '<div class="kssm-card" style="padding:10px;background:var(--bg-subtle);font-size:12px;color:var(--text-secondary);">' +
+        esc(lang === 'bm'
+          ? 'Tiada ahli C1 untuk siri ' + t(series.name, lang) + ' kerana ikatan karbon–karbon berganda memerlukan sekurang-kurangnya 2 atom karbon (n ≥ 2).'
+          : 'No C1 member exists for ' + t(series.name, lang) + ' because a carbon–carbon multiple bond requires at least 2 carbon atoms (n ≥ 2).') +
+        '</div>'
+      )) +
       '  <div>' +
       '    <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">' + esc(t('examples', lang)) + '</div>' +
       '    <div style="display:flex;flex-direction:column;gap:4px;">' + examplesHtml + '</div>' +
@@ -18483,28 +19750,38 @@ html[data-theme="dark"] .modal-dialog {
   }
 
   function getChainLabels(n, lang) {
-    var stemsEn = { 2: 'Eth', 3: 'Prop', 4: 'But' };
-    var stemsBm = { 2: 'Et', 3: 'Prop', 4: 'But' };
+    var stemsEn = { 1: 'Meth', 2: 'Eth', 3: 'Prop', 4: 'But', 5: 'Pent', 6: 'Hex' };
+    var stemsBm = { 1: 'Met', 2: 'Et', 3: 'Prop', 4: 'But', 5: 'Pent', 6: 'Heks' };
     var stem = lang === 'bm' ? (stemsBm[n] || 'Et') : (stemsEn[n] || 'Eth');
     var stemLower = stem.toLowerCase();
     var hCount2 = 2 * n;
     var hCountAdd = 2 * n + 1;
+    var polyEn = { 2: 'Polythene', 3: 'Polypropene', 4: 'Polybutene', 5: 'Polypentene', 6: 'Polyhexene' };
+    var polyBm = { 2: 'Politena', 3: 'Polipropena', 4: 'Polibutena', 5: 'Polipentena', 6: 'Poliheksena' };
+    var polyUnit = n === 2 ? '—(CH2—CH2)n—'
+      : (n === 3 ? '—(CH2—CH(CH3))n—'
+        : (n === 4 ? '—(CH2—CH(C2H5))n—'
+          : (n === 5 ? '—(CH2—CH(C3H7))n—'
+            : (n === 6 ? '—(CH2—CH(C4H9))n—' : 'N/A (≥ C2)'))));
+    var isC1 = n === 1;
     return {
-      dihaloName: lang === 'bm'
-        ? '1,2-dibromo' + stemLower + 'ana'
-        : '1,2-dibromo' + stemLower + 'ane',
-      dihaloFormula: 'C' + n + 'H' + hCount2 + 'Br2',
-      haloAddName: lang === 'bm'
-        ? 'Kloro' + stemLower + 'ana'
-        : 'Chloro' + stemLower + 'ane',
-      haloAddFormula: 'C' + n + 'H' + hCountAdd + 'Cl',
-      diolName: lang === 'bm'
-        ? (stem === 'Et' ? 'Etana-1,2-diol' : stem + 'ana-1,2-diol')
-        : (stem + 'ane-1,2-diol'),
-      diolFormula: 'C' + n + 'H' + hCount2 + '(OH)2',
-      polymerName: lang === 'bm'
-        ? (n === 2 ? 'Politena' : (n === 3 ? 'Polipropena' : 'Polibutena'))
-        : (n === 2 ? 'Polythene' : (n === 3 ? 'Polypropene' : 'Polybutene')),
+      isC1: isC1,
+      dihaloName: isC1
+        ? (lang === 'bm' ? 'Dihaloalkana (≥ C2)' : 'Dihaloalkane (≥ C2)')
+        : (lang === 'bm' ? '1,2-dibromo' + stemLower + 'ana' : '1,2-dibromo' + stemLower + 'ane'),
+      dihaloFormula: isC1 ? (lang === 'bm' ? 'Tiada untuk C1' : 'N/A for C1') : ('C' + n + 'H' + hCount2 + 'Br2'),
+      haloAddName: isC1
+        ? (lang === 'bm' ? 'Haloalkana (≥ C2)' : 'Haloalkane (≥ C2)')
+        : (lang === 'bm' ? 'Kloro' + stemLower + 'ana' : 'Chloro' + stemLower + 'ane'),
+      haloAddFormula: isC1 ? (lang === 'bm' ? 'Tiada untuk C1' : 'N/A for C1') : ('C' + n + 'H' + hCountAdd + 'Cl'),
+      diolName: isC1
+        ? (lang === 'bm' ? 'Diol (≥ C2)' : 'Diol (≥ C2)')
+        : (lang === 'bm' ? (stem === 'Et' ? 'Etana-1,2-diol' : stem + 'ana-1,2-diol') : (stem + 'ane-1,2-diol')),
+      diolFormula: isC1 ? (lang === 'bm' ? 'Tiada untuk C1' : 'N/A for C1') : ('C' + n + 'H' + hCount2 + '(OH)2'),
+      polymerName: isC1
+        ? (lang === 'bm' ? 'Polimer (≥ C2)' : 'Polymer (≥ C2)')
+        : (lang === 'bm' ? (polyBm[n] || 'Politena') : (polyEn[n] || 'Polythene')),
+      polymerFormula: isC1 ? (lang === 'bm' ? 'Tiada untuk C1' : 'N/A for C1') : polyUnit,
       acidSaltNa: lang === 'bm'
         ? 'Natrium ' + stemLower + 'anoat'
         : 'Sodium ' + stemLower + 'anoate',
@@ -18522,6 +19799,7 @@ html[data-theme="dark"] .modal-dialog {
     function seriesCard(id, x, y, w, h) {
       var s = seriesMap[id] || { id: id, name: { en: id, bm: id }, generalFormula: '', color: '#475569' };
       var mol = typeof getMol === 'function' ? getMol(id, chainLength) : null;
+      var notApplicable = chainLength === 1 && (id === 'alkene' || id === 'alkyne');
       return {
         id: id,
         kind: 'series',
@@ -18529,10 +19807,13 @@ html[data-theme="dark"] .modal-dialog {
         y: y,
         w: w,
         h: h,
+        muted: notApplicable,
         color: s.color || '#475569',
         title: t(s.name, lang),
         subtitle: s.generalFormula || '',
-        exampleText: mol ? (t(mol.iupacName, lang) + ' (' + mol.formula + ')') : ''
+        exampleText: notApplicable
+          ? (lang === 'bm' ? 'Tiada untuk C1 (≥ C2)' : 'N/A for C1 (requires ≥ C2)')
+          : (mol ? (t(mol.iupacName, lang) + ' (' + mol.formula + ')') : '')
       };
     }
 
@@ -18578,6 +19859,7 @@ html[data-theme="dark"] .modal-dialog {
         y: 88,
         w: 162,
         h: 76,
+        muted: dyn.isC1,
         color: '#B45309',
         title: dyn.dihaloName,
         subtitle: dyn.dihaloFormula,
@@ -18591,6 +19873,7 @@ html[data-theme="dark"] .modal-dialog {
         y: 88,
         w: 162,
         h: 76,
+        muted: dyn.isC1,
         color: '#059669',
         title: dyn.haloAddName,
         subtitle: dyn.haloAddFormula,
@@ -18604,6 +19887,7 @@ html[data-theme="dark"] .modal-dialog {
         y: 555,
         w: 156,
         h: 74,
+        muted: dyn.isC1,
         color: '#7E22CE',
         title: dyn.diolName,
         subtitle: dyn.diolFormula,
@@ -18617,9 +19901,10 @@ html[data-theme="dark"] .modal-dialog {
         y: 555,
         w: 156,
         h: 74,
+        muted: dyn.isC1,
         color: '#0F766E',
         title: dyn.polymerName,
-        subtitle: '—(CH2—CH2)n—',
+        subtitle: dyn.polymerFormula,
         exampleText: lang === 'bm' ? 'Polimer penambahan' : 'Addition polymer'
       },
       {
@@ -19049,7 +20334,8 @@ html[data-theme="dark"] .modal-dialog {
 
         return (
           '<g class="pathway-node" data-node-id="' + esc(n.id) + '" data-node-kind="' + esc(n.kind) + '"' +
-          (n.reactionId ? ' data-node-reaction="' + esc(n.reactionId) + '"' : '') + '>' +
+          (n.reactionId ? ' data-node-reaction="' + esc(n.reactionId) + '"' : '') +
+          (n.muted ? ' opacity="0.56"' : '') + '>' +
           '  <rect x="' + x0 + '" y="' + y0 + '" width="' + n.w + '" height="' + n.h + '" rx="12" fill="var(--bg-panel)" stroke="' +
           strokeCol + '" stroke-width="' + strokeW + '" />' +
           '  <rect x="' + x0 + '" y="' + y0 + '" width="' + n.w + '" height="7" rx="4" fill="' + n.color + '" />' +
@@ -19866,7 +21152,7 @@ html[data-theme="dark"] .modal-dialog {
       ? '<span class="chain-context-badge">' + esc(contextBadge) + '</span>'
       : (
         '<div class="chain-selector" title="' + esc(t('chainLabel', lang)) + '">' +
-        [2, 3, 4].map(function (c) {
+        [1, 2, 3, 4, 5, 6].map(function (c) {
           return (
             '<button type="button" class="chain-pill ' + (state.chainLength === c ? 'is-active' : '') +
             '" data-chain="' + c + '">C' + c + '</button>'
