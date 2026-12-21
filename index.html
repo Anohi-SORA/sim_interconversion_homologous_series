@@ -1068,7 +1068,7 @@ html[data-theme="dark"] .modal-dialog {
     nextStep: { en: 'Next', bm: 'Seterusnya' },
     speed: { en: 'Speed', bm: 'Kelajuan' },
     phaseReactants: { en: 'Reactants', bm: 'Bahan Tindak Balas' },
-    phaseCleave: { en: 'Bond Cleavage', bm: 'Pemutusan Ikatan' },
+    phaseCleave: { en: 'Bond Breaking', bm: 'Pemutusan Ikatan' },
     phaseTransition: { en: 'Bond Formation', bm: 'Pembentukan Ikatan' },
     phaseProducts: { en: 'Products', bm: 'Hasil Tindak Balas' },
     selectReaction: { en: 'Select Reaction', bm: 'Pilih Tindak Balas' },
@@ -2068,7 +2068,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Bond Cleavage (Ni, 180 °C)', bm: 'Pemutusan Ikatan (Ni, 180 °C)' },
+            title: { en: 'Bond Breaking (Ni, 180 °C)', bm: 'Pemutusan Ikatan (Ni, 180 °C)' },
             explanation: {
               en: 'Heated nickel catalyst weakens both pi bonds of C≡C and cleaves two H–H molecules.',
               bm: 'Mangkin nikel yang dipanaskan melemahkan kedua-dua ikatan pi C≡C dan memutuskan dua molekul H–H.'
@@ -2174,13 +2174,14 @@ html[data-theme="dark"] .modal-dialog {
       s0.bonds.push(mkBond('b_hh', 'ha1', 'ha2', 1, 'normal'));
 
       var s1 = buildAlkeneBase(n, stepX, 360, cy, 'breaking', true);
+      s1.bonds[0].piOnlyBreaking = true;
       s1.atoms.push(mkAtom('ha1', 'H', s1.c1x, 78, 'reagent'));
       s1.atoms.push(mkAtom('ha2', 'H', s1.c2x, 78, 'reagent'));
       s1.bonds.push(mkBond('b_hh', 'ha1', 'ha2', 1, 'breaking', true));
 
       var s2 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s2.bonds[0].order = 1;
-      s2.bonds[0].state = 'forming';
+      s2.bonds[0].state = 'normal';
       s2.bonds[0].piCleaved = true;
       s2.atoms.push(mkAtom('ha1', 'H', s2.c1x, 96, 'reagent'));
       s2.atoms.push(mkAtom('ha2', 'H', s2.c2x, 96, 'reagent'));
@@ -2227,7 +2228,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Cleavage of C=C Pi Bond & H–H', bm: 'Pemutusan Ikatan Pi C=C & H–H' },
+            title: { en: 'Breaking of C=C Pi Bond & H–H', bm: 'Pemutusan Ikatan Pi C=C & H–H' },
             explanation: {
               en: 'Under Ni catalyst at 180 °C, the C=C pi bond and the H–H covalent bond cleave.',
               bm: 'Di bawah mangkin Ni pada 180 °C, ikatan pi C=C dan ikatan kovalen H–H terputus.'
@@ -2457,7 +2458,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'UV Ray Initiates Bond Cleavage', bm: 'Sinar UV Memulakan Pemutusan Ikatan' },
+            title: { en: 'UV Ray Initiates Bond Breaking', bm: 'Sinar UV Memulakan Pemutusan Ikatan' },
             explanation: {
               en: 'UV light energy cleaves the Cl–Cl bond and one C–H bond in ' + st.rf + '.',
               bm: 'Tenaga sinar UV memutuskan ikatan Cl–Cl dan satu ikatan C–H dalam ' + st.rf + '.'
@@ -2579,13 +2580,14 @@ html[data-theme="dark"] .modal-dialog {
       s0.bonds.push(mkBond('b_xx', 'x1', 'x2', 1, 'normal'));
 
       var s1 = buildAlkeneBase(n, stepX, 360, cy, 'breaking', true);
+      s1.bonds[0].piOnlyBreaking = true;
       s1.atoms.push(mkAtom('x1', el, s1.c1x, 78, 'reagent'));
       s1.atoms.push(mkAtom('x2', el, s1.c2x, 78, 'reagent'));
       s1.bonds.push(mkBond('b_xx', 'x1', 'x2', 1, 'breaking', true));
 
       var s2 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s2.bonds[0].order = 1;
-      s2.bonds[0].state = 'forming';
+      s2.bonds[0].state = 'normal';
       s2.bonds[0].piCleaved = true;
       s2.atoms.push(mkAtom('x1', el, s2.c1x, 96, 'reagent'));
       s2.atoms.push(mkAtom('x2', el, s2.c2x, 96, 'reagent'));
@@ -2636,7 +2638,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Pi Bond & ' + el + '–' + el + ' Bond Cleavage', bm: 'Pemutusan Ikatan Pi & ' + el + '–' + el },
+            title: { en: 'Pi Bond & ' + el + '–' + el + ' Bond Breaking', bm: 'Pemutusan Ikatan Pi & ' + el + '–' + el },
             explanation: {
               en: 'The C=C pi bond and the halogen ' + el + '–' + el + ' bond cleave simultaneously.',
               bm: 'Ikatan pi C=C dan ikatan halogen ' + el + '–' + el + ' terputus secara serentak.'
@@ -2754,13 +2756,14 @@ html[data-theme="dark"] .modal-dialog {
       s0.bonds.push(mkBond('b_hx', 'hx_h', 'hx_x', 1, 'normal'));
 
       var s1 = buildAlkeneBase(n, stepX, 360, cy, 'breaking', true);
+      s1.bonds[0].piOnlyBreaking = true;
       s1.atoms.push(mkAtom('hx_h', 'H', s1.c1x, 78, 'reagent'));
       s1.atoms.push(mkAtom('hx_x', el, s1.c2x, 78, 'reagent'));
       s1.bonds.push(mkBond('b_hx', 'hx_h', 'hx_x', 1, 'breaking', true));
 
       var s2 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s2.bonds[0].order = 1;
-      s2.bonds[0].state = 'forming';
+      s2.bonds[0].state = 'normal';
       s2.bonds[0].piCleaved = true;
       s2.atoms.push(mkAtom('hx_h', 'H', s2.c1x, 96, 'reagent'));
       s2.atoms.push(mkAtom('hx_x', el, s2.c2x, 96, 'reagent'));
@@ -2811,7 +2814,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Cleavage of C=C & H–' + el, bm: 'Pemutusan Ikatan C=C & H–' + el },
+            title: { en: 'Breaking of C=C & H–' + el, bm: 'Pemutusan Ikatan C=C & H–' + el },
             explanation: {
               en: 'The C=C pi bond and the H–' + el + ' covalent bond cleave.',
               bm: 'Ikatan pi C=C dan ikatan kovalen H–' + el + ' terputus.'
@@ -2923,6 +2926,7 @@ html[data-theme="dark"] .modal-dialog {
       s0.bonds.push(mkBond('b_oh2', 'o2', 'ho2', 1, 'normal'));
 
       var s1 = buildAlkeneBase(n, stepX, 360, cy, 'breaking', true);
+      s1.bonds[0].piOnlyBreaking = true;
       s1.atoms.push(mkAtom('o1', 'O', s1.c1x, 86, 'reagent'));
       s1.atoms.push(mkAtom('o2', 'O', s1.c2x, 86, 'reagent'));
       s1.atoms.push(mkAtom('ho1', 'H', s1.c1x - 40, 86, 'reagent'));
@@ -2933,7 +2937,7 @@ html[data-theme="dark"] .modal-dialog {
 
       var s2 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s2.bonds[0].order = 1;
-      s2.bonds[0].state = 'forming';
+      s2.bonds[0].state = 'normal';
       s2.bonds[0].piCleaved = true;
       s2.atoms.push(mkAtom('o1', 'O', s2.c1x, 108, 'reagent'));
       s2.atoms.push(mkAtom('o2', 'O', s2.c2x, 108, 'reagent'));
@@ -2988,7 +2992,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Pi Bond Cleavage & Hydroxyl Generation', bm: 'Pemutusan Ikatan Pi & Penjanaan Hidroksil' },
+            title: { en: 'Pi Bond Breaking & Hydroxyl Generation', bm: 'Pemutusan Ikatan Pi & Penjanaan Hidroksil' },
             explanation: {
               en: 'The C=C pi bond breaks while H2O + [O] provides two –OH hydroxyl groups.',
               bm: 'Ikatan pi C=C terputus manakala H2O + [O] membekalkan dua kumpulan hidroksil –OH.'
@@ -3117,7 +3121,10 @@ html[data-theme="dark"] .modal-dialog {
 
           atoms.push(mkAtom(cA, 'C', x1, cy, 'main', cAExtra));
           atoms.push(mkAtom(cB, 'C', x2, cy, 'main', cBExtra));
-          bonds.push(mkBond('b_cc_' + m, cA, cB, ccOrder, ccState, ccInteractive));
+          var ccBond = mkBond('b_cc_' + m, cA, cB, ccOrder, ccState, ccInteractive);
+          if (ccOrder === 2 && ccState === 'breaking') ccBond.piOnlyBreaking = true;
+          if (linked && !isProduct && ccOrder === 1) ccBond.piCleaved = true;
+          bonds.push(ccBond);
 
           // H's on C1 (CH2): top and bottom
           var ha = 'h_' + (++hIdx);
@@ -3172,7 +3179,7 @@ html[data-theme="dark"] .modal-dialog {
 
       var s0 = buildMonomers(xPairs, 2, 'normal', false, false, false);
       var s1 = buildMonomers(xPairs, 2, 'breaking', true, false, false);
-      var s2 = buildMonomers(prodXPairs, 1, 'forming', false, true, false);
+      var s2 = buildMonomers(prodXPairs, 1, 'normal', false, true, false);
       var s3 = buildMonomers(prodXPairs, 1, 'normal', false, true, true);
 
       var eq = this.getEquation(n);
@@ -3314,6 +3321,7 @@ html[data-theme="dark"] .modal-dialog {
       s0.bonds.push(mkBond('b_h_oh', 'oh_o', 'h_add', 1, 'normal'));
 
       var s1 = buildAlkeneBase(n, stepX, 360, cy, 'breaking', true);
+      s1.bonds[0].piOnlyBreaking = true;
       s1.atoms.push(mkAtom('oh_o', 'O', s1.c1x, 78, 'reagent'));
       s1.atoms.push(mkAtom('oh_h', 'H', s1.c1x - 40, 78, 'reagent'));
       s1.atoms.push(mkAtom('h_add', 'H', s1.c2x, 78, 'reagent'));
@@ -3322,7 +3330,7 @@ html[data-theme="dark"] .modal-dialog {
 
       var s2 = buildAlkeneBase(n, stepX, 360, cy, 'normal', false);
       s2.bonds[0].order = 1;
-      s2.bonds[0].state = 'forming';
+      s2.bonds[0].state = 'normal';
       s2.bonds[0].piCleaved = true;
       s2.atoms.push(mkAtom('oh_o', 'O', s2.c1x, 102, 'reagent'));
       s2.atoms.push(mkAtom('oh_h', 'H', s2.c1x - 40, 102, 'reagent'));
@@ -3371,7 +3379,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'Cleavage of C=C Pi Bond & H–OH', bm: 'Pemutusan Ikatan Pi C=C & H–OH' },
+            title: { en: 'Breaking of C=C Pi Bond & H–OH', bm: 'Pemutusan Ikatan Pi C=C & H–OH' },
             explanation: {
               en: 'The C=C pi bond and one O–H bond of H2O cleave to produce –OH and –H.',
               bm: 'Ikatan pi C=C dan satu ikatan O–H dalam H2O terputus menghasilkan –OH dan –H.'
@@ -3590,7 +3598,7 @@ html[data-theme="dark"] .modal-dialog {
             phase: 'cleave',
             title: { en: 'Zymase Cleaves C–C Backbone', bm: 'Zimase Memutuskan Tulang Belakang C–C' },
             explanation: {
-              en: 'Under anaerobic conditions, zymase enzyme catalyses cleavage of the 6-carbon glucose chain.',
+              en: 'Under anaerobic conditions, zymase enzyme catalyses breaking of the 6-carbon glucose chain.',
               bm: 'Dalam keadaan anaerobik, enzim zimase memangkinkan pemutusan rantai 6-karbon glukosa.'
             },
             atoms: s1.atoms,
@@ -4669,7 +4677,7 @@ html[data-theme="dark"] .modal-dialog {
           {
             index: 1,
             phase: 'cleave',
-            title: { en: 'O–H & Carbonate Bond Cleavage', bm: 'Pemutusan Ikatan O–H & Karbonat' },
+            title: { en: 'O–H & Carbonate Bond Breaking', bm: 'Pemutusan Ikatan O–H & Karbonat' },
             explanation: {
               en: 'Two acidic O–H bonds cleave and MgCO3 dissociates to release Mg^2+ and CO3^2-.',
               bm: 'Dua ikatan O–H asid terputus dan MgCO3 terurai membebaskan Mg^2+ dan CO3^2-.'
@@ -14721,7 +14729,7 @@ html[data-theme="dark"] .modal-dialog {
 
   const PHASE_LABELS = {
     reactants: { en: 'Reactants', bm: 'Bahan Tindak Balas' },
-    cleave: { en: 'Bond Cleavage', bm: 'Pemutusan Ikatan' },
+    cleave: { en: 'Bond Breaking', bm: 'Pemutusan Ikatan' },
     transition: { en: 'Bond Formation', bm: 'Pembentukan Ikatan' },
     products: { en: 'Products', bm: 'Hasil Tindak Balas' }
   };
@@ -15159,7 +15167,7 @@ html[data-theme="dark"] .modal-dialog {
 
   const PHASE_BADGE = {
     reactants: { en: 'Stage 1 · Reactants', bm: 'Peringkat 1 · Bahan Tindak Balas' },
-    cleave: { en: 'Stage 2 · Bond Cleavage', bm: 'Peringkat 2 · Pemutusan Ikatan' },
+    cleave: { en: 'Stage 2 · Bond Breaking', bm: 'Peringkat 2 · Pemutusan Ikatan' },
     transition: { en: 'Stage 3 · Bond Formation', bm: 'Peringkat 3 · Pembentukan Ikatan' },
     products: { en: 'Stage 4 · Final Products', bm: 'Peringkat 4 · Hasil Akhir' }
   };
@@ -17944,7 +17952,7 @@ html[data-theme="dark"] .modal-dialog {
             bm: 'Cabaran Mekanisme: ' + t(ctx.reaction.name, 'bm')
           },
           observation: ctx.reaction.observation || {
-            en: 'Completed bond cleavage and bond formation (' + eqPlain + ').',
+            en: 'Completed bond breaking and bond formation (' + eqPlain + ').',
             bm: 'Menyempurnakan pemutusan ikatan dan pembentukan ikatan (' + eqPlain + ').'
           },
           inference: ctx.reaction.inference || {
@@ -18132,11 +18140,15 @@ html[data-theme="dark"] .modal-dialog {
           let filterAttr = '';
           let animCls = isShaking ? 'kssm-shake-anim' : '';
 
+          const isPiOnlyBreak = Boolean(b.piOnlyBreaking && bState === 'breaking' && order === 2);
+
           if (bState === 'breaking') {
             stroke = '#EF4444';
             dash = 'stroke-dasharray="3.5 4.5"';
-            filterAttr = 'filter="url(#kssm-glow-breaking)"';
-            animCls += ' kssm-bond-breaking';
+            if (!isPiOnlyBreak) {
+              filterAttr = 'filter="url(#kssm-glow-breaking)"';
+              animCls += ' kssm-bond-breaking';
+            }
           } else if (bState === 'forming') {
             stroke = '#10B981';
             dash = 'stroke-dasharray="4 4"';
@@ -18154,6 +18166,17 @@ html[data-theme="dark"] .modal-dialog {
               let lineStroke = stroke;
               let lineDash = dash;
               let lineWidth = strokeWidth;
+              let lineFilter = '';
+              let lineCls = 'kssm-bond-stroke';
+              // For piOnlyBreaking (alkene C=C -> break only pi bond, keep sigma solid grey)
+              if (isPiOnlyBreak && cIdx === 0) {
+                lineStroke = bondNormalColor;
+                lineDash = '';
+                lineWidth = 3.2;
+              } else if (isPiOnlyBreak && cIdx === 1) {
+                lineFilter = ' filter="url(#kssm-glow-breaking)"';
+                lineCls += ' kssm-bond-breaking';
+              }
               // For piForming (e.g. C-C -> C=C in dehydration), keep sigma solid and new pi bond green dotted
               if (b.piForming && order === 2 && cIdx === 0) {
                 lineStroke = bondNormalColor;
@@ -18161,7 +18184,9 @@ html[data-theme="dark"] .modal-dialog {
                 lineWidth = 3.2;
               }
               return (
-                '<line class="kssm-bond-stroke" x1="' +
+                '<line class="' +
+                lineCls +
+                '" x1="' +
                 c.x1.toFixed(1) +
                 '" y1="' +
                 c.y1.toFixed(1) +
@@ -18175,6 +18200,7 @@ html[data-theme="dark"] .modal-dialog {
                 lineWidth +
                 '" stroke-linecap="round" ' +
                 lineDash +
+                lineFilter +
                 '/>'
               );
             })
