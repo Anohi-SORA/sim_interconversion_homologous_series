@@ -1930,7 +1930,7 @@ html[data-theme="dark"] .modal-dialog {
       bonds.push(mkBond('b_ch_' + (++bCount.v), 'c2', h3, 1));
       bonds.push(mkBond('b_ch_' + (++bCount.v), 'c2', h4, 1));
     } else {
-      atoms.push(mkAtom(h3, 'H', c2x, cy - 46, 'main'));
+      atoms.push(mkAtom(h3, 'H', c2x, cy + 46, 'main'));
       bonds.push(mkBond('b_ch_' + (++bCount.v), 'c2', h3, 1));
       buildTailCarbons(2, n, startX, stepX, cy, atoms, bonds, hCount, bCount, true);
     }
@@ -2201,7 +2201,7 @@ html[data-theme="dark"] .modal-dialog {
         s3.atoms[5].x = s3.c2x;      s3.atoms[5].y = cy + 46;
         s3.atoms.push(mkAtom('ha2', 'H', s3.c2x, cy - 46, 'main'));
       } else {
-        s3.atoms.push(mkAtom('ha2', 'H', s3.c2x, cy + 46, 'main'));
+        s3.atoms.push(mkAtom('ha2', 'H', s3.c2x, cy - 46, 'main'));
       }
       s3.bonds.push(mkBond('b_add1', 'c1', 'ha1', 1, 'normal'));
       s3.bonds.push(mkBond('b_add2', 'c2', 'ha2', 1, 'normal'));
@@ -2250,7 +2250,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds: s2.bonds,
             dockTargets: [
               { id: 'dt1', atomId: 'ha1', targetAtomId: 'c1', x: s2.c1x, y: cy - 46, label: 'H' },
-              { id: 'dt2', atomId: 'ha2', targetAtomId: 'c2', x: s2.c2x, y: n === 2 ? cy - 46 : cy + 46, label: 'H' }
+              { id: 'dt2', atomId: 'ha2', targetAtomId: 'c2', x: s2.c2x, y: cy - 46, label: 'H' }
             ],
             formulaReadout: eq.plain
           },
@@ -2605,7 +2605,7 @@ html[data-theme="dark"] .modal-dialog {
         s3.atoms[5].x = s3.c2x;      s3.atoms[5].y = cy + 46;
         s3.atoms.push(mkAtom('x2', el, s3.c2x, cy - 48, 'main'));
       } else {
-        s3.atoms.push(mkAtom('x2', el, s3.c2x, cy + 48, 'main'));
+        s3.atoms.push(mkAtom('x2', el, s3.c2x, cy - 48, 'main'));
       }
       s3.bonds.push(mkBond('b_cx1', 'c1', 'x1', 1, 'normal'));
       s3.bonds.push(mkBond('b_cx2', 'c2', 'x2', 1, 'normal'));
@@ -2660,7 +2660,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds: s2.bonds,
             dockTargets: [
               { id: 'dt1', atomId: 'x1', targetAtomId: 'c1', x: s2.c1x, y: cy - 48, label: el },
-              { id: 'dt2', atomId: 'x2', targetAtomId: 'c2', x: s2.c2x, y: n === 2 ? cy - 48 : cy + 48, label: el }
+              { id: 'dt2', atomId: 'x2', targetAtomId: 'c2', x: s2.c2x, y: cy - 48, label: el }
             ],
             formulaReadout: eq.plain
           },
@@ -2781,7 +2781,7 @@ html[data-theme="dark"] .modal-dialog {
         s3.atoms[5].x = s3.c2x;      s3.atoms[5].y = cy + 46;
         s3.atoms.push(mkAtom('hx_x', el, s3.c2x, cy - 48, 'main'));
       } else {
-        s3.atoms.push(mkAtom('hx_x', el, s3.c2x, cy + 48, 'main'));
+        s3.atoms.push(mkAtom('hx_x', el, s3.c2x, cy - 48, 'main'));
       }
       s3.bonds.push(mkBond('b_ch_add', 'c1', 'hx_h', 1, 'normal'));
       s3.bonds.push(mkBond('b_cx_add', 'c2', 'hx_x', 1, 'normal'));
@@ -2836,7 +2836,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds: s2.bonds,
             dockTargets: [
               { id: 'dt1', atomId: 'hx_h', targetAtomId: 'c1', x: s2.c1x, y: cy - 46, label: 'H' },
-              { id: 'dt2', atomId: 'hx_x', targetAtomId: 'c2', x: s2.c2x, y: n === 2 ? cy - 48 : cy + 48, label: el }
+              { id: 'dt2', atomId: 'hx_x', targetAtomId: 'c2', x: s2.c2x, y: cy - 48, label: el }
             ],
             formulaReadout: eq.plain
           },
@@ -2961,8 +2961,8 @@ html[data-theme="dark"] .modal-dialog {
         s3.atoms.push(mkAtom('o2', 'O', s3.c2x, cy - 52, 'main'));
         s3.atoms.push(mkAtom('ho2', 'H', s3.c2x + 38, cy - 52, 'main'));
       } else {
-        s3.atoms.push(mkAtom('o2', 'O', s3.c2x, cy + 52, 'main'));
-        s3.atoms.push(mkAtom('ho2', 'H', s3.c2x, cy + 92, 'main'));
+        s3.atoms.push(mkAtom('o2', 'O', s3.c2x, cy - 52, 'main'));
+        s3.atoms.push(mkAtom('ho2', 'H', s3.c2x, cy - 92, 'main'));
       }
       s3.bonds.push(mkBond('b_oh1', 'o1', 'ho1', 1, 'normal'));
       s3.bonds.push(mkBond('b_oh2', 'o2', 'ho2', 1, 'normal'));
@@ -3014,7 +3014,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds: s2.bonds,
             dockTargets: [
               { id: 'dt1', atomId: 'o1', targetAtomId: 'c1', x: s2.c1x, y: cy - 52, label: 'OH' },
-              { id: 'dt2', atomId: 'o2', targetAtomId: 'c2', x: s2.c2x, y: n === 2 ? cy - 52 : cy + 52, label: 'OH' }
+              { id: 'dt2', atomId: 'o2', targetAtomId: 'c2', x: s2.c2x, y: cy - 52, label: 'OH' }
             ],
             formulaReadout: eq.plain
           },
@@ -3351,7 +3351,7 @@ html[data-theme="dark"] .modal-dialog {
         s3.atoms[5].x = s3.c2x;      s3.atoms[5].y = cy + 46;
         s3.atoms.push(mkAtom('h_add', 'H', s3.c2x, cy - 46, 'main'));
       } else {
-        s3.atoms.push(mkAtom('h_add', 'H', s3.c2x, cy + 46, 'main'));
+        s3.atoms.push(mkAtom('h_add', 'H', s3.c2x, cy - 46, 'main'));
       }
       s3.bonds.push(mkBond('b_oh_intact', 'oh_o', 'oh_h', 1, 'normal'));
       s3.bonds.push(mkBond('b_co_add', 'c1', 'oh_o', 1, 'normal'));
@@ -3401,7 +3401,7 @@ html[data-theme="dark"] .modal-dialog {
             bonds: s2.bonds,
             dockTargets: [
               { id: 'dt1', atomId: 'oh_o', targetAtomId: 'c1', x: s2.c1x - 56, y: cy, label: 'OH' },
-              { id: 'dt2', atomId: 'h_add', targetAtomId: 'c2', x: s2.c2x, y: n === 2 ? cy - 46 : cy + 46, label: 'H' }
+              { id: 'dt2', atomId: 'h_add', targetAtomId: 'c2', x: s2.c2x, y: cy - 46, label: 'H' }
             ],
             formulaReadout: eq.plain
           },
@@ -8855,15 +8855,8 @@ html[data-theme="dark"] .modal-dialog {
           '  <ellipse cx="144" cy="145" rx="26" ry="18" class="' + (activeAnim && activeAnim.type === 'add_ethanol' ? 'kssm-wool-soak' : '') + '" fill="' + (state.ethanolAdded ? '#BAE6FD' : '#E2E8F0') + '" fill-opacity="' + (state.ethanolAdded ? '0.68' : '0.88') + '" stroke="#94A3B8" stroke-width="1.2"/>' +
           '  <path d="M124 140c6-6 12 6 18-3s10 7 18 0M126 151c7-4 13 5 20-2s9 4 14 0" fill="none" stroke="' + (state.ethanolAdded ? '#0284C7' : '#64748B') + '" stroke-width="1.3" stroke-linecap="round"/>' +
           (state.ethanolAdded ? '<text x="144" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284C7">' + fmtSVG('2 cm³ C2H5OH') + '</text>' : '') +
-          (activeAnim && activeAnim.type === 'add_ethanol'
-            ? '<g pointer-events="none">' +
-              '  <g class="kssm-bottle-pour" style="transform-origin: 182px 84px;">' +
-              '    <rect x="168" y="66" width="26" height="40" rx="5" fill="rgba(226,232,240,0.88)" stroke="#475569" stroke-width="1.5"/>' +
-              '    <rect x="171" y="82" width="20" height="20" rx="2" fill="#38BDF8" fill-opacity="0.4"/>' +
-              '    <rect x="175" y="55" width="12" height="12" rx="2" fill="#0284C7"/>' +
-              '  </g>' +
-              '  <path class="kssm-pour-stream" d="M 162 76 Q 148 104 144 136" fill="none" stroke="#38BDF8" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>' +
-              '</g>'
+          (activeAnim && activeAnim.type === 'add_ethanol' && KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour
+            ? KSSM.components.VirtualLabHost.renderBottlePour(148, 96, 144, 142, '#38BDF8', { streamWidth: 4 })
             : '') +
           '</g>'
         : '') +
@@ -9794,15 +9787,8 @@ html[data-theme="dark"] .modal-dialog {
           '    <path class="' + flaskAnimCls + '" d="M 173 204 A 38 38 0 0 0 247 204 Z" fill="' + flaskFill + '"/>' +
           '    <ellipse class="' + flaskAnimCls + '" cx="210" cy="204" rx="37" ry="4.5" fill="' + flaskFill + '"/>' +
           '  </g>' +
-          (isAddOxAnim
-            ? '<g pointer-events="none">' +
-              '  <g class="kssm-bottle-pour" style="transform-origin: 246px 76px;">' +
-              '    <rect x="232" y="58" width="26" height="40" rx="5" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="1.5"/>' +
-              '    <rect x="235" y="74" width="20" height="20" rx="2" fill="' + oxDropCol + '" fill-opacity="0.72"/>' +
-              '    <rect x="239" y="48" width="12" height="11" rx="2" fill="' + oxDropCol + '"/>' +
-              '  </g>' +
-              '  <path class="kssm-pour-stream" d="M 226 68 Q 212 96 210 200" fill="none" stroke="' + oxDropCol + '" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>' +
-              '</g>'
+          (isAddOxAnim && KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour
+            ? KSSM.components.VirtualLabHost.renderBottlePour(214, 86, 210, 202, oxDropCol, { streamWidth: 4 })
             : '') +
           // Label pill positioned cleanly to the left of the flask/neck (zero tube overlap)
           '  <line x1="158" y1="104" x2="196" y2="124" stroke="' + glassStroke + '" stroke-width="1.2" stroke-dasharray="3 2"/>' +
@@ -10446,25 +10432,18 @@ html[data-theme="dark"] .modal-dialog {
               '<circle class="kssm-drop-fall" cx="220" cy="98" r="3.8" fill="' + addDropColor + '"/>' +
               '<circle class="kssm-drop-fall-2" cx="220" cy="98" r="3.4" fill="' + addDropColor + '"/>' +
               '<circle class="kssm-drop-fall-3" cx="220" cy="98" r="3.2" fill="' + addDropColor + '"/>'
-            : isAddAnim
-            ? '<g pointer-events="none">' +
-              '  <g class="kssm-bottle-pour" style="transform-origin: 258px 66px;">' +
-              '    <rect x="244" y="48" width="26" height="40" rx="5" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="1.5"/>' +
-              '    <rect x="247" y="64" width="20" height="20" rx="2" fill="' + addDropColor + '" fill-opacity="0.34"/>' +
-              '    <rect x="251" y="38" width="12" height="11" rx="2" fill="' + addDropColor + '"/>' +
-              '  </g>' +
-              '  <path class="kssm-pour-stream" d="M 238 58 Q 222 86 220 ' + (tubeFillY + 12) + '" fill="none" stroke="' + addDropColor + '" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
-              '</g>'
+            : isAddAnim && KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour
+            ? KSSM.components.VirtualLabHost.renderBottlePour(224, 72, 220, tubeFillY + 10, addDropColor, { streamWidth: 4 })
             : '') +
           (state.heatedGently
             ? '<g class="kssm-bubbles"><circle cx="212" cy="212" r="2.5" fill="#FFF"/><circle cx="226" cy="198" r="2.8" fill="#FFF"/></g>'
             : '') +
           '</g>') +
 
-      // Tube content status badges cleanly above boiling tube (y=40..72)
+      // Tube content status badges cleanly at top above boiling tube (clear of pouring bottle)
       '<g font-size="10.2" font-weight="700">' +
-      '  <rect x="86" y="42" width="268" height="24" rx="12" fill="' + labelBg + '" stroke="' + glassStroke + '" stroke-width="1"/>' +
-      '  <text x="220" y="58" text-anchor="middle" fill="' + ink + '">' +
+      '  <rect x="86" y="10" width="268" height="24" rx="12" fill="' + labelBg + '" stroke="' + glassStroke + '" stroke-width="1"/>' +
+      '  <text x="220" y="26" text-anchor="middle" fill="' + ink + '">' +
       fmtSVG(
         (state.ethanolAdded ? 'C2H5OH ✓  ' : 'C2H5OH ○  ') +
           (state.acidAdded ? 'CH3COOH ✓  ' : 'CH3COOH ○  ') +
@@ -10493,12 +10472,12 @@ html[data-theme="dark"] .modal-dialog {
           '  <text x="304" y="339" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + muted + '">' + (lang === 'bm' ? 'Api Perlahan' : 'Gentle Heat') + '</text>' +
           '</g>') +
 
-      // Smooth animated pouring stream from tilted tube mouth (566,154) down into cold water beaker
+      // Smooth animated pouring stream starting from exact tilted tube lower lip (556,165) AFTER tube tilts into position
       (isPourAnim
         ? '<g pointer-events="none">' +
-          '  <path class="kssm-pour-stream" d="M 564 152 Q 584 182 590 238" fill="none" stroke="rgba(250,204,21,0.82)" stroke-width="6" stroke-linecap="round"/>' +
-          '  <circle class="kssm-drop-fall" cx="584" cy="164" r="3.8" fill="#FACC15"/>' +
-          '  <circle class="kssm-drop-fall-2" cx="589" cy="168" r="3.4" fill="#FDE047"/>' +
+          '  <path class="kssm-pour-stream" style="animation-delay: 0.78s;" d="M 556 165 Q 576 196 588 238" fill="none" stroke="rgba(250,204,21,0.84)" stroke-width="5.5" stroke-linecap="round"/>' +
+          '  <circle class="kssm-drop-fall" style="animation-delay: 0.82s;" cx="584" cy="176" r="3.6" fill="#FACC15"/>' +
+          '  <circle class="kssm-drop-fall-2" style="animation-delay: 1.08s;" cx="589" cy="178" r="3.2" fill="#FDE047"/>' +
           '</g>'
         : '') +
 
@@ -11232,16 +11211,8 @@ html[data-theme="dark"] .modal-dialog {
       const isSootAnim = Boolean(activeAnim && activeAnim.type === 'soot_test' && activeAnim.target === id);
       const isPourAnim = Boolean(activeAnim && activeAnim.type === 'pour_fuel' && activeAnim.target === id);
       const streamColor = isHeavy ? '#F59E0B' : '#38BDF8';
-      const bottleCap = isHeavy ? '#D97706' : '#475569';
-      const pourSvg = isPourAnim
-        ? '<g pointer-events="none">' +
-          '  <g class="kssm-bottle-pour" style="transform-origin: ' + (cx + 42) + 'px 236px;">' +
-          '    <rect x="' + (cx + 28) + '" y="218" width="28" height="44" rx="5" fill="rgba(226,232,240,0.88)" stroke="#475569" stroke-width="1.6"/>' +
-          '    <rect x="' + (cx + 31) + '" y="236" width="22" height="22" rx="2" fill="' + streamColor + '" fill-opacity="0.35"/>' +
-          '    <rect x="' + (cx + 35) + '" y="206" width="14" height="13" rx="2" fill="' + bottleCap + '"/>' +
-          '  </g>' +
-          '  <path class="kssm-pour-stream" d="M ' + (cx + 18) + ' 228 Q ' + (cx + 4) + ' 268 ' + cx + ' 322" fill="none" stroke="' + streamColor + '" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round"/>' +
-          '</g>'
+      const pourSvg = isPourAnim && KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour
+        ? KSSM.components.VirtualLabHost.renderBottlePour(cx + 8, 264, cx, 326, streamColor, { streamWidth: 4.4 })
         : '';
 
       const smokeSvg = lit
@@ -11264,6 +11235,23 @@ html[data-theme="dark"] .modal-dialog {
           '</g>'
         : '';
 
+      const filterActive = state.activeToolId === 'filter_paper';
+      const filterDropZoneSvg = lit && !filterDone
+        ? '<g>' +
+          '  <rect x="' + (cx - 96) + '" y="124" width="192" height="76" rx="14" fill="' +
+          (filterActive
+            ? (isDark ? 'rgba(14,165,233,0.18)' : 'rgba(14,165,233,0.11)')
+            : (isDark ? 'rgba(148,163,184,0.10)' : 'rgba(148,163,184,0.11)')) +
+          '" stroke="' + (filterActive ? '#0EA5E9' : (isDark ? '#64748B' : '#94A3B8')) + '" stroke-width="' + (filterActive ? '2.2' : '1.6') + '" stroke-dasharray="6 4"/>' +
+          '  <ellipse cx="' + cx + '" cy="170" rx="64" ry="13" fill="' + (filterActive ? 'rgba(248,250,252,0.22)' : 'none') + '" stroke="' + (filterActive ? '#38BDF8' : muted) + '" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="4 4"/>' +
+          '  <text x="' + cx + '" y="144" text-anchor="middle" font-size="10.4" font-weight="700" fill="' + (filterActive ? (isDark ? '#38BDF8' : '#0284C7') : muted) + '">' +
+          (filterActive
+            ? (lang === 'bm' ? '⬇ Klik / lepas Kertas Turas di sini' : '⬇ Click or drop Filter Paper here')
+            : (lang === 'bm' ? 'Zon Kertas Turas (di atas nyalaan)' : 'Filter Paper Zone (above flame)')) +
+          '</text>' +
+          '</g>'
+        : '';
+
       const filterSvg = filterDone
         ? '<g class="' + (isSootAnim ? 'kssm-soot-deposit' : '') + '">' +
           '  <ellipse cx="' + cx + '" cy="164" rx="82" ry="20" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>' +
@@ -11283,6 +11271,7 @@ html[data-theme="dark"] .modal-dialog {
 
       return (
         '<g class="kssm-hit" data-action="dish" data-target="' + id + '">' +
+        filterDropZoneSvg +
         filterSvg +
         pourSvg +
         smokeSvg +
@@ -12311,11 +12300,10 @@ html[data-theme="dark"] .modal-dialog {
         ? '<g pointer-events="none">' +
           '  <polygon points="184,96 236,96 215,126 215,148 205,148 205,126" fill="rgba(226,232,240,0.82)" stroke="#64748B" stroke-width="1.6"/>' +
           '  <polygon points="190,100 230,100 212,122 208,122" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>' +
-          '  <g class="kssm-bottle-pour" style="transform-origin: 254px 72px;">' +
-          '    <path d="M 244 54 L 266 54 L 270 90 L 240 90 Z" fill="rgba(253,230,138,0.72)" stroke="#475569" stroke-width="1.6"/>' +
-          '  </g>' +
-          '  <path class="kssm-pour-stream" d="M 238 68 Q 218 82 210 106" fill="none" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
-          '  <path class="kssm-pour-stream" d="M 210 146 L 210 208" fill="none" stroke="#FDE047" stroke-opacity="0.82" stroke-width="3.4" stroke-linecap="round"/>' +
+          (KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour
+            ? KSSM.components.VirtualLabHost.renderBottlePour(216, 80, 210, 114, '#F59E0B', { vessel: 'beaker', streamWidth: 4 })
+            : '') +
+          '  <path class="kssm-pour-stream-delayed" d="M 210 146 L 210 208" fill="none" stroke="#FDE047" stroke-opacity="0.86" stroke-width="3.4" stroke-linecap="round"/>' +
           '</g>'
         : '') +
       '</g>' +
@@ -12375,109 +12363,11 @@ html[data-theme="dark"] .modal-dialog {
     containerEl.querySelectorAll('.kssm-hit').forEach(function (el) {
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        if (isInteractiveStir && el.getAttribute('data-action') === 'ferm_flask') return;
         if (containerEl._onBenchAction) {
           containerEl._onBenchAction(el.getAttribute('data-action'), el.getAttribute('data-target') || '');
         }
       });
     });
-
-    // Interactive glass rod stirring controller (drag back-and-forth or tap 3x to mix to 100%)
-    const stirZone = containerEl.querySelector('[data-stir-zone]');
-    if (isInteractiveStir && stirZone) {
-      const rodEl = containerEl.querySelector('[data-stir-rod]');
-      const barEl = containerEl.querySelector('[data-stir-bar]');
-      const lblEl = containerEl.querySelector('[data-stir-label]');
-      const ripples = containerEl.querySelectorAll('[data-stir-ripple]');
-      const powders = containerEl.querySelectorAll('[data-stir-powder]');
-      const svgEl = containerEl.querySelector('svg');
-      let stirProgress = 0;
-      let draggingRod = false;
-      let lastX = 0;
-      let movedDist = 0;
-      let lastSfxMark = 0;
-      let completed = false;
-
-      function updateStirUI(offsetX) {
-        const pct = Math.min(100, Math.round(stirProgress));
-        const clamped = Math.max(-20, Math.min(20, offsetX || 0));
-        const tilt = clamped * 0.45;
-        if (rodEl) {
-          rodEl.setAttribute('transform', 'translate(' + clamped.toFixed(1) + ', 0) rotate(' + tilt.toFixed(1) + ' 215 160)');
-        }
-        if (barEl) barEl.setAttribute('width', String(Math.max(4, Math.round((pct / 100) * 146))));
-        if (lblEl) {
-          lblEl.textContent = (lang === 'bm' ? '↔ Mengacau campuran (' : '↔ Stirring mixture (') + pct + '%)';
-        }
-        const rem = Math.max(0.05, 1 - pct / 100);
-        powders.forEach(function (p) {
-          p.setAttribute('fill-opacity', String((0.8 * rem).toFixed(2)));
-        });
-        ripples.forEach(function (r) {
-          r.setAttribute('opacity', draggingRod ? '0.85' : '0.35');
-          if (draggingRod) r.classList.add('kssm-stir-ripple');
-          else r.classList.remove('kssm-stir-ripple');
-        });
-        if (pct >= lastSfxMark + 28 && containerEl._playSFX) {
-          lastSfxMark = pct;
-          containerEl._playSFX('stir');
-        }
-        if (pct >= 100 && !completed) {
-          completed = true;
-          draggingRod = false;
-          if (containerEl._onBenchAction) {
-            containerEl._onBenchAction('complete_stir', '');
-          }
-        }
-      }
-
-      stirZone.addEventListener('pointerdown', function (ev) {
-        if (completed) return;
-        ev.stopPropagation();
-        ev.preventDefault();
-        draggingRod = true;
-        lastX = ev.clientX;
-        movedDist = 0;
-        if (stirZone.setPointerCapture) {
-          try { stirZone.setPointerCapture(ev.pointerId); } catch (_) {}
-        }
-        updateStirUI(0);
-
-        function onMove(moveEv) {
-          if (!draggingRod || completed) return;
-          const dx = moveEv.clientX - lastX;
-          lastX = moveEv.clientX;
-          movedDist += Math.abs(dx);
-          stirProgress = Math.min(100, stirProgress + Math.abs(dx) * 0.34);
-          let relOffset = 0;
-          if (svgEl) {
-            const rect = svgEl.getBoundingClientRect();
-            const svgX = ((moveEv.clientX - rect.left) / (rect.width || 1)) * 860;
-            relOffset = svgX - 215;
-          }
-          updateStirUI(relOffset);
-        }
-
-        function onUp() {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          window.removeEventListener('pointercancel', onUp);
-          draggingRod = false;
-          // Tap / quick click fallback advances stirring smoothly by 34% per swirl
-          if (!completed && movedDist < 10) {
-            stirProgress = Math.min(100, stirProgress + 34);
-            if (containerEl._playSFX) containerEl._playSFX('stir');
-            updateStirUI(stirProgress % 68 === 0 ? -12 : 12);
-          } else if (!completed) {
-            updateStirUI(0);
-          }
-        }
-
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
-        window.addEventListener('pointercancel', onUp);
-      });
-    }
   }
 
   function renderBenchSVG(containerEl, state, lang, theme, activeAnim) {
@@ -13139,16 +13029,10 @@ html[data-theme="dark"] .modal-dialog {
   }
 
   function renderBottlePourOverlay(cx, mouthY, fillTopY, colorHex) {
-    return (
-      '<g pointer-events="none">' +
-      '  <g class="kssm-bottle-pour" style="transform-origin: ' + (cx + 38) + 'px ' + (mouthY - 26) + 'px;">' +
-      '    <rect x="' + (cx + 24) + '" y="' + (mouthY - 44) + '" width="26" height="40" rx="5" fill="rgba(226,232,240,0.92)" stroke="#475569" stroke-width="1.5"/>' +
-      '    <rect x="' + (cx + 27) + '" y="' + (mouthY - 28) + '" width="20" height="20" rx="2" fill="' + colorHex + '" fill-opacity="0.34"/>' +
-      '    <rect x="' + (cx + 31) + '" y="' + (mouthY - 54) + '" width="12" height="11" rx="2" fill="' + colorHex + '"/>' +
-      '  </g>' +
-      '  <path class="kssm-pour-stream" d="M ' + (cx + 18) + ' ' + (mouthY - 34) + ' Q ' + (cx + 2) + ' ' + (mouthY - 4) + ' ' + cx + ' ' + (fillTopY + 12) + '" fill="none" stroke="' + colorHex + '" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>' +
-      '</g>'
-    );
+    if (KSSM.components.VirtualLabHost && KSSM.components.VirtualLabHost.renderBottlePour) {
+      return KSSM.components.VirtualLabHost.renderBottlePour(cx + 4, mouthY - 22, cx, fillTopY + 10, colorHex, { streamWidth: 4 });
+    }
+    return '';
   }
 
   function renderBenchSVG(containerEl, state, lang, theme, activeAnim) {
@@ -13233,7 +13117,7 @@ html[data-theme="dark"] .modal-dialog {
             '    <path d="M -26 -90 L -26 52 A 26 26 0 0 0 26 52 L 26 -90 Z" fill="rgba(226,232,240,0.22)" stroke="' + glassStroke + '" stroke-width="2.4"/>' +
             '    <path class="kssm-tube-drain" d="M -24 -86 L 24 -86 L 24 6 L -24 6 Z" fill="' + (isCuo ? 'rgba(2,132,199,0.58)' : 'rgba(186,230,253,0.52)') + '"/>' +
             '  </g>' +
-            '  <path class="kssm-pour-stream" d="M 594 148 Q 594 196 590 246" fill="none" stroke="' + (isCuo ? '#0284C7' : '#38BDF8') + '" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>' +
+            '  <path class="kssm-pour-stream" d="M 600 189 Q 595 216 590 246" fill="none" stroke="' + (isCuo ? '#0284C7' : '#38BDF8') + '" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>' +
             '  <text x="220" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + muted + '">' + fmtSVG(lang === 'bm' ? 'Menuang ke piring penyejat...' : 'Pouring into evaporating dish...') + '</text>' +
             '</g>'
           : '<g class="kssm-hit" data-action="acid_tube"' + (canDragBaseTube ? ' data-drag-tube="true" style="cursor: grab; touch-action: none;"' : '') + '>' +
@@ -13889,8 +13773,12 @@ html[data-theme="dark"] .modal-dialog {
       '.kssm-drip-gap-2 { animation: kssmDripGap 1.05s ease-in 0.52s infinite; }',
       '@keyframes kssmVapourFlow { 0% { stroke-dashoffset: 28; opacity: 0.25; } 50% { opacity: 0.8; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }',
       '.kssm-vapour-flow { animation: kssmVapourFlow 1.4s linear infinite; }',
-      '@keyframes kssmPourStream { 0% { stroke-dashoffset: 120; opacity: 0; } 15% { opacity: 0.92; } 78% { opacity: 0.85; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: -36; } }',
-      '.kssm-pour-stream { stroke-dasharray: 90 120; animation: kssmPourStream 1.6s ease-in-out forwards; }',
+      '@keyframes kssmPourStream { 0% { stroke-dashoffset: 180; opacity: 0; } 14% { opacity: 0.92; } 78% { opacity: 0.85; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: -120; } }',
+      '.kssm-pour-stream { stroke-dasharray: 180 220; animation: kssmPourStream 1.55s ease-in-out both; }',
+      '@keyframes kssmPourStreamBottle { 0%, 15% { stroke-dashoffset: 220; opacity: 0; } 22% { opacity: 0.9; } 76% { opacity: 0.86; stroke-dashoffset: 0; } 86%, 100% { opacity: 0; stroke-dashoffset: -160; } }',
+      '.kssm-pour-stream-bottle { stroke-dasharray: 220 260; animation: kssmPourStreamBottle 1.55s ease-in-out both; }',
+      '@keyframes kssmPourStreamDelayed { 0%, 28% { stroke-dashoffset: 140; opacity: 0; } 36% { opacity: 0.88; } 80% { opacity: 0.82; stroke-dashoffset: 0; } 92%, 100% { opacity: 0; stroke-dashoffset: -100; } }',
+      '.kssm-pour-stream-delayed { stroke-dasharray: 140 180; animation: kssmPourStreamDelayed 1.55s ease-in-out both; }',
       '@keyframes kssmFadeBr2ToClear { 0% { fill: rgba(180,83,9,0.0); } 18% { fill: rgba(180,83,9,0.88); } 48% { fill: rgba(217,119,6,0.58); } 74% { fill: rgba(250,204,21,0.32); } 100% { fill: rgba(226,232,240,0.32); } }',
       '.kssm-fade-br2 { animation: kssmFadeBr2ToClear 2.6s ease-in-out forwards; }',
       '@keyframes kssmFadeBr2Stay { 0% { fill: rgba(226,232,240,0.22); } 25% { fill: rgba(180,83,9,0.84); } 100% { fill: rgba(180,83,9,0.82); } }',
@@ -13939,16 +13827,16 @@ html[data-theme="dark"] .modal-dialog {
       '@keyframes kssmFadeToBlue { 0% { fill: rgba(226,232,240,0.34); } 100% { fill: rgba(2,132,199,0.58); } }',
       '.kssm-fade-to-blue { animation: kssmFadeToBlue 2.0s ease-in-out forwards; }',
       /* Smooth natural pouring, rising liquid, forceps drop & zoom sandpaper rubbing */
-      '@keyframes kssmLiquidRise { 0% { transform: scaleY(0.06); opacity: 0.45; } 22% { opacity: 0.95; } 100% { transform: scaleY(1); opacity: 1; } }',
-      '.kssm-liquid-rise { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidRise 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
-      '@keyframes kssmLiquidTopUp { 0% { transform: scaleY(0.46); } 100% { transform: scaleY(1); } }',
-      '.kssm-liquid-topup { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidTopUp 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmLiquidRise { 0% { transform: scaleY(0.06); opacity: 0.35; } 22% { opacity: 0.95; } 100% { transform: scaleY(1); opacity: 1; } }',
+      '.kssm-liquid-rise { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidRise 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }',
+      '@keyframes kssmLiquidTopUp { 0% { transform: scaleY(0.48); } 100% { transform: scaleY(1); } }',
+      '.kssm-liquid-topup { transform-box: fill-box; transform-origin: bottom center; animation: kssmLiquidTopUp 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }',
       '@keyframes kssmTubeDrain { 0% { transform: scaleY(1); opacity: 0.92; } 100% { transform: scaleY(0.05); opacity: 0.12; } }',
       '.kssm-tube-drain { transform-box: fill-box; transform-origin: bottom center; animation: kssmTubeDrain 1.45s ease-in-out forwards; }',
-      '@keyframes kssmBottlePour { 0% { opacity: 0; transform: translate(16px, -14px) rotate(0deg); } 14% { opacity: 1; transform: translate(0, 0) rotate(-38deg); } 78% { opacity: 1; transform: translate(0, 0) rotate(-52deg); } 100% { opacity: 0; transform: translate(12px, -10px) rotate(-10deg); } }',
-      '.kssm-bottle-pour { transform-box: fill-box; transform-origin: center; animation: kssmBottlePour 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
-      '@keyframes kssmBottlePourRight { 0% { opacity: 0; transform: translate(-16px, -14px) rotate(0deg); } 14% { opacity: 1; transform: translate(0, 0) rotate(38deg); } 78% { opacity: 1; transform: translate(0, 0) rotate(52deg); } 100% { opacity: 0; transform: translate(-12px, -10px) rotate(10deg); } }',
-      '.kssm-bottle-pour-right { transform-box: fill-box; transform-origin: center; animation: kssmBottlePourRight 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }',
+      '@keyframes kssmBottlePour { 0% { opacity: 0; transform: translate(14px, -22px) rotate(-82deg); } 16% { opacity: 1; transform: translate(0px, 0px) rotate(-112deg); } 78% { opacity: 1; transform: translate(0px, 0px) rotate(-122deg); } 100% { opacity: 0; transform: translate(14px, -18px) rotate(-82deg); } }',
+      '.kssm-bottle-pour { transform-box: fill-box; transform-origin: 7px 0px; animation: kssmBottlePour 1.55s cubic-bezier(0.22, 1, 0.36, 1) both; }',
+      '@keyframes kssmBeakerPour { 0% { opacity: 0; transform: translate(14px, -20px) rotate(-72deg); } 16% { opacity: 1; transform: translate(0px, 0px) rotate(-108deg); } 78% { opacity: 1; transform: translate(0px, 0px) rotate(-118deg); } 100% { opacity: 0; transform: translate(14px, -18px) rotate(-75deg); } }',
+      '.kssm-beaker-pour { transform-box: fill-box; transform-origin: 2px 0px; animation: kssmBeakerPour 1.55s cubic-bezier(0.22, 1, 0.36, 1) both; }',
       '@keyframes kssmSolidFall { 0% { transform: translateY(0); opacity: 0; } 18% { opacity: 1; } 85% { opacity: 0.95; } 100% { transform: translateY(82px); opacity: 0; } }',
       '.kssm-solid-fall { animation: kssmSolidFall 0.95s ease-in 1 forwards; }',
       '.kssm-solid-fall-2 { animation: kssmSolidFall 0.95s ease-in 0.18s 1 forwards; }',
@@ -14683,8 +14571,47 @@ html[data-theme="dark"] .modal-dialog {
     };
   }
 
+  /**
+   * Shared, mathematically aligned bottle/beaker pouring SVG overlay.
+   * The vessel pivots strictly around its exact open pouring lip at (spoutX, spoutY)
+   * so the liquid stream always flows smoothly straight out of the bottle/beaker opening.
+   */
+  function renderBottlePour(spoutX, spoutY, targetX, targetY, colorHex, opts) {
+    const o = opts || {};
+    const col = colorHex || '#38BDF8';
+    const isBeaker = o.vessel === 'beaker';
+    const streamW = o.streamWidth || 4.2;
+    const ctrlX = (spoutX * 0.65 + targetX * 0.35 - 3).toFixed(1);
+    const ctrlY = (spoutY + (targetY - spoutY) * 0.32).toFixed(1);
+
+    const vesselSvg = isBeaker
+      ? '<g transform="translate(' + (spoutX - 2) + ',' + spoutY + ')">' +
+        '  <g class="kssm-beaker-pour">' +
+        '    <path d="M 2 0 L 2 34 Q 2 38 6 38 L 28 38 Q 32 38 32 34 L 32 2 L 2 0 Z" fill="rgba(226,232,240,0.88)" stroke="#475569" stroke-width="1.6"/>' +
+        '    <path d="M 4 12 L 26 18 L 30 34 Q 30 36 27 36 L 7 36 Q 4 36 4 34 Z" fill="' + col + '" fill-opacity="0.58"/>' +
+        '    <line x1="2" y1="0" x2="32" y2="2" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>' +
+        '  </g>' +
+        '</g>'
+      : '<g transform="translate(' + (spoutX - 7) + ',' + spoutY + ')">' +
+        '  <g class="kssm-bottle-pour">' +
+        '    <path d="M 7 0 L 7 10 L 1 16 Q 0 17 0 19 L 0 47 Q 0 50 3 50 L 23 50 Q 26 50 26 47 L 26 19 Q 26 17 25 16 L 19 10 L 19 0 Z" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="1.5"/>' +
+        '    <path d="M 2 18 L 24 22 L 24 46 Q 24 48 22 48 L 4 48 Q 2 48 2 46 Z" fill="' + col + '" fill-opacity="0.48"/>' +
+        '    <path d="M 8 1 L 12 1 L 12 18 L 4 18 Z" fill="' + col + '" fill-opacity="0.42"/>' +
+        '    <line x1="6" y1="0.5" x2="20" y2="0.5" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>' +
+        '  </g>' +
+        '</g>';
+
+    return (
+      '<g pointer-events="none">' +
+      '  <path class="kssm-pour-stream-bottle" d="M ' + spoutX + ' ' + spoutY + ' Q ' + ctrlX + ' ' + ctrlY + ' ' + targetX + ' ' + targetY + '" fill="none" stroke="' + col + '" stroke-opacity="0.82" stroke-width="' + streamW + '" stroke-linecap="round"/>' +
+      vesselSvg +
+      '</g>'
+    );
+  }
+
   KSSM.components.VirtualLabHost = {
-    mount: mount
+    mount: mount,
+    renderBottlePour: renderBottlePour
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
