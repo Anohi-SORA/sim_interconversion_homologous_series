@@ -20550,7 +20550,6 @@ html[data-theme="dark"] .modal-dialog {
   function mount(containerEl) {
     if (!containerEl) return { destroy: function () {} };
 
-    var activeHubTab = 'drills'; // 'drills' | 'missions'
     var categoryFilter = 'all';
     var currentIndex = 0;
     var answers = {}; // { [drillId]: { selected: string, isCorrect: boolean } }
@@ -20580,175 +20579,124 @@ html[data-theme="dark"] .modal-dialog {
       var score = computeScore();
       var pct = score.total > 0 ? Math.round((score.correct / score.total) * 100) : 0;
 
-      var hubTabsHtml =
+      var hubHeaderHtml =
         '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
-        '  <div class="topbar-tabs">' +
-        '    <button type="button" class="topbar-tab ' + (activeHubTab === 'drills' ? 'is-active' : '') + '" data-hub-tab="drills">' +
-        '      📝 ' + esc(t('spmDrills', lang)) +
-        '    </button>' +
-        '    <button type="button" class="topbar-tab ' + (activeHubTab === 'missions' ? 'is-active' : '') + '" data-hub-tab="missions">' +
-        '      🎯 ' + esc(t('synthesisMissions', lang)) +
-        '    </button>' +
-        '  </div>' +
+        '  <h2 style="margin:0;font-size:17px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px;">' +
+        '    <span>📝</span><span>' + esc(t('spmDrills', lang)) + '</span>' +
+        '  </h2>' +
         '  <div style="display:flex;align-items:center;gap:8px;">' +
         '    <span class="kssm-badge" style="color:var(--accent-primary);border-color:var(--accent-primary);">' +
         esc(t('scoreLabel', lang)) + ': ' + score.correct + '/' + score.total + ' (' + pct + '%)' +
         '    </span>' +
-        '    <span class="kssm-badge" style="color:var(--accent-success);border-color:var(--accent-success);">' +
-        '🏆 ' + (state.completedMissions ? state.completedMissions.length : 0) + '/' +
-        ((KSSM.data && KSSM.data.SYNTHESIS_MISSIONS) ? KSSM.data.SYNTHESIS_MISSIONS.length : 6) +
-        '    </span>' +
         '  </div>' +
         '</div>';
 
-      var bodyHtml = '';
-      if (activeHubTab === 'drills') {
-        var drills = getFilteredDrills();
-        if (currentIndex >= drills.length) currentIndex = 0;
-        var activeDrill = drills[currentIndex];
+      var drills = getFilteredDrills();
+      if (currentIndex >= drills.length) currentIndex = 0;
+      var activeDrill = drills[currentIndex];
 
-        var categories = [
-          { id: 'all', label: t('filterAll', lang) },
-          { id: 'conditions', label: t('catConditions', lang) },
-          { id: 'equations', label: t('catEquations', lang) },
-          { id: 'iupac', label: t('catIupac', lang) },
-          { id: 'observations', label: t('catObservations', lang) }
-        ];
+      var categories = [
+        { id: 'all', label: t('filterAll', lang) },
+        { id: 'conditions', label: t('catConditions', lang) },
+        { id: 'equations', label: t('catEquations', lang) },
+        { id: 'iupac', label: t('catIupac', lang) },
+        { id: 'observations', label: t('catObservations', lang) }
+      ];
 
-        var filterBarHtml =
-          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
-          '  <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-          categories.map(function (c) {
+      var filterBarHtml =
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+        '  <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+        categories.map(function (c) {
+          return (
+            '<button type="button" class="pathway-preset-pill ' + (categoryFilter === c.id ? 'is-active' : '') +
+            '" data-filter="' + esc(c.id) + '">' + esc(c.label) + '</button>'
+          );
+        }).join('') +
+        '  </div>' +
+        '  <button type="button" class="kssm-btn kssm-btn-sm" data-action="reset-drills">' +
+        esc(t('resetAll', lang)) + '</button>' +
+        '</div>';
+
+      var navPillsHtml =
+        '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
+        drills.map(function (d, idx) {
+          var ans = answers[d.id];
+          var style = '';
+          if (ans && ans.isCorrect) {
+            style = 'background:var(--accent-success-soft);border-color:var(--accent-success);color:var(--accent-success);';
+          } else if (ans && !ans.isCorrect) {
+            style = 'background:var(--accent-danger-soft);border-color:var(--accent-danger);color:var(--accent-danger);';
+          }
+          if (idx === currentIndex) {
+            style += 'outline:2px solid var(--accent-primary);outline-offset:1px;';
+          }
+          return (
+            '<button type="button" class="kssm-btn kssm-btn-sm" data-jump="' + idx + '" style="min-width:34px;' + style + '">' +
+            (idx + 1) + '</button>'
+          );
+        }).join('') +
+        '</div>';
+
+      var drillCardHtml = '';
+      if (activeDrill) {
+        var ansRecord = answers[activeDrill.id];
+        drillCardHtml =
+          '<div class="kssm-card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">' +
+          '  <div style="display:flex;align-items:center;justify-content:space-between;">' +
+          '    <span class="kssm-badge">' + esc(activeDrill.category.toUpperCase()) + ' · ' + (currentIndex + 1) + '/' + drills.length + '</span>' +
+          (ansRecord
+            ? '<span class="kssm-badge" style="border-color:' + (ansRecord.isCorrect ? 'var(--accent-success)' : 'var(--accent-danger)') +
+              ';color:' + (ansRecord.isCorrect ? 'var(--accent-success)' : 'var(--accent-danger)') + ';">' +
+              esc(ansRecord.isCorrect ? t('correctAnswer', lang) : (lang === 'bm' ? 'Semak Semula' : 'Review')) + '</span>'
+            : '') +
+          '  </div>' +
+          '  <div style="font-size:15.5px;font-weight:700;color:var(--text-primary);">' + fmt(t(activeDrill.prompt, lang)) + '</div>' +
+          (activeDrill.blankTemplate
+            ? '<div class="chem-eq" style="font-size:14px;">' + fmt(activeDrill.blankTemplate) + '</div>'
+            : '') +
+          '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">' +
+          (activeDrill.options || []).map(function (opt) {
+            var cls = 'drill-option-btn';
+            var disabled = !!ansRecord;
+            if (ansRecord) {
+              if (opt === activeDrill.answer) cls += ' is-correct';
+              else if (opt === ansRecord.selected) cls += ' is-wrong';
+            }
             return (
-              '<button type="button" class="pathway-preset-pill ' + (categoryFilter === c.id ? 'is-active' : '') +
-              '" data-filter="' + esc(c.id) + '">' + esc(c.label) + '</button>'
+              '<button type="button" class="' + cls + '" data-opt="' + esc(opt) + '" ' + (disabled ? 'disabled' : '') + '>' +
+              fmt(opt) + '</button>'
             );
           }).join('') +
           '  </div>' +
-          '  <button type="button" class="kssm-btn kssm-btn-sm" data-action="reset-drills">' +
-          esc(t('resetAll', lang)) + '</button>' +
-          '</div>';
-
-        var navPillsHtml =
-          '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
-          drills.map(function (d, idx) {
-            var ans = answers[d.id];
-            var style = '';
-            if (ans && ans.isCorrect) {
-              style = 'background:var(--accent-success-soft);border-color:var(--accent-success);color:var(--accent-success);';
-            } else if (ans && !ans.isCorrect) {
-              style = 'background:var(--accent-danger-soft);border-color:var(--accent-danger);color:var(--accent-danger);';
-            }
-            if (idx === currentIndex) {
-              style += 'outline:2px solid var(--accent-primary);outline-offset:1px;';
-            }
-            return (
-              '<button type="button" class="kssm-btn kssm-btn-sm" data-jump="' + idx + '" style="min-width:34px;' + style + '">' +
-              (idx + 1) + '</button>'
-            );
-          }).join('') +
-          '</div>';
-
-        var drillCardHtml = '';
-        if (activeDrill) {
-          var ansRecord = answers[activeDrill.id];
-          drillCardHtml =
-            '<div class="kssm-card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">' +
-            '  <div style="display:flex;align-items:center;justify-content:space-between;">' +
-            '    <span class="kssm-badge">' + esc(activeDrill.category.toUpperCase()) + ' · ' + (currentIndex + 1) + '/' + drills.length + '</span>' +
-            (ansRecord
-              ? '<span class="kssm-badge" style="border-color:' + (ansRecord.isCorrect ? 'var(--accent-success)' : 'var(--accent-danger)') +
-                ';color:' + (ansRecord.isCorrect ? 'var(--accent-success)' : 'var(--accent-danger)') + ';">' +
-                esc(ansRecord.isCorrect ? t('correctAnswer', lang) : (lang === 'bm' ? 'Semak Semula' : 'Review')) + '</span>'
-              : '') +
+          (ansRecord ? (
+            '<div class="toast-banner ' + (ansRecord.isCorrect ? 'is-success' : 'is-warning') + '">' +
+            '  <div style="margin-bottom:4px;">' + (ansRecord.isCorrect ? '✓ ' : 'ℹ ') +
+            esc(ansRecord.isCorrect ? t('correctAnswer', lang) : (lang === 'bm' ? 'Jawapan tepat: ' : 'Correct answer: ')) +
+            (!ansRecord.isCorrect ? '<span class="mono">' + fmt(activeDrill.answer) + '</span>' : '') +
             '  </div>' +
-            '  <div style="font-size:15.5px;font-weight:700;color:var(--text-primary);">' + fmt(t(activeDrill.prompt, lang)) + '</div>' +
-            (activeDrill.blankTemplate
-              ? '<div class="chem-eq" style="font-size:14px;">' + fmt(activeDrill.blankTemplate) + '</div>'
-              : '') +
-            '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">' +
-            (activeDrill.options || []).map(function (opt) {
-              var cls = 'drill-option-btn';
-              var disabled = !!ansRecord;
-              if (ansRecord) {
-                if (opt === activeDrill.answer) cls += ' is-correct';
-                else if (opt === ansRecord.selected) cls += ' is-wrong';
-              }
-              return (
-                '<button type="button" class="' + cls + '" data-opt="' + esc(opt) + '" ' + (disabled ? 'disabled' : '') + '>' +
-                fmt(opt) + '</button>'
-              );
-            }).join('') +
-            '  </div>' +
-            (ansRecord ? (
-              '<div class="toast-banner ' + (ansRecord.isCorrect ? 'is-success' : 'is-warning') + '">' +
-              '  <div style="margin-bottom:4px;">' + (ansRecord.isCorrect ? '✓ ' : 'ℹ ') +
-              esc(ansRecord.isCorrect ? t('correctAnswer', lang) : (lang === 'bm' ? 'Jawapan tepat: ' : 'Correct answer: ')) +
-              (!ansRecord.isCorrect ? '<span class="mono">' + fmt(activeDrill.answer) + '</span>' : '') +
-              '  </div>' +
-              '  <div style="font-weight:500;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(activeDrill.explanation, lang)) + '</div>' +
-              '</div>'
-            ) : '') +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;">' +
-            '    <button type="button" class="kssm-btn kssm-btn-sm" data-action="prev-drill" ' + (currentIndex === 0 ? 'disabled' : '') + '>← ' +
-            esc(t('prevStep', lang)) + '</button>' +
-            '    <button type="button" class="kssm-btn kssm-btn-sm kssm-btn-primary" data-action="next-drill" ' +
-            (currentIndex >= drills.length - 1 ? 'disabled' : '') + '>' + esc(t('nextQuestion', lang)) + ' →</button>' +
-            '  </div>' +
-            '</div>';
-        }
-
-        bodyHtml = filterBarHtml + navPillsHtml + drillCardHtml;
-      } else {
-        var missions = (KSSM.data && KSSM.data.SYNTHESIS_MISSIONS) || [];
-        var completed = state.completedMissions || [];
-        var cardsHtml = missions.map(function (m) {
-          var isDone = completed.indexOf(m.id) !== -1;
-          var isActive = state.activeMissionId === m.id;
-          return (
-            '<div class="kssm-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;' +
-            (isDone ? 'border-color:var(--accent-success);' : (isActive ? 'border-color:var(--accent-primary);' : '')) + '">' +
-            '  <div style="display:flex;flex-direction:column;gap:8px;">' +
-            '    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
-            '      <span class="kssm-badge">C' + (m.chainLength || 2) + ' · ' + (m.requiredReactionIds ? m.requiredReactionIds.length : 0) + ' ' +
-            esc(lang === 'bm' ? 'Langkah' : 'Steps') + '</span>' +
-            (isDone
-              ? '<span class="kssm-badge" style="background:var(--accent-success-soft);color:var(--accent-success);border-color:var(--accent-success);">🏆 ' +
-                esc(t('completedBadge', lang)) + '</span>'
-              : '<span class="kssm-badge">' + esc(t('notStartedBadge', lang)) + '</span>') +
-            '    </div>' +
-            '    <h3 style="margin:0;font-size:15.5px;">' + esc(t(m.title, lang)) + '</h3>' +
-            '    <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(m.description, lang)) + '</p>' +
-            '    <div style="font-size:12px;color:var(--text-muted);">' +
-            esc(lang === 'bm' ? 'Sasaran: ' : 'Target: ') + '<strong>' + fmt(t(m.targetName, lang)) + '</strong>' +
-            '    </div>' +
-            '  </div>' +
-            '  <button type="button" class="kssm-btn kssm-btn-primary" data-launch-mission="' + esc(m.id) + '">' +
-            '    🚀 ' + esc(t('launchMission', lang)) +
-            '  </button>' +
+            '  <div style="font-weight:500;font-size:12.5px;color:var(--text-secondary);">' + fmt(t(activeDrill.explanation, lang)) + '</div>' +
             '</div>'
-          );
-        }).join('');
-
-        bodyHtml = '<div class="assessment-grid">' + cardsHtml + '</div>';
+          ) : '') +
+          '  <div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '    <button type="button" class="kssm-btn kssm-btn-sm" data-action="prev-drill" ' + (currentIndex === 0 ? 'disabled' : '') + '>← ' +
+          esc(t('prevStep', lang)) + '</button>' +
+          '    <button type="button" class="kssm-btn kssm-btn-sm kssm-btn-primary" data-action="next-drill" ' +
+          (currentIndex >= drills.length - 1 ? 'disabled' : '') + '>' + esc(t('nextQuestion', lang)) + ' →</button>' +
+          '  </div>' +
+          '</div>';
       }
+
+      var bodyHtml = filterBarHtml + navPillsHtml + drillCardHtml;
 
       containerEl.innerHTML =
         '<div class="assessment-shell lab-grid-bg">' +
         '  <div class="assessment-container">' +
-        hubTabsHtml +
+        hubHeaderHtml +
         bodyHtml +
         '  </div>' +
         '</div>';
 
       // Bindings
-      containerEl.querySelectorAll('[data-hub-tab]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (KSSM.audio && KSSM.audio.playClick) KSSM.audio.playClick();
-          activeHubTab = btn.getAttribute('data-hub-tab');
-          render();
-        });
-      });
 
       containerEl.querySelectorAll('[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -20816,16 +20764,6 @@ html[data-theme="dark"] .modal-dialog {
           render();
         });
       }
-
-      containerEl.querySelectorAll('[data-launch-mission]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (KSSM.audio && KSSM.audio.playClick) KSSM.audio.playClick();
-          var mid = btn.getAttribute('data-launch-mission');
-          if (KSSM.store && typeof KSSM.store.startMission === 'function') {
-            KSSM.store.startMission(mid);
-          }
-        });
-      });
     }
 
     var unsub = KSSM.store && KSSM.store.subscribe
